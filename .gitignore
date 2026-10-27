@@ -1,0 +1,16 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated data files (keep documentation and directories)
+data/gsm8k/*.jsonl
+data/**/*.jsonl
+!data/**/README.md
+
+# Logs and temporary files
+*.log
