@@ -77,44 +77,61 @@ def call_ollama_chat(
     base_url: str = DEFAULT_OLLAMA_URL,
     model: str = TARGET_MODEL,
     temperature: float = 0.0,
+    num_predict: int = 512,
+    num_ctx: int = 2048,
+    keep_alive: str = "60m",
+    session: Optional[requests.Session] = None,
     timeout: float = 60.0,
     max_retries: int = 3,
     retry_delay: float = 2.0,
 ) -> Dict[str, Any]:
     """
     Sends question to Ollama chat endpoint using deterministic temperature (0.0).
+    Reuses persistent HTTP session and pins model in GPU VRAM via keep_alive.
     Returns dict with keys:
         - raw_response: str or None
         - status: 'success' | 'timeout' | 'http_error' | 'connection_error'
         - latency_seconds: float
+        - eval_count: int or None
+        - tokens_per_second: float or None
         - error_message: str or None
     """
     chat_url = f"{base_url.rstrip('/')}/api/chat"
     messages = list(FEW_SHOT_MESSAGES) + [{"role": "user", "content": question}]
 
-    payload = {
+    payload: Dict[str, Any] = {
         "model": model,
         "messages": messages,
         "stream": False,
+        "keep_alive": keep_alive,
         "options": {
             "temperature": temperature,
+            "num_predict": num_predict,
+            "num_ctx": num_ctx,
         },
     }
 
+    client = session if session is not None else requests
     last_error = None
+    latency = 0.0
     for attempt in range(1, max_retries + 1):
         t0 = time.time()
         try:
-            resp = requests.post(chat_url, json=payload, timeout=timeout)
+            resp = client.post(chat_url, json=payload, timeout=timeout)
             latency = round(time.time() - t0, 3)
 
             if resp.status_code == 200:
                 data = resp.json()
                 raw_text = data.get("message", {}).get("content", "")
+                eval_cnt = data.get("eval_count")
+                eval_dur = data.get("eval_duration", 0) / 1e9
+                tps = round(eval_cnt / eval_dur, 1) if eval_cnt and eval_dur > 0 else None
                 return {
                     "raw_response": raw_text,
                     "status": "success",
                     "latency_seconds": latency,
+                    "eval_count": eval_cnt,
+                    "tokens_per_second": tps,
                     "error_message": None,
                 }
             else:
@@ -138,6 +155,8 @@ def call_ollama_chat(
         "raw_response": None,
         "status": status,
         "latency_seconds": latency,
+        "eval_count": None,
+        "tokens_per_second": None,
         "error_message": last_error,
     }
 

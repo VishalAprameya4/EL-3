@@ -3,19 +3,25 @@
 GSM8K Answer Generation Script for Laya Router.
 Generates answers from qwen2.5:1.5b via Ollama for GSM8K problems.
 
+Optimized with persistent HTTP session, GPU keep-alive, context limits,
+and thread-safe concurrency for high throughput on GPU (e.g. RTX 5060).
+
 Usage:
     python scripts/gsm8k/generate_answers.py --limit 20 --output data/gsm8k/pilot_answers.jsonl
     python scripts/gsm8k/generate_answers.py --resume --output data/gsm8k/gsm8k_train_answers.jsonl
 """
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import logging
 import os
 import sys
-from typing import Any, Dict, Optional
+import threading
+from typing import Any, Dict, List, Optional
 
 from datasets import load_dataset
+import requests
 from tqdm import tqdm
 
 # Ensure scripts module is accessible
@@ -98,10 +104,34 @@ def parse_args():
         help="Resume generation by skipping existing example_ids in output file (default: True)",
     )
     parser.add_argument(
+        "--concurrency",
+        type=int,
+        default=2,
+        help="Number of concurrent worker threads (default: 2 for RTX 5060)",
+    )
+    parser.add_argument(
         "--temperature",
         type=float,
         default=0.0,
         help="Sampling temperature (must be 0.0 for deterministic router supervision)",
+    )
+    parser.add_argument(
+        "--num-predict",
+        type=int,
+        default=512,
+        help="Maximum tokens to generate per question (default: 512)",
+    )
+    parser.add_argument(
+        "--num-ctx",
+        type=int,
+        default=2048,
+        help="Context window size (default: 2048)",
+    )
+    parser.add_argument(
+        "--keep-alive",
+        type=str,
+        default="60m",
+        help="Model stay-loaded duration in VRAM (default: 60m)",
     )
     parser.add_argument(
         "--timeout",
@@ -116,6 +146,62 @@ def parse_args():
         help="Max retries for transient HTTP/Ollama errors (default: 3)",
     )
     return parser.parse_args()
+
+
+def process_item(
+    idx: int,
+    item: Dict[str, Any],
+    args: argparse.Namespace,
+    session: requests.Session,
+) -> Dict[str, Any]:
+    example_id = f"gsm8k_{args.split}_{idx:05d}"
+    question = item["question"]
+    gold_raw = item["answer"]
+
+    # Extract gold numerical answer
+    extracted_gold, gold_status = extract_gold_answer(gold_raw)
+
+    # Call Ollama with persistent session and GPU optimizations
+    call_res = call_ollama_chat(
+        question=question,
+        base_url=args.ollama_url,
+        model=args.model,
+        temperature=args.temperature,
+        num_predict=args.num_predict,
+        num_ctx=args.num_ctx,
+        keep_alive=args.keep_alive,
+        session=session,
+        timeout=args.timeout,
+        max_retries=args.max_retries,
+    )
+
+    gen_status = call_res["status"]
+    if gen_status != "success":
+        logger.warning(
+            "Example %s failed with status '%s': %s",
+            example_id,
+            gen_status,
+            call_res.get("error_message"),
+        )
+
+    return {
+        "example_id": example_id,
+        "index": idx,
+        "split": args.split,
+        "question": question,
+        "gold_answer": gold_raw,
+        "extracted_gold_answer": extracted_gold,
+        "gold_extraction_status": gold_status,
+        "model_name": args.model,
+        "temperature": args.temperature,
+        "raw_model_response": call_res.get("raw_response"),
+        "generation_status": gen_status,
+        "error_message": call_res.get("error_message"),
+        "latency_seconds": call_res.get("latency_seconds"),
+        "eval_count": call_res.get("eval_count"),
+        "tokens_per_second": call_res.get("tokens_per_second"),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
 
 
 def main():
@@ -156,7 +242,13 @@ def main():
     if args.limit is not None:
         end_idx = min(start_idx + args.limit, total_dataset_size)
     target_count = end_idx - start_idx
-    logger.info("Target range: index %d to %d (%d items).", start_idx, end_idx, target_count)
+    logger.info(
+        "Target range: index %d to %d (%d items), Concurrency: %d workers.",
+        start_idx,
+        end_idx,
+        target_count,
+        args.concurrency,
+    )
 
     # Handle resumability and fresh starts
     processed_ids = set()
@@ -169,73 +261,55 @@ def main():
 
     os.makedirs(os.path.dirname(os.path.abspath(args.output_file)), exist_ok=True)
 
+    # Filter target indices to process
+    indices_to_process = [
+        idx for idx in range(start_idx, end_idx)
+        if not (args.resume and f"gsm8k_{args.split}_{idx:05d}" in processed_ids)
+    ]
+    skipped_count = target_count - len(indices_to_process)
+    logger.info("Items to generate: %d, Already completed (skipped): %d", len(indices_to_process), skipped_count)
+
+    session = requests.Session()
+    file_lock = threading.Lock()
     success_count = 0
-    skipped_count = 0
     failure_count = 0
 
-    pbar = tqdm(range(start_idx, end_idx), desc="Generating answers", unit="ex")
-    for idx in pbar:
-        example_id = f"gsm8k_{args.split}_{idx:05d}"
+    pbar = tqdm(total=len(indices_to_process), desc="Generating answers", unit="ex")
 
-        if args.resume and example_id in processed_ids:
-            skipped_count += 1
-            continue
+    def on_record_done(record: Dict[str, Any]):
+        nonlocal success_count, failure_count
+        with file_lock:
+            append_jsonl_record(args.output_file, record)
+            processed_ids.add(record["example_id"])
+            if record["generation_status"] == "success":
+                success_count += 1
+            else:
+                failure_count += 1
+            pbar.update(1)
+            pbar.set_postfix({
+                "ok": success_count,
+                "failed": failure_count,
+                "tps": record.get("tokens_per_second") or 0,
+            })
 
-        item = ds[idx]
-        question = item["question"]
-        gold_raw = item["answer"]
+    if args.concurrency <= 1:
+        # Sequential execution
+        for idx in indices_to_process:
+            rec = process_item(idx, ds[idx], args, session)
+            on_record_done(rec)
+    else:
+        # Concurrent execution with controlled pool
+        with ThreadPoolExecutor(max_workers=args.concurrency) as executor:
+            future_to_idx = {
+                executor.submit(process_item, idx, ds[idx], args, session): idx
+                for idx in indices_to_process
+            }
+            for future in as_completed(future_to_idx):
+                rec = future.result()
+                on_record_done(rec)
 
-        # Extract gold numerical answer
-        extracted_gold, gold_status = extract_gold_answer(gold_raw)
-
-        # Call Ollama
-        call_res = call_ollama_chat(
-            question=question,
-            base_url=args.ollama_url,
-            model=args.model,
-            temperature=args.temperature,
-            timeout=args.timeout,
-            max_retries=args.max_retries,
-        )
-
-        gen_status = call_res["status"]
-        if gen_status == "success":
-            success_count += 1
-        else:
-            failure_count += 1
-            logger.warning(
-                "Example %s failed with status '%s': %s",
-                example_id,
-                gen_status,
-                call_res.get("error_message"),
-            )
-
-        record: Dict[str, Any] = {
-            "example_id": example_id,
-            "index": idx,
-            "split": args.split,
-            "question": question,
-            "gold_answer": gold_raw,
-            "extracted_gold_answer": extracted_gold,
-            "gold_extraction_status": gold_status,
-            "model_name": args.model,
-            "temperature": args.temperature,
-            "raw_model_response": call_res.get("raw_response"),
-            "generation_status": gen_status,
-            "error_message": call_res.get("error_message"),
-            "latency_seconds": call_res.get("latency_seconds"),
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-        }
-
-        # Save incrementally to guarantee progress is preserved on interruption
-        append_jsonl_record(args.output_file, record)
-        processed_ids.add(example_id)
-
-        pbar.set_postfix({
-            "ok": success_count,
-            "skipped": skipped_count,
-            "failed": failure_count,
-        })
+    pbar.close()
+    session.close()
 
     logger.info(
         "Answer generation completed. Newly generated: %d, Skipped: %d, Failed: %d. Output: %s",

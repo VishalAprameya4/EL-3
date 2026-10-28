@@ -83,6 +83,12 @@ def parse_args():
         help="Path to evaluated JSONL file",
     )
     parser.add_argument(
+        "--concurrency",
+        type=int,
+        default=2,
+        help="Number of concurrent worker threads for generation (default: 2 for RTX 5060)",
+    )
+    parser.add_argument(
         "--resume",
         action=argparse.BooleanOptionalAction,
         default=True,
@@ -243,6 +249,7 @@ def main():
             "scripts/gsm8k/generate_answers.py",
             "--output-file", answers_file,
             "--offset", str(args.offset),
+            "--concurrency", str(args.concurrency),
         ]
         if limit is not None:
             gen_cmd.extend(["--limit", str(limit)])
