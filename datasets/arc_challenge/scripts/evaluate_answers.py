@@ -5,7 +5,7 @@ Extracts predicted multiple-choice choices, compares against canonical gold keys
 and produces binary supervision labels (1/0/null) with detailed evaluation status.
 
 Usage:
-    python scripts/arc/evaluate_answers.py --input-file data/arc/arc_challenge_train_answers.jsonl
+    python datasets/arc_challenge/scripts/evaluate_answers.py --input-file data/arc_challenge/arc_challenge_train_answers.jsonl
 """
 
 import argparse
@@ -16,11 +16,15 @@ import os
 import sys
 from typing import Any, Dict
 
-# Ensure scripts module is accessible
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
+# Ensure local script directory and repo root are accessible
+sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
 
-from scripts.arc.utils import evaluate_arc_record
-from scripts.gsm8k.utils import append_jsonl_record, load_processed_ids
+from utils import (
+    append_jsonl_record,
+    evaluate_arc_record,
+    load_processed_ids,
+)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -99,7 +103,7 @@ def main():
             try:
                 raw_rec = json.loads(line)
             except json.JSONDecodeError as e:
-                logger.warning("Corrupt JSON line in input: %s", e)
+                logger.warning("Corrupt JSON line in input file: %s", e)
                 continue
 
             eid = raw_rec.get("example_id")
@@ -110,10 +114,11 @@ def main():
             eval_rec = evaluate_arc_record(raw_rec)
             eval_rec["evaluated_at"] = datetime.now(timezone.utc).isoformat()
             append_jsonl_record(output_file, eval_rec)
-            processed_ids.add(eid)
+            if eid:
+                processed_ids.add(eid)
             run_stats["evaluated_now"] += 1
 
-    # Read the full output file to compute true overall summary statistics
+    # Read complete output file for dataset-level statistics
     overall_stats = {
         "total_records": 0,
         "correct": 0,
@@ -159,6 +164,7 @@ def main():
     print(f"Incorrect answers (label=0):{overall_stats['incorrect']}")
     print(f"Parse failures (label=None):{overall_stats.get('parse_failed', 0)}")
     print(f"Gen failures (label=None):  {overall_stats.get('generation_failed', 0)}")
+    print(f"Gold missing (label=None):  {overall_stats.get('gold_missing', 0)}")
     print(f"Flagged for manual review:  {overall_stats['requires_manual_review']}")
     print("-" * 60)
 

@@ -7,14 +7,27 @@ import json
 import logging
 import os
 import re
+import sys
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-import requests
+# Ensure repository root is accessible for shared modules
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
+
+from shared.jsonl_utils import append_jsonl_record, load_processed_ids
+from shared.ollama_utils import (
+    DEFAULT_KEEP_ALIVE,
+    DEFAULT_MAX_TOKENS,
+    DEFAULT_NUM_CTX,
+    DEFAULT_OLLAMA_URL,
+    DEFAULT_REQUEST_TIMEOUT,
+    DEFAULT_TEMPERATURE,
+    TARGET_MODEL,
+    call_ollama_chat,
+    check_ollama_status,
+    create_http_session,
+)
 
 logger = logging.getLogger(__name__)
-
-DEFAULT_OLLAMA_URL = "http://localhost:11434"
-TARGET_MODEL = "qwen2.5:1.5b"
 
 NUM_TO_LETTER = {"1": "A", "2": "B", "3": "C", "4": "D", "5": "E"}
 VALID_CHOICES = {"A", "B", "C", "D", "E"}
@@ -60,96 +73,100 @@ def canonicalize_choice_label(raw_label: str) -> str:
     return NUM_TO_LETTER.get(clean, clean)
 
 
-def parse_raw_choices(raw_choices: Dict[str, List[str]]) -> List[Dict[str, str]]:
+def parse_raw_choices(raw_choices: Dict[str, Any]) -> List[Dict[str, Any]]:
     """
-    Converts raw HuggingFace choices dict:
-      {'label': ['A', 'B', 'C', 'D'], 'text': ['dry palms', 'wet palms', ...]}
-    into a standardized list of choice objects:
-      [{'label': 'A', 'text': 'dry palms', 'original_label': 'A'}, ...]
+    Parses Hugging Face ARC choices dictionary:
+    {'text': ['mag', 'grav', ...], 'label': ['A', 'B', ...]}
+    into a standardized list of dicts:
+    [{'label': 'A', 'text': 'mag', 'original_label': 'A', 'index': 0}, ...]
     """
     labels = raw_choices.get("label", [])
     texts = raw_choices.get("text", [])
     standardized = []
-    for lbl, txt in zip(labels, texts):
-        c_label = canonicalize_choice_label(lbl)
+    for idx, (lbl, txt) in enumerate(zip(labels, texts)):
+        canon_label = canonicalize_choice_label(lbl)
         standardized.append({
-            "label": c_label,
+            "label": canon_label,
+            "original_label": str(lbl),
             "text": str(txt).strip(),
-            "original_label": str(lbl).strip(),
+            "index": idx,
         })
     return standardized
 
 
-def format_question_prompt(question: str, choices: List[Dict[str, str]]) -> str:
-    """
-    Formats question and multiple-choice options into a clean, unambiguous prompt block.
-    """
-    lines = [f"Question: {question.strip()}"]
+def format_question_prompt(question_text: str, choices: List[Dict[str, Any]]) -> str:
+    """Formats question and its standardized choices into a readable prompt."""
+    prompt_lines = [f"Question: {question_text.strip()}"]
     for c in choices:
-        lines.append(f"{c['label']}. {c['text']}")
-    return "\n".join(lines)
+        prompt_lines.append(f"{c['label']}. {c['text']}")
+    return "\n".join(prompt_lines)
 
 
 def build_messages(question_prompt: str) -> List[Dict[str, str]]:
-    """
-    Builds an independent conversation message list for an ARC question.
-    Guarantees no state or conversation history leaks across questions.
-    """
-    return list(ARC_FEW_SHOT_MESSAGES) + [{"role": "user", "content": question_prompt}]
+    """Combines system/few-shot demonstration with the user's question."""
+    messages = list(ARC_FEW_SHOT_MESSAGES)
+    messages.append({"role": "user", "content": question_prompt})
+    return messages
 
 
 def extract_predicted_choice(
     raw_response: Optional[str],
-    choices: Optional[List[Dict[str, str]]] = None,
+    choices: Optional[List[Dict[str, Any]]] = None,
 ) -> Tuple[Optional[str], str, bool]:
     """
-    Extracts the predicted multiple-choice letter ('A', 'B', 'C', 'D', 'E')
-    from model response text using a tiered strategy.
-
+    Deterministic answer choice extraction from model response text.
     Strategies:
-      1. Explicit '#### <choice>' (takes last occurrence)
-      2. LaTeX '\\boxed{<choice>}' (takes last occurrence)
-      3. Explicit phrase: 'the correct answer is (B)', 'choice B', etc.
-      4. Concluding standalone choice line: 'Therefore, the answer is B.' or lone 'B'
-      5. Text-match fallback: model concludes with verbatim option text
+      1. '#### <choice_letter>' (takes last occurrence)
+      2. LaTeX '\\boxed{<choice_letter>}' (takes last occurrence)
+      3. Explicit conclusion patterns: 'the correct answer is (B)', 'choice B', etc.
+      4. Standalone choice letter on the final line
+      5. Fallback: match verbatim choice text in conclusion lines
 
     Returns:
-      (canonical_choice_letter, extraction_method, requires_manual_review)
+      (extracted_choice_letter, extraction_method, requires_manual_review)
     """
     if not raw_response or not isinstance(raw_response, str):
         return None, "empty_response", True
 
     text = raw_response.strip()
 
-    # Strategy 1: Explicit #### marker (takes LAST occurrence)
-    hash_matches = list(re.finditer(r"####\s*\(?([A-E1-5])\)?(?:\.|\b|$)", text, re.IGNORECASE))
+    # Strategy 1: #### delimiter
+    hash_matches = list(re.finditer(r"####\s*([^\n\r]+)", text))
     if hash_matches:
-        cand = hash_matches[-1].group(1).upper()
-        return canonicalize_choice_label(cand), "hash_marker", False
+        cand_str = hash_matches[-1].group(1).strip()
+        m = re.search(r"\b([A-E1-5])\b", cand_str, re.IGNORECASE)
+        if m:
+            cand = m.group(1).upper()
+            return canonicalize_choice_label(cand), "hash_delimiter", False
 
-    # Strategy 2: LaTeX \boxed{...} (takes LAST occurrence)
-    boxed_matches = list(re.finditer(r"\\boxed\{\s*\(?([A-E1-5])\)?\s*\}", text, re.IGNORECASE))
+    # Strategy 2: LaTeX \boxed{...}
+    boxed_matches = list(re.finditer(r"\\boxed\{([^}]+)\}", text))
     if boxed_matches:
-        cand = boxed_matches[-1].group(1).upper()
-        return canonicalize_choice_label(cand), "latex_boxed", False
+        cand_str = boxed_matches[-1].group(1).strip()
+        m = re.search(r"\b([A-E1-5])\b", cand_str, re.IGNORECASE)
+        if m:
+            cand = m.group(1).upper()
+            return canonicalize_choice_label(cand), "latex_boxed", False
 
-    # Strategy 3: Concluding phrases
-    phrase_patterns = [
-        r"(?:final answer is|the answer is|correct answer is|correct option is|correct choice is|best answer is)\s*[:=]?\s*\(?([A-E1-5])\)?(?:\.|\b|$)",
-        r"(?:option|choice)\s*\(?([A-E1-5])\)?\s*(?:is correct|is the answer|is right)",
-        r"(?:therefore|thus|so|hence),?\s*(?:the\s+answer\s+is\s+)?\(?([A-E1-5])\)?(?:\.|$)",
+    # Strategy 3: Explicit conclusion phrases
+    conclusion_patterns = [
+        r"(?:the\s+)?correct\s+answer\s+is\s*[:\s]*[\(\[]?([A-E1-5])[\)\]]?",
+        r"(?:the\s+)?correct\s+choice\s+is\s*[:\s]*[\(\[]?([A-E1-5])[\)\]]?",
+        r"(?:the\s+)?final\s+answer\s+is\s*[:\s]*[\(\[]?([A-E1-5])[\)\]]?",
+        r"(?:the\s+)?answer\s+is\s*[:\s]*[\(\[]?([A-E1-5])[\)\]]?",
+        r"(?:select|choose|choice|option)\s*[:\s]*[\(\[]?([A-E1-5])[\)\]]?",
+        r"(?:therefore|thus|hence)[,\s]+(?:it\s+is\s+)?[\(\[]?([A-E1-5])[\)\]]?",
     ]
-    for pat in phrase_patterns:
+    for pat in conclusion_patterns:
         matches = list(re.finditer(pat, text, re.IGNORECASE))
         if matches:
             cand = matches[-1].group(1).upper()
-            return canonicalize_choice_label(cand), "answer_phrase", False
+            return canonicalize_choice_label(cand), "conclusion_phrase", False
 
-    # Strategy 4: Last line inspection
-    lines = [l.strip() for l in text.split("\n") if l.strip()]
+    # Strategy 4: Standalone choice letter on the final non-empty line
+    lines = [line.strip() for line in text.split("\n") if line.strip()]
     if lines:
         last_line = lines[-1]
-        # Match lone choice letter or letter wrapped in parens/punctuation
         m = re.match(r"^[\(\[\{]?([A-E1-5])[\)\]\}]?\.?$", last_line, re.IGNORECASE)
         if m:
             cand = m.group(1).upper()
@@ -158,7 +175,6 @@ def extract_predicted_choice(
     # Strategy 5: Match against choice texts if provided
     if choices and lines:
         last_chunk = " ".join(lines[-2:]).lower()
-        # Check if any choice text appears verbatim in the conclusion
         matched_choices = []
         for c in choices:
             txt = c.get("text", "").lower().strip()
@@ -181,7 +197,6 @@ def evaluate_arc_record(record: Dict[str, Any]) -> Dict[str, Any]:
     raw_response = eval_rec.get("raw_model_response")
     gold_choice = eval_rec.get("canonical_gold_choice")
 
-    # If generation failed, do NOT mark as 0
     if gen_status != "success" or not raw_response:
         eval_rec.update({
             "extracted_predicted_choice": None,

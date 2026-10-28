@@ -1,6 +1,6 @@
 # ARC-Challenge Supervision Data Pipeline for Laya Router
 
-This directory contains documentation and generated data artifacts for the **ARC-Challenge Answer Generation and Correctness-Labelling Pipeline**.
+This directory contains documentation and pipeline specifications for the **ARC-Challenge Answer Generation and Correctness-Labelling Pipeline**.
 
 The objective of this pipeline is to generate binary supervision labels ($y \in \{0, 1\}$) indicating whether the small language model (**`qwen2.5:1.5b`**) correctly answers multiple-choice science questions from the **ARC-Challenge** benchmark.
 
@@ -30,26 +30,41 @@ The objective of this pipeline is to generate binary supervision labels ($y \in 
 ## 2. Multiple-Choice Normalization
 
 - **Choice Canonicalization:**
-  ARC questions predominantly use letters (`A`, `B`, `C`, `D`, `E`), but some questions use numbers (`1`, `2`, `3`, `4`). The pipeline maps `1 -> A`, `2 -> B`, `3 -> C`, `4 -> D`, and `5 -> E` into `canonical_gold_choice`, while preserving the raw `original_answer_key` and original choice labels in every record for auditing.
+  ARC questions predominantly use letters (`A`, `B`, `C`, `D`, `E`), but some questions use numbers (`1`, `2`, `3`, `4`). The pipeline maps `1 -> A`, `2 -> B`, `3 -> C`, `4 -> D`, and `5 -> E` into `canonical_gold_choice`, while preserving the raw `raw_gold_choice` and original choice labels in every record for auditing.
 - **Independent Context:**
   Each question is prompted independently with a 1-shot science demonstration. No conversation history or KV context leaks across questions.
 
 ---
 
-## 3. Data Schema (JSONL)
+## 3. Directory Structure & Scripts
 
-Every record is stored as a single JSON object per line.
+```
+datasets/arc_challenge/
+├── README.md               # Dataset documentation and runbook
+└── scripts/
+    ├── __init__.py
+    ├── utils.py            # ARC prompt construction, choice canonicalization, extractors
+    ├── prepare_dataset.py  # Download and standardize splits from Hugging Face
+    ├── generate_answers.py # Ollama generation with concurrency and resume support
+    ├── evaluate_answers.py # Multiple-choice extractor & correctness labeller
+    └── run_pipeline.py     # Unified CLI orchestrator (--prepare, --pilot, --full, --audit)
+```
+
+---
+
+## 4. Data Schema (JSONL)
+
+Every record is stored as a single JSON object per line:
 
 | Field | Type | Description |
 |---|---|---|
 | `example_id` | `str` | e.g. `arc_challenge_train_00042` |
-| `arc_original_id` | `str` | Original dataset ID (e.g. `Mercury_SC_415702`) |
-| `index` | `int` | Zero-based index within the split |
+| `original_id` | `str` | Original dataset ID (e.g. `Mercury_SC_415702`) |
+| `split_index` | `int` | Zero-based index within the split |
 | `split` | `str` | Provenance split (`train`, `validation`, `test`) |
 | `question` | `str` | Science question text |
 | `choices` | `list` | Standardized choices `[{'label': 'A', 'text': '...', 'original_label': '1'}]` |
-| `raw_choices` | `dict` | Verbatim raw choices from Hugging Face |
-| `original_answer_key` | `str` | Verbatim raw answer key (e.g. `'1'` or `'A'`) |
+| `raw_gold_choice` | `str` | Verbatim raw answer key (e.g. `'1'` or `'A'`) |
 | `canonical_gold_choice` | `str` | Normalized gold choice letter (`'A'`, `'B'`, `'C'`, `'D'`, `'E'`) |
 | `formatted_prompt` | `str` | Standardized multiple-choice prompt presented to model |
 | `model_name` | `str` | Target model: `qwen2.5:1.5b` |
@@ -60,42 +75,48 @@ Every record is stored as a single JSON object per line.
 | `eval_count` | `int` | Number of tokens generated |
 | `tokens_per_second` | `float` | Generation rate on GPU |
 | `extracted_predicted_choice` | `str \| null` | Extracted answer choice letter (`'A'`, `'B'`, `'C'`, `'D'`, `'E'`) |
-| `extraction_method` | `str` | `'hash_marker'`, `'latex_boxed'`, `'answer_phrase'`, `'last_line_standalone'` |
+| `extraction_method` | `str` | `'hash_delimiter'`, `'latex_boxed'`, `'conclusion_phrase'`, `'last_line_standalone'` |
 | `correctness_label` | `int \| null` | Binary label: `1` (match), `0` (mismatch), `null` (failed) |
 | `evaluation_status` | `str` | `'correct'`, `'incorrect'`, `'parse_failed'`, `'generation_failed'` |
 | `requires_manual_review` | `bool` | Flagged if fallback parsing or ambiguous matching was used |
 
 ---
 
-## 4. Usage Commands
+## 5. Usage Commands
 
 All commands should be executed with the repository's `.venv` environment active.
 
-### 1. Download & Standardize All Splits (No GPU Inference Required)
+### 1. Download & Standardize All Splits
 Downloads the official dataset and creates `arc_challenge_train.jsonl`, `arc_challenge_validation.jsonl`, and `arc_challenge_test.jsonl`:
 ```powershell
-.\.venv\Scripts\python.exe scripts/arc/run_pipeline.py --prepare
+.\.venv\Scripts\python.exe datasets/arc_challenge/scripts/run_pipeline.py --prepare
 ```
 
 ### 2. Run Pilot Generation (20 Examples)
-*(Run only after GSM8K finishes using Ollama)*
 ```powershell
-.\.venv\Scripts\python.exe scripts/arc/run_pipeline.py --pilot --concurrency 2
+.\.venv\Scripts\python.exe datasets/arc_challenge/scripts/run_pipeline.py --pilot --concurrency 2
 ```
 
+Outputs:
+- Answers: `data/arc_challenge/pilot_answers.jsonl`
+- Evaluation: `data/arc_challenge/pilot_evaluated.jsonl`
+
 ### 3. Run Full Generation (Train Split: 1,119 Examples)
-*(Run only after GSM8K finishes using Ollama)*
 ```powershell
-.\.venv\Scripts\python.exe scripts/arc/run_pipeline.py --full --split train --yes --concurrency 2
+.\.venv\Scripts\python.exe datasets/arc_challenge/scripts/run_pipeline.py --full --split train --yes --concurrency 2
 ```
+
+Outputs:
+- Answers: `data/arc_challenge/arc_challenge_train_answers.jsonl`
+- Evaluation: `data/arc_challenge/arc_challenge_train_evaluated.jsonl`
 
 ### 4. Audit Evaluated Records
 ```powershell
-.\.venv\Scripts\python.exe scripts/arc/run_pipeline.py --audit --eval-file data/arc/arc_challenge_train_evaluated.jsonl
+.\.venv\Scripts\python.exe datasets/arc_challenge/scripts/run_pipeline.py --audit --eval-file data/arc_challenge/arc_challenge_train_evaluated.jsonl
 ```
 
 ---
 
-## 5. Git Tracking Policy
+## 6. Git Tracking Policy
 
 In accordance with project constraints, generated `.jsonl` files are excluded from Git via `.gitignore`. Only scripts and documentation are committed.

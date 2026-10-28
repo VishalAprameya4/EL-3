@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
 ARC-Challenge Answer Generation Script for Laya Router.
-Generates answers from qwen2.5:1.5b via Ollama for ARC-Challenge science questions.
+Generates answers from qwen2.5:1.5b via Ollama for ARC-Challenge questions.
 
 Usage:
-    python scripts/arc/generate_answers.py --split train --limit 20 --output-file data/arc/pilot_answers.jsonl
-    python scripts/arc/generate_answers.py --split train --resume --output-file data/arc/arc_challenge_train_answers.jsonl
+    python datasets/arc_challenge/scripts/generate_answers.py --split train --limit 20 --output-file data/arc_challenge/pilot_answers.jsonl
+    python datasets/arc_challenge/scripts/generate_answers.py --split train --resume --output-file data/arc_challenge/arc_challenge_train_answers.jsonl
 """
 
 import argparse
@@ -21,20 +21,24 @@ from typing import Any, Dict, List, Optional
 import requests
 from tqdm import tqdm
 
-# Ensure scripts module is accessible
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
+# Ensure local script directory and repo root are accessible
+sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
 
-from scripts.arc.utils import (
-    ARC_FEW_SHOT_MESSAGES,
+from utils import (
+    DEFAULT_KEEP_ALIVE,
+    DEFAULT_MAX_TOKENS,
+    DEFAULT_NUM_CTX,
     DEFAULT_OLLAMA_URL,
+    DEFAULT_REQUEST_TIMEOUT,
+    DEFAULT_TEMPERATURE,
     TARGET_MODEL,
-    build_messages,
-    format_question_prompt,
-    parse_raw_choices,
-)
-from scripts.gsm8k.utils import (
     append_jsonl_record,
+    build_messages,
+    call_ollama_chat,
     check_ollama_status,
+    create_http_session,
+    format_question_prompt,
     load_processed_ids,
 )
 
@@ -47,6 +51,7 @@ logger = logging.getLogger("arc_generate")
 
 
 def parse_args():
+    default_dir = "data/arc_challenge" if os.path.exists("data/arc_challenge") else ("data/arc" if os.path.exists("data/arc") else "data/arc_challenge")
     parser = argparse.ArgumentParser(
         description="Generate answers for ARC-Challenge questions using Ollama (qwen2.5:1.5b)"
     )
@@ -54,13 +59,13 @@ def parse_args():
         "--input-file",
         type=str,
         default=None,
-        help="Input prepared JSONL file (e.g. data/arc/arc_challenge_train.jsonl). If omitted, inferred from --split and --data-dir.",
+        help="Input prepared JSONL file. If omitted, inferred from --split and --data-dir.",
     )
     parser.add_argument(
         "--data-dir",
         type=str,
-        default="data/arc",
-        help="Directory containing prepared ARC JSONL files (default: data/arc)",
+        default=default_dir,
+        help=f"Directory containing prepared ARC JSONL files (default: {default_dir})",
     )
     parser.add_argument(
         "--split",
@@ -85,7 +90,7 @@ def parse_args():
         "--output-file",
         type=str,
         default=None,
-        help="Output JSONL file path (default: data/arc/arc_challenge_{split}_answers.jsonl)",
+        help="Output JSONL file path (default: <data-dir>/arc_challenge_{split}_answers.jsonl)",
     )
     parser.add_argument(
         "--limit",
@@ -109,128 +114,45 @@ def parse_args():
         "--concurrency",
         type=int,
         default=2,
-        help="Number of concurrent worker threads (default: 2 for RTX 5060)",
+        help="Concurrent generation worker threads (default: 2)",
     )
     parser.add_argument(
         "--temperature",
         type=float,
-        default=0.0,
-        help="Sampling temperature (must be 0.0 for deterministic router supervision)",
+        default=DEFAULT_TEMPERATURE,
+        help="Generation temperature (default: 0.0)",
     )
     parser.add_argument(
         "--num-predict",
         type=int,
-        default=512,
-        help="Maximum tokens to generate per question (default: 512)",
+        default=DEFAULT_MAX_TOKENS,
+        help=f"Max tokens to predict (default: {DEFAULT_MAX_TOKENS})",
     )
     parser.add_argument(
         "--num-ctx",
         type=int,
-        default=2048,
-        help="Context window size (default: 2048)",
+        default=DEFAULT_NUM_CTX,
+        help=f"Context window tokens (default: {DEFAULT_NUM_CTX})",
     )
     parser.add_argument(
         "--keep-alive",
         type=str,
-        default="60m",
-        help="Model stay-loaded duration in VRAM (default: 60m)",
+        default=DEFAULT_KEEP_ALIVE,
+        help=f"Ollama model keep-alive duration in VRAM (default: {DEFAULT_KEEP_ALIVE})",
     )
     parser.add_argument(
         "--timeout",
         type=float,
-        default=60.0,
-        help="HTTP request timeout in seconds (default: 60s)",
+        default=DEFAULT_REQUEST_TIMEOUT,
+        help="HTTP request timeout in seconds (default: 60.0)",
     )
     parser.add_argument(
         "--max-retries",
         type=int,
         default=3,
-        help="Max retries for transient HTTP/Ollama errors (default: 3)",
+        help="Maximum retries per request on failure (default: 3)",
     )
     return parser.parse_args()
-
-
-def call_ollama_chat_arc(
-    prompt: str,
-    base_url: str = DEFAULT_OLLAMA_URL,
-    model: str = TARGET_MODEL,
-    temperature: float = 0.0,
-    num_predict: int = 512,
-    num_ctx: int = 2048,
-    keep_alive: str = "60m",
-    session: Optional[requests.Session] = None,
-    timeout: float = 60.0,
-    max_retries: int = 3,
-    retry_delay: float = 2.0,
-) -> Dict[str, Any]:
-    """
-    Sends an independent ARC multiple-choice prompt to Ollama.
-    Guarantees no cross-question conversation leakage.
-    """
-    import time
-    chat_url = f"{base_url.rstrip('/')}/api/chat"
-    messages = build_messages(prompt)
-
-    payload: Dict[str, Any] = {
-        "model": model,
-        "messages": messages,
-        "stream": False,
-        "keep_alive": keep_alive,
-        "options": {
-            "temperature": temperature,
-            "num_predict": num_predict,
-            "num_ctx": num_ctx,
-        },
-    }
-
-    client = session if session is not None else requests
-    last_error = None
-    latency = 0.0
-
-    for attempt in range(1, max_retries + 1):
-        t0 = time.time()
-        try:
-            resp = client.post(chat_url, json=payload, timeout=timeout)
-            latency = round(time.time() - t0, 3)
-
-            if resp.status_code == 200:
-                data = resp.json()
-                raw_text = data.get("message", {}).get("content", "")
-                eval_cnt = data.get("eval_count")
-                eval_dur = data.get("eval_duration", 0) / 1e9
-                tps = round(eval_cnt / eval_dur, 1) if eval_cnt and eval_dur > 0 else None
-                return {
-                    "raw_response": raw_text,
-                    "status": "success",
-                    "latency_seconds": latency,
-                    "eval_count": eval_cnt,
-                    "tokens_per_second": tps,
-                    "error_message": None,
-                }
-            else:
-                last_error = f"HTTP {resp.status_code}: {resp.text}"
-                logger.warning("Ollama attempt %d/%d failed: %s", attempt, max_retries, last_error)
-        except requests.exceptions.Timeout as e:
-            latency = round(time.time() - t0, 3)
-            last_error = f"Timeout after {timeout}s: {e}"
-            logger.warning("Ollama attempt %d/%d timed out", attempt, max_retries)
-        except requests.exceptions.RequestException as e:
-            latency = round(time.time() - t0, 3)
-            last_error = f"Request error: {e}"
-            logger.warning("Ollama attempt %d/%d request failed: %s", attempt, max_retries, e)
-
-        if attempt < max_retries:
-            time.sleep(retry_delay * attempt)
-
-    status = "timeout" if "Timeout" in (last_error or "") else "error"
-    return {
-        "raw_response": None,
-        "status": status,
-        "latency_seconds": latency,
-        "eval_count": None,
-        "tokens_per_second": None,
-        "error_message": last_error,
-    }
 
 
 def process_arc_item(
@@ -242,8 +164,9 @@ def process_arc_item(
     if not prompt:
         prompt = format_question_prompt(item["question"], item["choices"])
 
-    call_res = call_ollama_chat_arc(
-        prompt=prompt,
+    messages = build_messages(prompt)
+    call_res = call_ollama_chat(
+        messages=messages,
         base_url=args.ollama_url,
         model=args.model,
         temperature=args.temperature,
@@ -282,20 +205,22 @@ def process_arc_item(
 def main():
     args = parse_args()
 
-    # Safety check: enforce target model
     if args.model != TARGET_MODEL:
         logger.error("Target model must be '%s', but '%s' was specified. Aborting.", TARGET_MODEL, args.model)
         sys.exit(1)
 
-    # Determine input and output filepaths
     input_file = args.input_file or os.path.join(args.data_dir, f"arc_challenge_{args.split}.jsonl")
     if not os.path.exists(input_file):
-        logger.error("Input prepared file not found: %s. Run prepare_dataset.py first.", input_file)
-        sys.exit(1)
+        # Fallback check
+        alt_input = os.path.join("data/arc", f"arc_challenge_{args.split}.jsonl")
+        if os.path.exists(alt_input):
+            input_file = alt_input
+        else:
+            logger.error("Input prepared file not found: %s. Run prepare_dataset.py first.", input_file)
+            sys.exit(1)
 
     output_file = args.output_file or os.path.join(args.data_dir, f"arc_challenge_{args.split}_answers.jsonl")
 
-    # Verify Ollama status
     logger.info("Checking Ollama status at %s for model '%s'...", args.ollama_url, args.model)
     is_ok, msg = check_ollama_status(args.ollama_url, args.model)
     if not is_ok:
@@ -303,7 +228,6 @@ def main():
         sys.exit(1)
     logger.info("Preflight OK: %s", msg)
 
-    # Load prepared items
     all_items = []
     with open(input_file, "r", encoding="utf-8") as f:
         for line in f:
@@ -319,7 +243,6 @@ def main():
 
     logger.info("Split: %s | Total in file: %d | Target range: %d to %d (%d items)", args.split, total_items, start_idx, end_idx, len(target_items))
 
-    # Resumability handling
     processed_ids = set()
     if not args.resume and os.path.exists(output_file):
         logger.info("Fresh run requested (--no-resume). Truncating existing output file: %s", output_file)
@@ -334,7 +257,7 @@ def main():
     skipped_count = len(target_items) - len(items_to_process)
     logger.info("Items to generate: %d, Already completed (skipped): %d", len(items_to_process), skipped_count)
 
-    session = requests.Session()
+    session = create_http_session(pool_connections=args.concurrency, pool_maxsize=args.concurrency * 2)
     file_lock = threading.Lock()
     success_count = 0
     failure_count = 0
