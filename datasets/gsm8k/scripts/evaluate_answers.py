@@ -5,7 +5,7 @@ Extracts predicted answers, normalizes numbers, compares with gold answers,
 and produces binary supervision labels (1/0/null) with detailed statuses.
 
 Usage:
-    python scripts/gsm8k/evaluate_answers.py --input data/gsm8k/pilot_answers.jsonl --output data/gsm8k/pilot_evaluated.jsonl
+    python datasets/gsm8k/scripts/evaluate_answers.py --input data/gsm8k/pilot_answers.jsonl --output data/gsm8k/pilot_evaluated.jsonl
 """
 
 import argparse
@@ -16,10 +16,11 @@ import os
 import sys
 from typing import Any, Dict, Optional
 
-# Ensure scripts module is accessible
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
+# Ensure local script directory and repo root are accessible
+sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
 
-from scripts.gsm8k.utils import (
+from utils import (
     append_jsonl_record,
     compare_answers,
     extract_gold_answer,
@@ -75,8 +76,11 @@ def evaluate_record(record: Dict[str, Any], tolerance: float = 1e-6) -> Dict[str
 
     # Re-verify gold extraction if missing or needed
     gold_str = eval_rec.get("extracted_gold_answer")
-    if gold_str is None and "gold_answer" in eval_rec:
-        gold_str, _ = extract_gold_answer(eval_rec["gold_answer"])
+    if gold_str is None and "raw_gold_answer" in eval_rec:
+        gold_str, _ = extract_gold_answer(eval_rec["raw_gold_answer"])
+        eval_rec["extracted_gold_answer"] = gold_str
+    elif gold_str is None and "answer" in eval_rec:
+        gold_str, _ = extract_gold_answer(eval_rec["answer"])
         eval_rec["extracted_gold_answer"] = gold_str
 
     gen_status = eval_rec.get("generation_status", "unknown")
@@ -115,8 +119,6 @@ def evaluate_record(record: Dict[str, Any], tolerance: float = 1e-6) -> Dict[str
     pred_str, method, is_ambiguous = extract_predicted_answer(raw_response)
 
     if pred_str is None:
-        # Model produced an output but no numerical answer could be extracted.
-        # This is a parse failure, NOT an ordinary 0.
         eval_rec.update({
             "extracted_predicted_answer": None,
             "extraction_method": method,
@@ -202,7 +204,8 @@ def main():
 
             eval_rec = evaluate_record(raw_rec, tolerance=args.tolerance)
             append_jsonl_record(output_file, eval_rec)
-            processed_ids.add(eid)
+            if eid:
+                processed_ids.add(eid)
             run_stats["evaluated_now"] += 1
 
     # Read the full output file to compute true overall summary statistics

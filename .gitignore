@@ -7,10 +7,13 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Generated data files (keep documentation and directories)
-data/gsm8k/*.jsonl
-data/**/*.jsonl
-!data/**/README.md
+# Generated data files and model outputs (keep documentation and source code)
+*.jsonl
+data/
+datasets/**/*.jsonl
+!datasets/**/README.md
+!datasets/**/implementation_plan.md
 
-# Logs and temporary files
+# Temporary and log files
+*.tmp
 *.log
