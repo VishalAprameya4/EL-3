@@ -78,18 +78,20 @@ Work in order. Do not skip ahead.
 
 ### Phase 2 status
 
-Sections 2.1–2.7 are complete. The hand-check follow-up is not present in this checkout, so any correction beyond the already recorded review remains not verified. The test results and hand recomputation are in `notes/phase4_checks.md`; test-derived summaries are local because `results/` is Git-ignored.
+Sections 2.1–2.7 are complete. A new 20-row training-only hand-check review is prepared at `notes/phase2_handcheck_review.md`; user review and any correction decision remain pending. The test results and hand recomputation are in `notes/phase4_checks.md`; test-derived summaries are local because `results/` is Git-ignored.
 
 ### Presentation and remaining work
 
 - The eight-slide presentation is built at `presentation/RouteLLM_Style_Router_Prototype.pptx` from verified outputs. It credits RouteLLM (lm-sys) and does not claim a reproduction of RouteLLM results. Sources are mapped in `notes/presentation_sources.md`.
 - Keep the presentation deck uncommitted unless team approval to commit it is recorded.
-- No recorded backup demo has been made; do not build a demo app.
+- The GUI uses RouteLLM 0.2.0's built-in BERT router through `Controller.route()`, then generates an answer from the selected local Qwen model through Ollama. Both answer models are installed. The sample baker question routed to Qwen2.5-7B-Instruct and returned 19 muffins. Questions and answers are not saved, and no cloud API is used. Details are in `notes/phase5_gui.md`. A recorded backup demo is not done.
+- A deterministic 20-row training-only review is prepared in `notes/phase2_handcheck_review.md`; user review remains pending.
+- The Streamlit replay app at `app/demo.py` is built in the separate `.venv-demo/` and is running at `http://127.0.0.1:8501`. After explicit user approval, frozen per-item routes were materialized for replay; aggregate held-out results were not rewritten. The app displays precomputed answers, accepts no arbitrary prompts, and runs no models or external APIs. See `notes/phase5_demo.md`. A recorded backup video remains not done.
 
 ### Presentation and remaining work
 
 - Build slides only from verified repository outputs. Credit RouteLLM (lm-sys) and do not claim a reproduction of its published results.
-- The deck remains uncommitted unless team approval is recorded. A recorded backup demo is not done; do not build a demo app.
+- The deck remains uncommitted unless team approval is recorded. A recorded backup video is not done. The Streamlit replay app is built; its frozen route predictions were materialized after the user's approval.
 
 ### Parallel track: Vishal (Laya)
 

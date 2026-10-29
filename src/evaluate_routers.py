@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from router_correctness import TARGET_STRONG_SHARES, fit_and_calibrate, weak_wrong_scores
+from evaluation_metrics import score_routes
 
 
 CSV_FIELDS = (
@@ -50,17 +51,85 @@ def load_test_rows(csv_path):
     )
 
 
-def score_routes(router, target_share, route_strong, weak, strong, n_test, seed="NA"):
-    routed = np.asarray(route_strong, dtype=bool)
-    correct = np.where(routed, strong, weak)
+def load_prediction_records(jsonl_path):
+    """Load existing precomputed model answers, keyed by their prompt text."""
+    records = {}
+    with Path(jsonl_path).open(encoding="utf-8") as jsonl_file:
+        for line_number, line in enumerate(jsonl_file, start=1):
+            record = json.loads(line)
+            if record.get("split") != "test":
+                continue
+            question = record.get("question", "").strip()
+            if not question or question in records:
+                raise ValueError(f"Missing or duplicate test question in {jsonl_path}:{line_number}")
+            records[question] = record
+    return records
+
+
+def build_demo_predictions(csv_path, thresholds_path, weak_jsonl, strong_jsonl):
+    """Materialize fixed per-item decisions and existing answer outputs for replay."""
+    model, training_result = fit_and_calibrate(csv_path, seed=0)
+    frozen = json.loads(Path(thresholds_path).read_text(encoding="utf-8"))
+    if training_result["thresholds"] != frozen["thresholds"]:
+        raise ValueError("Recomputed training-only thresholds differ from the frozen file")
+
+    queries, weak, strong = load_test_rows(csv_path)
+    weak_outputs = load_prediction_records(weak_jsonl)
+    strong_outputs = load_prediction_records(strong_jsonl)
+    if len(weak_outputs) != len(queries) or len(strong_outputs) != len(queries):
+        raise ValueError("Precomputed answer files must cover exactly the test rows")
+    scores = weak_wrong_scores(model, queries)
+    items = []
+
+    for index, (query, weak_label, strong_label) in enumerate(zip(queries, weak, strong)):
+        weak_output = weak_outputs.get(query)
+        strong_output = strong_outputs.get(query)
+        if weak_output is None or strong_output is None:
+            raise ValueError(f"Test question {index + 1} is missing a precomputed answer")
+        if weak_output.get("gold") != strong_output.get("gold"):
+            raise ValueError(f"Weak/strong gold answers disagree for test item {index + 1}")
+
+        decisions = {
+            "learned": {},
+            "random": {},
+            "always weak": False,
+            "always strong": True,
+        }
+        for target_share in TARGET_STRONG_SHARES:
+            key = f"{target_share:.2f}"
+            tau = frozen["thresholds"][key]["tau"]
+            decisions["learned"][key] = bool(scores[index] >= tau)
+            decisions["random"][key] = {
+                str(seed): bool(np.random.default_rng(seed).random(len(queries))[index] < target_share)
+                for seed in (0, 1, 2)
+            }
+
+        items.append(
+            {
+                "item_id": weak_output["item_id"],
+                "question": query,
+                "gold_answer": weak_output["gold"],
+                "weak_answer": weak_output.get("pred"),
+                "weak_correct": int(weak_label),
+                "strong_answer": strong_output.get("pred"),
+                "strong_correct": int(strong_label),
+                "decisions": decisions,
+            }
+        )
+
     return {
-        "router": router,
-        "target_share": float(target_share),
-        "seed": seed,
-        "realized_strong_share": float(np.mean(routed)),
-        "accuracy": float(np.mean(correct)),
-        "n_test": int(n_test),
+        "notice": "Replay of precomputed outputs. No models run in this app.",
+        "n_test": len(items),
+        "targets": [float(value) for value in TARGET_STRONG_SHARES],
+        "random_seeds": [0, 1, 2],
+        "items": items,
     }
+
+
+def write_demo_predictions(result, output_path):
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
 
 def evaluate(csv_path, thresholds_path):
@@ -266,7 +335,20 @@ def main():
     parser.add_argument("--data", default="data/routing_pilot.csv")
     parser.add_argument("--thresholds", default="results/phase3_thresholds.json")
     parser.add_argument("--output-dir", default="results")
+    parser.add_argument("--save-demo-predictions", action="store_true")
+    parser.add_argument("--weak-jsonl", default="data/weak_test.jsonl")
+    parser.add_argument("--strong-jsonl", default="data/strong_test.jsonl")
+    parser.add_argument("--demo-output", default="results/demo_predictions.json")
     args = parser.parse_args()
+    if args.save_demo_predictions:
+        result = build_demo_predictions(
+            args.data, args.thresholds, args.weak_jsonl, args.strong_jsonl
+        )
+        write_demo_predictions(result, args.demo_output)
+        print(f"Saved {result['n_test']} frozen test route records to {args.demo_output}")
+        print("No answer models were run; existing weak/strong JSONL outputs were reused.")
+        return
+
     result = evaluate(args.data, args.thresholds)
     write_outputs(result, args.output_dir)
     print(f"Test rows evaluated: {result['n_test']}")

@@ -1,4 +1,5 @@
 .venv/
+.venv-demo/
 data/
 results/
 .env

@@ -83,12 +83,13 @@ Always weak achieved 72.0% accuracy at a 0% strong-call share. Always strong ach
 
 ## 7. Current status and work not done
 
-- The 20-row training hand-check follow-up is not present in this checkout; no correction request is recorded here.
+- A deterministic 20-row training-only hand-check review is prepared at `notes/phase2_handcheck_review.md`; user review and any correction decision remain pending.
 - Phase 2.6 training-only classifier, validation checks, and thresholds are complete. Validation AUROC is 0.4943; the result is weak and is not tuned.
 - Phase 2.7 held-out evaluation and verification are complete. Results are reported above; do not change the router, thresholds, parser, or evaluator based on them.
-- The eight-slide presentation is built at `presentation/RouteLLM_Style_Router_Prototype.pptx`; its source map is `notes/presentation_sources.md`. The deck remains uncommitted because no team approval to commit it is recorded.
+- The eight-slide presentation is built at `presentation/RouteLLM_Style_Router_Prototype.pptx`; its source map is `notes/presentation_sources.md`. The user approved including the deck in the current push on 2026-10-30.
 - Phase 2.8 code, results/notes, and documentation commits are on `surya-phase2`; no PR was opened. The result files and presentation deck remain uncommitted because they are ignored or lack recorded team approval.
-- A recorded backup demo is not done. A demo app is out of scope.
+- The local GUI in `gui/index.html` and `src/router_gui.py` uses RouteLLM 0.2.0's built-in BERT router through `Controller.route()`, then calls the selected local Qwen2.5 answer model via Ollama and displays its response. It uses RouteLLM's default preference-trained checkpoint and does not use or modify this project's correctness classifier. The user approved the checkpoint and answer-model downloads. The default GUI is at `http://127.0.0.1:8000`; questions and answers are not saved and no cloud API is used. A recorded backup demo is not done.
+- The Streamlit replay app at `app/demo.py` is built and running at `http://127.0.0.1:8501`. It displays saved answer outputs for the 200 pilot questions and does not run models or accept arbitrary prompts. After explicit user approval, the frozen router was applied once more to the test prompts to materialize the routes needed for replay; no thresholds were tuned and aggregate evaluation files were not rewritten. All 14 supported summary rows match `results/cost_quality.csv`. See `notes/phase5_demo.md`.
 
 ## 8. How to reproduce the labeling setup
 
@@ -139,6 +140,9 @@ The notebook outputs files in its current Colab working directory; download is e
 | `src/answer_parsers.py` | GSM8K numeric and ARC multiple-choice answer parsers. |
 | `src/router_correctness.py` | Training-only TF-IDF plus logistic-regression classifier and validation-only threshold calibration. |
 | `src/evaluate_routers.py` | Frozen one-time test evaluation and output generation. |
+| `src/router_gui.py` | Local GUI server backed by the installed RouteLLM 0.2.0 `Controller.route()` BERT path and Ollama answer models. |
+| `gui/index.html` | RouteLLM BERT prompt, threshold, and destination interface. |
+| `notes/phase5_gui.md` | Router choice, runtime requirements, and download status. |
 | `notes/phase4_checks.md` | Test result comparisons and hand recomputation. |
 | `notes/prereg_2_7.md` | Freeze commit, checksums, thresholds, and evaluation rules. |
 | `notes/presentation_sources.md` | Slide-by-slide content source map and visual verification notes. |
