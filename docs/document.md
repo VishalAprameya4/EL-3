@@ -35,10 +35,17 @@ The table reports correctness accuracy on the 300 training examples, broken down
 
 Among the same 300 training items, **55** were weak-wrong/strong-right. This is a training-split count only.
 
+### Training-only answer review
+
+- Across the training outputs, there are **16 weak-model** and **6 strong-model** fallback-format rows where the parsed answer is wrong against the dataset gold. Manual review classifies the 22 wrong fallback rows as **7 extraction/parser failures**, **7 incomplete generations**, and **8 wrong-reasoning answers**. These counts use training outputs only.
+- There are **25 training rows** where both models' parsed predictions differ from the dataset gold answer.
+- **Item 4718 is confirmed:** the question gives 3 writing hours per night at 5 pages per hour, so 735 pages take 49 nights, or 7 weeks. The gold answer 7 matches the question.
+- **Item 6286 is ambiguous:** the dataset gold answer is 27,201, counting the queen as one additional bee; both model predictions are 27,200 and do not count the queen. The mismatch is recorded with this wording ambiguity.
+
 ## 4. Known issues and caveats
 
 - **Fallback-format generations:** The parser used the last number in 43 weak-model training outputs and 9 strong-model training outputs. Training accuracy for those rows was 27/43 (weak) and 3/9 (strong). This fallback is less constrained than an explicitly boxed final answer and merits review.
-- **Possible gold-answer concerns:** Items 4718 and 6286 have been raised as possible gold-answer concerns. The available repository evidence does not confirm that either source gold answer is wrong, so both concerns remain **not verified**.
+- **Item 6286 wording ambiguity:** The gold answer counts the queen in addition to the hive's 27,200 bees; both model outputs give 27,200 without that extra bee. The source answer is retained and the ambiguity is noted above.
 - **Split-local IDs:** `item_id` is the original row index within a dataset split, not a globally unique ID. Five numeric IDs occur in both the train and held-out JSONL ID sets: 186, 331, 589, 893, and 1203. This identifier overlap alone does not show that the questions themselves are duplicated; use `(split, item_id)` when joining these records.
 - The pilot is small and based on GSM8K and one weak/strong model pair. Results describe this setup only.
 
