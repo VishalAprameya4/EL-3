@@ -6,3 +6,10 @@ results/
 __pycache__/
 *.pyc
 .DS_Store
+
+# FinQA inference results (large, git-ignored)
+datasets/finqa/results/
+
+# FinQA raw dataset (cloned separately, not committed)
+Datasets/FinQA/
+Datasets/Fin QA/
