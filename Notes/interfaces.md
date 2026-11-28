@@ -1,0 +1,36 @@
+# Interfaces (agreed formats)
+
+Don't change these without telling the team. B, C, D all build against them.
+
+## 1. Labels file (one row per question)
+```
+item_id, group, source, split, message,
+weak_answer, strong_answer,
+weak_correct, strong_correct, strong_needed
+```
+- `group`: facts / maths / knowledge / finance
+- `split`: train / dev / test
+- `*_correct`, `strong_needed`: 0 or 1
+
+Used by: B (grading), D (eval)
+
+## 2. Router function
+```python
+route(message) -> {
+    "model": "qwen2.5:1.5b" | "qwen2.5:7b" | None,
+    "p_strong_needed": float,
+    "threshold": float,
+    "latency_ms": float,
+    "reason": "router" | "non_english" | "too_long" | "fallback" | "empty",
+}
+```
+Used by: C (app), D (eval)
+(C can start with a fake `route()` that returns fixed values)
+
+## 3. Thresholds file (JSON)
+```json
+{ "0.10": 0.83, "0.25": 0.71, "0.50": 0.52, "0.75": 0.33, "0.90": 0.18 }
+```
+target strong share → threshold. Numbers above are made up, just the shape.
+
+Used by: C (slider), D (eval)
