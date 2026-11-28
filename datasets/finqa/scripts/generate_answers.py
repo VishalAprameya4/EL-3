@@ -23,27 +23,58 @@ import time
 import requests
 
 MODELS = {
-    "weak":   "qwen2.5:1.5b",
-    "strong": "qwen2.5:7b",
+    "weak":   "Qwen3.5:2B",
+    "strong": "llama3.1:8b",
 }
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
+OLLAMA_CHAT_URL = "http://localhost:11434/api/chat"
+
+SYSTEM_MSG = (
+    "/no_think\n"   # Disable Qwen3.5 thinking mode — answer directly
+    "You are a financial analyst. "
+    "When given a question and financial context, answer with ONLY the final numeric answer. "
+    "No explanation. No units. No working. Just the number."
+)
 
 
-def call_ollama(prompt: str, model: str, timeout: int = 120) -> str:
+def extract_final_number(text: str) -> str:
+    """Pull the last standalone number from text — handles thinking-model leakage."""
+    import re
+    # Remove formatting
+    text = re.sub(r"[,$%*_]", "", text)
+    matches = re.findall(r"-?\d+(?:\.\d+)?", text)
+    return matches[-1] if matches else text.strip()
+
+
+def call_ollama(prompt: str, model: str, timeout: int = 180) -> str:
+    """Use the chat endpoint so context length is handled correctly."""
     payload = {
         "model": model,
-        "prompt": prompt,
         "stream": False,
         "options": {
-            "temperature": 0,       # greedy decoding for reproducibility
-            "num_predict": 64,      # answers are short numbers
+            "temperature": 0,
+            "num_predict": 512,
+            "num_ctx": 4096,        # explicit context window
         },
+        "messages": [
+            {"role": "system", "content": SYSTEM_MSG},
+            {"role": "user",   "content": prompt},
+        ],
     }
     try:
-        resp = requests.post(OLLAMA_URL, json=payload, timeout=timeout)
+        resp = requests.post(OLLAMA_CHAT_URL, json=payload, timeout=timeout)
         resp.raise_for_status()
-        return resp.json().get("response", "").strip()
+        data = resp.json()
+        msg = data.get("message", {})
+        content = msg.get("content", "").strip()
+
+        # Fallback: if content empty, extract from thinking field
+        if not content:
+            thinking = msg.get("thinking", "")
+            if thinking:
+                content = extract_final_number(thinking)
+
+        return content
     except Exception as e:
         return f"ERROR: {e}"
 
