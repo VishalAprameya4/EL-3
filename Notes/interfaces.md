@@ -16,7 +16,7 @@ Used by: B (grading), D (eval)
 
 ## 2. Router function
 ```python
-route(message) -> {
+route(message, target_share=0.50) -> {   # target_share = slider value (0.10 … 0.90)
     "model": "qwen2.5:1.5b" | "qwen2.5:7b" | None,
     "p_strong_needed": float,
     "threshold": float,

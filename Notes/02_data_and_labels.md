@@ -29,7 +29,8 @@
 - pool everything, 70 / 15 / 15 (train / dev / test)
 - stratify by group + label
 - remove duplicates / near-duplicates first
-- official test questions only go into our test
+- datasets with a real train split (TriviaQA, NQ-Open, GSM8K, MATH): their train questions → our train/dev, their official test (or val for TriviaQA/NQ) → our test only
+- datasets that only have a test split (MMLU-Pro, FinKnow, MMLU finance subjects): we split them 70/15/15 ourselves – say so in the report
 - fixed seed
 - test split frozen in a commit, used **once** at the end
 
