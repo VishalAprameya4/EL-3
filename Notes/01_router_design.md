@@ -29,6 +29,19 @@ Plan:
 2. check which ones actually fine-tune on 6 GB
 3. train the ones that fit, pick on **dev only**
 
+Token lengths (2026-11-29, Laya tokenizer, ~120 random questions per dataset):
+| dataset | median | p90 | max | over 320 |
+|---|---|---|---|---|
+| TriviaQA | 14 | 21 | 28 | 0% |
+| NQ-Open | 10 | 13 | 22 | 0% |
+| GSM8K | 56 | 84 | 118 | 0% |
+| MATH (algebra + number theory) | 33 | 83 | 531 | 3% |
+| MMLU-Pro general (with options) | 165 | 297 | 567 | 9% |
+| MMLU-Pro business/econ | 134 | 223 | 398 | 2% |
+| FinKnow (with options) | 62 | 126 | 207 | 0% |
+
+→ English checkpoint's ~320 limit is fine for almost everything. Only long MMLU-Pro MCQs get cut. Real chat messages (WildChat) still to check.
+
 ## Calibration
 - Laya is over-confident out of the box
 - we fit temperature + thresholds on **our own dev split** (not Laya's built-in slice)

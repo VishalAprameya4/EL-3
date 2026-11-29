@@ -12,3 +12,4 @@ transformers==5.17.0
 numpy==2.5.3
 scikit-learn==1.9.1
 requests==2.33.1
+pyarrow==26.0.1
