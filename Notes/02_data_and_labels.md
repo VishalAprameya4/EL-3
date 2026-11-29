@@ -41,6 +41,13 @@
 - MCQ: letter matches (or exact option text)
 - TriviaQA / NQ: normalise, answer contains one of the gold aliases
 - **hand-check 100 graded train answers** before freezing the rules
+- code: `scripts/generate_answers.py` (runs both models, saves raw replies, resumable) → `scripts/grade_answers.py` (grader `g1`, seconds to re-run) → `data/labels/graded.jsonl`
+- tests: `python tests/test_grading.py` – 39 cases from what we actually saw ("B and F", "3.89 eV", `\boxed`, "I think…")
+- checked on the 20 prompt-trial v2 answers: all graded as a human would, except the open question below
+- for Vishal:
+  - [ ] hand check: `python scripts/grade_answers.py --handcheck 100` → `data/labels/handcheck.csv` (train-side only), fill `human_says`, fix rules where they disagree, bump `GRADER_VERSION`
+  - [ ] decide: "2007" vs gold "June 29, 2007" (and "53" vs "about 53 years old") – keep strict, or accept when the gold contains the answer?
+  - [ ] later: hand-grade 50 WildChat sanity answers
 
 ## Splits
 - pool everything, 70 / 15 / 15 (train / dev / test)
@@ -77,3 +84,12 @@
 ## Budget
 - first: timing pilot, ~50 questions per group
 - then ~24 h GPU total (overnight runs) → hopefully ~1000 per group
+
+### Timing test (2026-11-29, after reboot, first 200 of the labelling order)
+- GPU back to normal: 7B **33.6 tok/s**, 1.5B 34 tok/s (was 3.5 tok/s while throttled)
+- 200 questions × 2 models = 22 min → ~6.5 s per question → **whole sample (5,997) ≈ 11 h**, one overnight run. No need to cut the sample.
+- graded (`g1`): 1.5B right 36%, 7B right 56%, **strong_needed 28%**
+  - facts 14 / 26 / 18%, maths 42 / 74 / 36%, knowledge 32 / 56 / 36%, finance 56 / 68 / 22%
+  - NQ is very hard for both (1/24 right, real wrong answers, not grading) → mostly "both wrong" → weak
+  - 1.5B GSM8K 54% – probably "concisely" makes it skip reasoning. Real product behaviour, fine as a label.
+- known prompt quirk, **kept v2 on purpose** (2/26 TriviaQA): 7B sometimes answers non-MCQ trivia with a letter ("Final answer: S." for Socrates, "B" with no options) because of the "give its letter" sentence. Minor, goes in limitations.

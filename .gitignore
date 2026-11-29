@@ -1,6 +1,7 @@
 .venv/
 .venv-demo/
-data/
+data/raw/
+data/pool/pool.jsonl
 results/
 artifacts/
 .env
