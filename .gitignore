@@ -7,3 +7,6 @@ artifacts/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Raw datasets are downloaded locally, never committed
+Datasets/
