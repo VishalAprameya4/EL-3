@@ -29,6 +29,9 @@
 - pool everything, 70 / 15 / 15 (train / dev / test)
 - stratify by group + label
 - remove duplicates / near-duplicates first
+  - done in `scripts/build_pool.py`: dedupe by **question text ignoring MCQ options** (MMLU-Pro reuses MMLU / MATH / TriviaQA questions with new options, and FinKnow overlaps MMLU). Keep one copy: test-side > ours > train-side.
+  - pool after dedupe: 211,263 questions (facts 177,534 · maths 21,208 · knowledge 9,816 · finance 2,705)
+  - near-duplicates (almost the same wording) → still to do, at the split step
 - datasets with a real train split (TriviaQA, NQ-Open, GSM8K, MATH): their train questions → our train/dev, their official test (or val for TriviaQA/NQ) → our test only
 - datasets that only have a test split (MMLU-Pro, FinKnow, MMLU finance subjects): we split them 70/15/15 ourselves – say so in the report
 - fixed seed
