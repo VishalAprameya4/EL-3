@@ -48,7 +48,15 @@
 - remove duplicates / near-duplicates first
   - done in `scripts/build_pool.py`: dedupe by **question text ignoring MCQ options** (MMLU-Pro reuses MMLU / MATH / TriviaQA questions with new options, and FinKnow overlaps MMLU). Keep one copy: test-side > ours > train-side.
   - pool after dedupe: 211,263 questions (facts 177,534 · maths 21,208 · knowledge 9,816 · finance 2,705)
-  - near-duplicates (almost the same wording) → still to do, at the split step
+  - near-duplicates (almost the same wording) → done in `scripts/make_sample.py`, on the labelling sample only (not the whole pool):
+    - TF-IDF char 5-grams, MCQ options + LaTeX command names removed, cut-off **0.85**
+    - twins aren't deleted, they're grouped into a cluster and the whole cluster goes into ONE split
+    - only exception: twin of an official-test question → the non-test copy is dropped (test can't move)
+    - first try without LaTeX stripping flagged unrelated MATH precalculus questions (all full of `\begin{pmatrix}`) → fixed
+    - sample (seed 0, 1500/group): 52 twin pairs, 75 questions in clusters, 3 dropped. Mostly templates ("for matrix A = … determinant", truth-table questions), a few typo copies.
+    - known: short NQ questions sharing a title can score just over 0.85 ("Where was Robin Hood Prince of Thieves made?" vs "Who played Much in …") → 1 harmless drop
+- order: sample now → label → split. Split happens **after** labelling because we stratify by label.
+- sample file has `allowed` (splits a question may go to), `cluster_id`, and `order` (labelling order: groups take turns, so stopping early still gives a balanced set)
 - datasets with a real train split (TriviaQA, NQ-Open, GSM8K, MATH): their train questions → our train/dev, their official test (or val for TriviaQA/NQ) → our test only
 - datasets that only have a test split (MMLU-Pro, FinKnow, MMLU finance subjects): we split them 70/15/15 ourselves – say so in the report
 - fixed seed
