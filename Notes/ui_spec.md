@@ -218,7 +218,7 @@ The real one will be `from router import route` (or similar) with the **same** s
   "model": "qwen2.5:1.5b",
   "stream": true,
   "keep_alive": "30m",
-  "options": {"temperature": 0, "num_ctx": 2048, "num_predict": 512},
+  "options": {"temperature": 0, "num_ctx": 2048, "num_predict": 1024},
   "messages": [
     {"role": "system", "content": "<SYSTEM PROMPT>"},
     {"role": "user",   "content": "<latest user message>"}
@@ -226,12 +226,12 @@ The real one will be `from router import route` (or similar) with the **same** s
 }
 ```
 
-**System prompt (agreed – exact text, same one used for labelling):**
+**System prompt (agreed, frozen v2 – read it from `config/generation.json`, don't copy-paste):**
 ```
-Answer helpfully and concisely. When the question has one definite answer, end with a line `Final answer: …`
+Answer helpfully and concisely. If the question has a single definite answer (a number, name, date or option), finish with a last line in the form `Final answer: <answer>`. For multiple-choice questions, choose exactly one option and give its letter.
 ```
 
-**Options (agreed – must match labelling, don't tweak):** temperature 0, context 2048, max 512 output tokens.
+**Options (agreed – must match labelling, don't tweak):** temperature 0, context 2048, max 1024 output tokens. Load them from `config/generation.json` (`ollama_options`) so the app can never drift from labelling.
 
 **Streaming:** the response is one JSON object per line. Each has `message.content` (a text chunk) and `done`. Yield chunks into `st.write_stream(...)`. The last line (`done: true`) has timing info (`total_duration`, `eval_count`) if you want "answered in X s".
 
@@ -241,7 +241,7 @@ Answer helpfully and concisely. When the question has one definite answer, end w
 | connection refused | "Ollama isn't running" |
 | 404 / model not found | "Model not installed – run `ollama pull …`" |
 | timeout (suggestion: 120 s) | "The model took too long, try again" |
-| stopped at 512 tokens (`done_reason: "length"`) | (suggestion) small tag "reply cut at 512 tokens" |
+| stopped at 1024 tokens (`done_reason: "length"`) | (suggestion) small tag "reply cut at 1024 tokens" |
 
 `keep_alive` keeps the model in memory between messages so it doesn't reload every time.
 
