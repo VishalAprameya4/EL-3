@@ -92,4 +92,5 @@
   - facts 14 / 26 / 18%, maths 42 / 74 / 36%, knowledge 32 / 56 / 36%, finance 56 / 68 / 22%
   - NQ is very hard for both (1/24 right, real wrong answers, not grading) → mostly "both wrong" → weak
   - 1.5B GSM8K 54% – probably "concisely" makes it skip reasoning. Real product behaviour, fine as a label.
+- overnight run 1 (2026-11-29/30): stopped at 1,354 questions after 4.5 h. Ollama was **killed for running out of RAM**. llama.cpp keeps a prompt cache in RAM of up to 8 GB *per loaded model*, so 2 models could use up to 16 GB on a 15 GB laptop. Fix: `LLAMA_ARG_CACHE_RAM=0` in the Ollama service (our prompts share nothing beyond the system prompt, so the cache gives us nothing). `generate_answers.py` now waits and retries if Ollama restarts. Answers already saved are unaffected (temperature 0, same models).
 - known prompt quirk, **kept v2 on purpose** (2/26 TriviaQA): 7B sometimes answers non-MCQ trivia with a letter ("Final answer: S." for Socrates, "B" with no options) because of the "give its letter" sentence. Minor, goes in limitations.
