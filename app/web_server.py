@@ -46,6 +46,11 @@ class LayaHandler(SimpleHTTPRequestHandler):
         port = self.server.server_address[1]
         return self.headers.get("Host") in {f"127.0.0.1:{port}", f"localhost:{port}"}
 
+    def send_head(self):
+        if urlsplit(self.path).path in {"/console", "/console/"}:
+            self.path = "/index.html"
+        return super().send_head()
+
     def do_GET(self):
         if not self.valid_host():
             self.json_response(403, {"message": "Open Laya at its localhost address."})
@@ -61,7 +66,7 @@ class LayaHandler(SimpleHTTPRequestHandler):
                 "models": models, "serviceIssue": service_issue, "routerIssue": issue,
             })
             return
-        if path == "/" or path.startswith("/assets/") or path in {"/laya.svg", "/routing-knot.webp"}:
+        if path.startswith("/assets/") or path in {"/", "/console", "/console/", "/laya.svg", "/routing-knot.webp"}:
             super().do_GET()
             return
         self.send_error(404)

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   MotionConfig, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion,
@@ -6,9 +6,10 @@ import {
 } from 'motion/react';
 
 import DecryptedText from './react-bits/DecryptedText.jsx';
-import Console from './Console.jsx';
 import { Arrow, Brand, Diagram } from './graphics.jsx';
 import './style.css';
+
+const Console = lazy(() => import('./Console.jsx'));
 
 const steps = [
   { label: 'Input', heading: 'Start with a thought.', text: 'An equation, a code question, a half-formed idea. Laya looks at the message you just sent.' },
@@ -25,7 +26,7 @@ function Header() {
           <a href="#signal">Signal path</a>
           <a href="#engines">Engines</a>
         </nav>
-        <a href="#console" className="nav-cta">Open console <Arrow /></a>
+        <a href="/console" className="nav-cta">Open console <Arrow /></a>
       </div>
     </header>
   );
@@ -73,7 +74,7 @@ function Hero() {
             <span className="reveal-line bright"><span>Two paths.</span></span></h1>
           <p className="entrance">Meet Laya. A local AI that picks which Qwen model answers each question.</p>
           <div className="hero-actions entrance">
-            <a href="#console" className="cta cta-lime">Enter the console <Arrow /></a>
+            <a href="/console" className="cta cta-lime">Enter the console <Arrow /></a>
             <a href="#signal" className="text-action">Follow the signal</a>
           </div>
         </div>
@@ -167,13 +168,17 @@ function App() {
         <Hero />
         <Trace />
         <Engines />
-        <Console />
       </main>
       <footer className="foot">
-        <div className="shell"><a className="wordmark" href="#top"><Brand />laya<span>.</span></a><p>Runs locally. Chats live in this tab.</p><a href="#top">Back to top</a></div>
+        <div className="shell"><a className="wordmark" href="#top"><Brand />laya<span>.</span></a><p>Runs locally. Chats live in this tab.</p><a href="/console">Open console</a></div>
       </footer>
     </MotionConfig>
   );
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+const onConsole = window.location.pathname.replace(/\/$/, '') === '/console';
+if (onConsole) document.title = 'Laya Console';
+
+createRoot(document.getElementById('root')).render(
+  onConsole ? <Suspense fallback={<p className="console-loading" role="status">Opening Laya Console…</p>}><Console /></Suspense> : <App />,
+);

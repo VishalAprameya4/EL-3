@@ -11,7 +11,7 @@ npm --prefix web run build
 python -m app.web_server
 ```
 
-Open `http://127.0.0.1:8502`. For frontend work, keep the Python server running and use `npm --prefix web run dev`.
+Open `http://127.0.0.1:8502` for the landing page or `http://127.0.0.1:8502/console` for the chat workspace. For frontend work, keep the Python server running and use `npm --prefix web run dev`.
 
 Live chat needs both Ollama model tags, `qwen2.5:1.5b` and `qwen2.5:7b`, and the team's [router and calibration artifacts](../Notes/laya_training_brief.md). The team router is a top-level `router.py` that provides the [agreed route function](../Notes/interfaces.md#2-router-function). The app reads the [frozen generation configuration](../config/generation.json) and keeps chats in the active tab.
 

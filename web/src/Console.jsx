@@ -1,15 +1,17 @@
 import { memo, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Arrow, Brand } from './graphics.jsx';
+import ConsoleSignal from './ConsoleSignal.jsx';
+import './console.css';
 
 const Answer = lazy(() => import('./Answer.jsx'));
 const WEAK = 'qwen2.5:1.5b';
 const STRONG = 'qwen2.5:7b';
 const TARGETS = [[10, 'Cheapest'], [25, 'Efficient'], [50, 'Balanced'], [75, 'Advanced'], [90, 'Best']];
 const EXAMPLES = [
-  ['Math', 'Two fair dice are rolled. What is the probability that their sum is 9? Show the reasoning.'],
-  ['Finance', 'How can a profitable business still run out of cash? Give a simple numerical example.'],
-  ['Logic', 'Four tasks, A, B, C, and D, must run in order. A is before C, D is before B, B is before C, and A is after B. What is the only valid order?'],
-  ['Code', 'Write a short Python function that removes duplicates, preserving order. Explain its time complexity.'],
+  ['Math', 'Work out the odds', 'Two fair dice are rolled. What is the probability that their sum is 9? Show the reasoning.'],
+  ['Finance', 'Trace the cash flow', 'How can a profitable business still run out of cash? Give a simple numerical example.'],
+  ['Logic', 'Find the right order', 'Four tasks, A, B, C, and D, must run in order. A is before C, D is before B, B is before C, and A is after B. What is the only valid order?'],
+  ['Code', 'Deduplicate a list', 'Write a short Python function that removes duplicates, preserving order. Explain its time complexity.'],
 ];
 const PHASE = { routing: 'Evaluating prompt', retry: 'Direct 7B retry', waiting: 'Waiting for Ollama', generating: 'Receiving response' };
 let nextId = 0;
@@ -208,75 +210,117 @@ export default function Console() {
     submit(input);
   }
 
+  const lastReply = allReplies.reduce((latest, reply) => !latest || reply.id > latest.id ? reply : latest, null);
+  const liveReply = allReplies.find(reply => reply.phase) ?? lastReply;
+  const routeText = liveReply?.phase ? PHASE[liveReply.phase]
+    : liveReply?.error ? 'Reply interrupted'
+    : liveReply?.model ? 'Response delivered'
+    : liveReply ? 'No model needed' : 'Awaiting prompt';
+
+  function clearChat() {
+    setTurns([]);
+    setInput('');
+    follow.current = true;
+    inputNode.current?.focus();
+  }
+
   return (
-    <section id="console" className="console-section">
-      <div className="shell">
-        <div className="console-intro">
-          <div><div className="section-kicker mono"><span /> THE CONSOLE</div>
-            <h2>Send a <em>signal.</em></h2></div>
-          <p>Ask a question and watch which model Laya picks. Your conversation lives in this tab.</p>
+    <div className="console-page">
+      <a href="#workspace" className="skip">Skip to console</a>
+      <header className="console-top">
+        <div className="console-top-inner">
+          <a className="wordmark" href="/" aria-label="Laya home"><Brand />laya<span>.</span></a>
+          <span className="console-brand mono">Console</span>
+          <a href="/" className="console-home"><Arrow /> Back to Laya</a>
         </div>
-        <div className="station">
-          <header className="station-bar mono"><div><Brand /> LAYA<span> / CONSOLE</span></div>
-            <button type="button" onClick={() => { setTurns([]); setInput(''); follow.current = true; inputNode.current?.focus(); }}
-              disabled={!turns.length || busy}>Clear chat</button>
+      </header>
+
+      <main className="console-layout">
+        <aside className="station-controls" id="routing-controls" aria-label="Routing controls">
+          <div className="control-heading"><h2>Routing controls</h2><a href="#workspace">Back to console</a></div>
+          <Runtime status={status} refresh={refresh} />
+          <fieldset className="target">
+            <legend className="mono">7B target share</legend>
+            <div className="target-options">
+              {TARGETS.map(([share, name]) => <label key={share} title={name}>
+                <input type="radio" name="target" value={share} checked={target === share} disabled={busy}
+                  onChange={() => setTarget(share)} /><span>{share}%<span className="sr-only"> {name}</span></span>
+              </label>)}
+            </div>
+            <p>{TARGETS.find(([share]) => share === target)[1]} · {target}% target</p>
+          </fieldset>
+
+          <div className="session-panel">
+            <h3 className="mono">This session</h3>
+            <div className="session-total"><strong>{actual}</strong><span>Actual 7B share</span></div>
+            <div className="session-distribution" aria-hidden="true" data-empty={!replies.length}>
+              <i style={{ width: replies.length ? ((replies.length - strong) / replies.length * 100) + '%' : 0 }} />
+            </div>
+            <div className="session-counts mono"><span>1.5B <b>{replies.length - strong}</b></span>
+              <span>7B <b>{strong}</b></span><span>Retries <b>{retries}</b></span></div>
+          </div>
+          <p className="console-privacy"><i /> Chat stays in this tab.</p>
+        </aside>
+
+        <section id="workspace" className="console-deck" aria-label="Laya workspace" tabIndex="-1">
+          <h1 className="sr-only">Laya Console</h1>
+          <header className="deck-bar">
+            <div className="deck-state mono" role="status"><i data-active={busy} />{routeText}</div>
+            <div className="deck-actions">
+              <a className="controls-link" href="#routing-controls">Settings</a>
+              <button type="button" className="clear-chat" onClick={clearChat} disabled={!turns.length || busy}>Clear chat</button>
+            </div>
           </header>
-          <div className="station-body">
-            <aside className="station-controls" aria-label="Routing controls">
-              <Runtime status={status} refresh={refresh} />
-              <fieldset className="target">
-                <legend className="mono">TARGET SHARE TO 7B</legend>
-                <div className="target-options">
-                  {TARGETS.map(([share, name]) => <label key={share} title={name}>
-                    <input type="radio" name="target" value={share} checked={target === share} disabled={busy}
-                      onChange={() => setTarget(share)} /><span>{share}%<span className="sr-only"> {name}</span></span>
-                  </label>)}
-                </div>
-                <p>{TARGETS.find(([share]) => share === target)[1]} · {target}% target</p>
-              </fieldset>
-              <div className="session-stats mono">
-                <span>7B SHARE <b>{actual}</b></span><span>RETRIES <b>{retries}</b></span>
-              </div>
-              <div className="session-distribution" aria-hidden="true" data-empty={!replies.length}>
-                <i style={{ width: replies.length ? ((replies.length - strong) / replies.length * 100) + '%' : 0 }} />
-              </div>
-              <div className="session-counts mono"><span>1.5B <b>{replies.length - strong}</b></span><span>7B <b>{strong}</b></span></div>
-            </aside>
-            <div className="terminal">
-              <div className="terminal-scroll" role="region" aria-label="Chat transcript" ref={scroll}
+
+          {turns.length ? (
+            <div className="conversation-layout">
+              <div className="terminal-scroll" role="region" aria-label="Chat transcript" tabIndex="0" ref={scroll}
                 onScroll={event => {
                   const node = event.currentTarget;
                   follow.current = node.scrollHeight - node.scrollTop - node.clientHeight < 100;
                 }}>
-                {turns.length ? turns.map(turn => <Turn key={turn.id} turn={turn} onRetry={onRetry} busy={busy} />) : (
-                  <div className="empty-console">
-                    <span className="terminal-glyph" aria-hidden="true"><Brand /></span>
-                    <h3>What’s on your mind?</h3>
-                    <div className="prompt-options" aria-label="Example prompts">
-                      {EXAMPLES.map(([label, prompt]) => <button type="button" key={label} title={prompt}
-                        onClick={() => { setInput(prompt); inputNode.current?.focus({ preventScroll: true }); }}>{label} <Arrow /></button>)}
-                    </div>
-                  </div>
-                )}
+                {turns.map(turn => <Turn key={turn.id} turn={turn} onRetry={onRetry} busy={busy} />)}
               </div>
-              {status?.routerIssue && <p className="setup-message" role="status"><strong>Router setup needed.</strong> {status.routerIssue}</p>}
-              <form className="composer" onSubmit={send}>
-                <label className="sr-only" htmlFor="prompt">Your prompt</label>
-                <textarea id="prompt" ref={inputNode} rows="2" maxLength={12_000}
-                  value={input} onChange={event => setInput(event.target.value)} disabled={busy} placeholder="Type a prompt…"
-                  onKeyDown={event => {
-                    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
-                      event.preventDefault();
-                      if (ready) send(event);
-                    }
-                  }} />
-                <button type="submit" className="send" disabled={!ready || !input.trim() || busy}
-                  aria-label={busy ? 'Processing prompt' : 'Send prompt'} title="Send prompt"><Arrow /></button>
-              </form>
+              <div className="route-monitor">
+                <div className="monitor-label mono">Signal path</div>
+                <ConsoleSignal model={liveReply?.model} phase={liveReply?.phase} />
+                <div className="monitor-caption mono">{liveReply?.model ?? routeText}</div>
+              </div>
             </div>
+          ) : (
+            <div className="prompt-rack">
+              <div className="prompt-rack-label mono">Try a prompt</div>
+              <div className="prompt-options" aria-label="Example prompts">
+                {EXAMPLES.map(([label, title, prompt]) => (
+                  <button type="button" key={label} title={prompt}
+                    onClick={() => { setInput(prompt); inputNode.current?.focus(); }}>
+                    <span className="mono">{label}</span><strong>{title}</strong><Arrow />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="console-input-area">
+            {status?.routerIssue && <p className="setup-message" role="status"><strong>Router setup needed.</strong> {status.routerIssue}</p>}
+            <form className="composer" onSubmit={send}>
+              <label className="sr-only" htmlFor="prompt">Your prompt</label>
+              <span className="composer-lead" aria-hidden="true">›_</span>
+              <textarea id="prompt" ref={inputNode} rows="2" maxLength={12_000}
+                value={input} onChange={event => setInput(event.target.value)} disabled={busy} placeholder="Type a prompt…"
+                onKeyDown={event => {
+                  if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                    event.preventDefault();
+                    if (ready) send(event);
+                  }
+                }} />
+              <button type="submit" className="send" disabled={!ready || !input.trim() || busy}
+                aria-label={busy ? 'Processing prompt' : 'Send prompt'} title="Send prompt"><span>Send</span><Arrow /></button>
+            </form>
+            <div className="composer-foot mono"><span>English prompts</span><span><kbd>Enter</kbd> to send</span></div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      </main>
+    </div>
   );
 }
