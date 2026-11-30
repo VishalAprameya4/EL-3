@@ -26,7 +26,7 @@ export function Diagram({ stage, animate }) {
   const pulse = stage === 2 ? trunk + small.slice(8) : trunk;
   return (
     <svg className="diagram" viewBox="0 0 640 365" role="img"
-      aria-label={['One prompt enters Laya', 'Laya considers two possible routes', 'Illustration of one selected route, through Qwen 1.5B'][stage]} data-stage={stage}>
+      aria-label={['A prompt enters the Laya router', 'The router considers two possible routes', 'Illustration of one selected route, through Qwen 1.5B'][stage]} data-stage={stage}>
       <defs>
         <pattern id={grid} width="25" height="25" patternUnits="userSpaceOnUse">
           <path d="M25 0H0V25" fill="none" stroke="#2d3320" strokeWidth="1" />

@@ -92,5 +92,8 @@
   - facts 14 / 26 / 18%, maths 42 / 74 / 36%, knowledge 32 / 56 / 36%, finance 56 / 68 / 22%
   - NQ is very hard for both (1/24 right, real wrong answers, not grading) → mostly "both wrong" → weak
   - 1.5B GSM8K 54% – probably "concisely" makes it skip reasoning. Real product behaviour, fine as a label.
-- overnight run 1 (2026-11-29/30): stopped at 1,354 questions after 4.5 h. Ollama was **killed for running out of RAM**. llama.cpp keeps a prompt cache in RAM of up to 8 GB *per loaded model*, so 2 models could use up to 16 GB on a 15 GB laptop. Fix: `LLAMA_ARG_CACHE_RAM=0` in the Ollama service (our prompts share nothing beyond the system prompt, so the cache gives us nothing). `generate_answers.py` now waits and retries if Ollama restarts. Answers already saved are unaffected (temperature 0, same models).
+- overnight run 1 (2026-11-29/30): stopped with 1,354 questions done. Ollama was **OOM-killed** (9.1 GB RAM + 4.9 GB swap). Likely cause: llama.cpp's prompt cache in RAM (log showed 8,098 of 8,192 MiB just before). `LLAMA_ARG_CACHE_RAM=0` should turn it off, but that's **untested, and not set on the laptop** (checked 2026-11-30). `generate_answers.py` now retries if Ollama drops the connection (not tested on a real crash).
+- run 2 (laptop, 2026-11-30 19:08-22:07 IST): now 2,534 questions with both answers, 3,463 to go. Normal speed (7B 34 tok/s).
+- re-running gives a different reply sometimes even on the same laptop (1 of 6 in a small test, and it changed right -> wrong; cause not known). Measure it before mixing machines.
+- rows made with `--workers` > 1 include queue wait in `seconds` -> don't use them for speed numbers.
 - known prompt quirk, **kept v2 on purpose** (2/26 TriviaQA): 7B sometimes answers non-MCQ trivia with a letter ("Final answer: S." for Socrates, "B" with no options) because of the "give its letter" sentence. Minor, goes in limitations.
