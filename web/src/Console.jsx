@@ -221,7 +221,7 @@ export default function Console() {
       <a href="#workspace" className="skip">Skip to console</a>
       <header className="console-top">
         <div className="console-top-inner">
-          <a className="wordmark" href="/" aria-label="Spur home"><Brand />spur<span>.</span></a>
+          <a className="wordmark" href="/" aria-label="NexusRoute home"><Brand />NexusRoute<span>.</span></a>
           <a href="/" className="console-home">Home</a>
         </div>
       </header>
@@ -229,7 +229,7 @@ export default function Console() {
       <main className="console-layout">
         <section id="workspace" className="console-workspace" aria-labelledby="workspace-title" tabIndex={-1}>
           <header className="workspace-heading">
-            <h1 id="workspace-title">Ask Spur</h1>
+            <h1 id="workspace-title">Ask NexusRoute</h1>
             {turns.length > 0 && <button type="button" className="clear-chat" onClick={clearChat} disabled={busy}>Clear chat</button>}
           </header>
 

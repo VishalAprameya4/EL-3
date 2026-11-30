@@ -144,6 +144,7 @@
 }
 @media (max-width: 460px) {
   .workspace-heading { margin-bottom: 1.05rem; }
+  .workspace-heading h1 { font-size: clamp(2.2rem, 10vw, 2.8rem); }
   .keyboard-hint { max-width: 13rem; font-size: .69rem; }
   .prompt-rack { margin-top: 1.65rem; }
   .prompt-options { grid-template-columns: 1fr; }

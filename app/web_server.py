@@ -1,4 +1,4 @@
-"""Serve the built Laya React app and its localhost-only inference API."""
+"""Serve the built NexusRoute app and its localhost-only inference API."""
 
 import argparse
 import json
@@ -53,7 +53,7 @@ class LayaHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if not self.valid_host():
-            self.json_response(403, {"message": "Open Laya at its localhost address."})
+            self.json_response(403, {"message": "Open NexusRoute at its localhost address."})
             return
         path = urlsplit(self.path).path
         if path == "/api/status":
@@ -74,7 +74,7 @@ class LayaHandler(SimpleHTTPRequestHandler):
     def do_POST(self):
         origin = self.headers.get("Origin")
         if not self.valid_host() or (origin and origin != f'http://{self.headers.get("Host")}'):
-            self.json_response(403, {"message": "Open Laya at its localhost address."})
+            self.json_response(403, {"message": "Open NexusRoute at its localhost address."})
             return
         if self.path != "/api/chat":
             self.send_error(404)
@@ -100,7 +100,7 @@ class LayaHandler(SimpleHTTPRequestHandler):
             self.json_response(503, {"message": issue})
             return
         if not GENERATION.acquire(blocking=False):
-            self.json_response(409, {"message": "Laya is finishing a response. Try again in a moment."})
+            self.json_response(409, {"message": "NexusRoute is finishing a response. Try again in a moment."})
             return
 
         try:
@@ -158,7 +158,7 @@ def main():
         parser.error("Build the React app with npm ci and npm run build from web/ first.")
     handler = partial(LayaHandler, directory=str(DIST))
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
-        print(f"Laya is ready at http://127.0.0.1:{server.server_address[1]}", flush=True)
+        print(f"NexusRoute is ready at http://127.0.0.1:{server.server_address[1]}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

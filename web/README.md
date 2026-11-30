@@ -1,6 +1,6 @@
-# Spur
+# NexusRoute
 
-Spur is the local assistant built on the Laya router and the two Qwen models. The landing page illustrates the routing steps. The console displays actual results from the router and Ollama.
+NexusRoute is the local assistant built on the Laya router and the two Qwen models. The landing page illustrates the routing steps. The console displays actual results from the router and Ollama.
 
 From the repository root, install the Python dependency and build the frontend.
 
