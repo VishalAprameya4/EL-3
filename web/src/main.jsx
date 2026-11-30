@@ -12,8 +12,8 @@ import './style.css';
 const Console = lazy(() => import('./Console.jsx'));
 
 const steps = [
-  { label: 'Input', heading: 'Start with a thought.', text: 'An equation, a code question, a half-formed idea. Laya looks at the message you just sent.' },
-  { label: 'Decision', heading: 'Find the right engine.', text: 'The router estimates whether the prompt needs more capacity. Your target share controls how often Laya aims to send work to 7B.' },
+  { label: 'Input', heading: 'Start with a thought.', text: 'An equation, a code question, a half-formed idea. Spur looks at the message you just sent.' },
+  { label: 'Decision', heading: 'Find the right engine.', text: 'The router estimates whether the prompt needs more capacity. Your target share controls how often Spur aims to send work to 7B.' },
   { label: 'Output', heading: 'Follow the answer.', text: 'Only the chosen Qwen model runs. Its answer streams back with the route, the score, and the time it took.' },
 ];
 
@@ -21,7 +21,7 @@ function Header() {
   return (
     <header className="bar">
       <div className="shell bar-inner">
-        <a className="wordmark" href="#top" aria-label="Laya home"><Brand />laya<span>.</span></a>
+        <a className="wordmark" href="#top" aria-label="Spur home"><Brand />spur<span>.</span></a>
         <nav aria-label="Main">
           <a href="#signal">Signal path</a>
           <a href="#engines">Engines</a>
@@ -72,7 +72,7 @@ function Hero() {
           </div>
           <h1><span className="reveal-line"><span>One prompt.</span></span>
             <span className="reveal-line bright"><span>Two paths.</span></span></h1>
-          <p className="entrance">Meet Laya. A local AI that picks which Qwen model answers each question.</p>
+          <p className="entrance">Meet Spur. A local assistant that picks which Qwen model answers each question.</p>
           <div className="hero-actions entrance">
             <a href="/console" className="cta cta-lime">Enter the console <Arrow /></a>
             <a href="#signal" className="text-action">Follow the signal</a>
@@ -170,15 +170,15 @@ function App() {
         <Engines />
       </main>
       <footer className="foot">
-        <div className="shell"><a className="wordmark" href="#top"><Brand />laya<span>.</span></a><p>Runs locally. Chats live in this tab.</p><a href="/console">Open console</a></div>
+        <div className="shell"><a className="wordmark" href="#top"><Brand />spur<span>.</span></a><p>Runs locally. Chats live in this tab.</p><a href="/console">Open console</a></div>
       </footer>
     </MotionConfig>
   );
 }
 
 const onConsole = window.location.pathname.replace(/\/$/, '') === '/console';
-if (onConsole) document.title = 'Laya Console';
+if (onConsole) document.title = 'Spur Console';
 
 createRoot(document.getElementById('root')).render(
-  onConsole ? <Suspense fallback={<p className="console-loading" role="status">Opening Laya Console…</p>}><Console /></Suspense> : <App />,
+  onConsole ? <Suspense fallback={<p className="console-loading" role="status">Opening console…</p>}><Console /></Suspense> : <App />,
 );

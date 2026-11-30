@@ -1,6 +1,6 @@
-# Laya Router Chat
+# Spur
 
-The local React experience includes a product introduction, a scroll-linked illustration of the routing decision, and a chat console. The chart illustrates the routing steps. The console displays actual results from the project router and Ollama.
+Spur is the local assistant built on the Laya router and the two Qwen models. The landing page illustrates the routing steps. The console displays actual results from the router and Ollama.
 
 From the repository root, install the Python dependency and build the frontend.
 
