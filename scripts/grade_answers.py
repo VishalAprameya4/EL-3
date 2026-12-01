@@ -37,9 +37,10 @@ from pathlib import Path
 
 from build_pool import LETTERS, last_boxed
 
-GRADER_VERSION = "g1"
+GRADER_VERSION = "g2"
 ANSWERS = Path("data/answers/answers.jsonl")
 POOL = Path("data/pool/pool.jsonl")
+SAMPLE = Path("data/sample/sample.jsonl")
 OUT = Path("data/labels/graded.jsonl")
 
 
@@ -70,7 +71,8 @@ def unwrap(text):
     if "\\boxed" in t or "\\fbox" in t:
         t = last_boxed(t) or t
     t = t.replace("**", "").replace("`", "")
-    t = re.sub(r"^\\\(|\\\)$|^\\\[|\\\]$", "", t.strip())
+    t = t.strip().rstrip(".").strip()
+    t = re.sub(r"^\\\(|\\\)$|^\\\[|\\\]$", "", t)
     t = t.strip().strip("$").strip()
     return t.rstrip(".").strip()
 
@@ -256,7 +258,8 @@ def main():
             continue
         replies[r["item_id"]][r["model"]] = r
     pool = {}
-    for line in POOL.open():
+    source_items = POOL if POOL.exists() else SAMPLE
+    for line in source_items.open():
         it = json.loads(line)
         if it["item_id"] in replies:
             pool[it["item_id"]] = it

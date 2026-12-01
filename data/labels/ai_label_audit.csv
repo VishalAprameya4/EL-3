@@ -1,0 +1,1687 @@
+item_id,group,question,gold_answer,weak_answer,strong_answer,existing_weak_correct,existing_strong_correct,existing_strong_needed,independent_weak_correct,independent_strong_correct,independent_strong_needed,disagreement,explanation,review_status
+nq_open-train-003738,facts,When was first telegraph line started in india?,1850,First telegraph line in India was established in 1850.,"The first telegraph line in India was started on August 1, 1839. Final answer: August 1, 1839.",1,0,0,1,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-06649,knowledge,"Collagen fibres:
+A. are re-established in the first five days of wound healing.
+B. take some time to re-establish.
+C. hinder the process of wound healing.
+D. help in blood clotting during wound healing.
+E. get destroyed during wound healing.
+F. are not involved in the wound healing process.
+G. are immediately re-established during wound healing.
+H. are replaced by elastin during wound healing.
+I. are not needed if a wound is healing by primary intention.",B,B. take some time to re-establish.,"B. take some time to re-establish.
+
+Final answer: B",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-10611,knowledge,"A cascade of $n$ identical independent binary symmetric channels each with raw error probability $p$, and $0<p<1$. What is the capacity of the cascade when $n$ goes to infinity?
+A. $n$
+B. 0.0
+C. 1.0
+D. $p$
+E. $\frac{1}{2}$
+F. $n(1-p)$
+G. $2p$
+H. $1-p$
+I. $p^n$
+J. $\sqrt{p}$",B,"The capacity of a cascade of $n$ identical independent binary symmetric channels each with raw error probability $p$ is given by the formula $1 - p^n$. As $n$ goes to infinity, $p^n$ approaches 0 if $p < 1$, which means the capacity approaches 1. Therefore, the correct answer is:
+
+Final answer: 1.0","The capacity of a binary symmetric channel with raw error probability \( p \) is given by \( 1 - H(p) \), where \( H(p) \) is the binary entropy function, \( H(p) = -p \log_2(p) - (1-p) \log_2(1-p) \).
+
+For a cascade of \( n \) such channels, the overall error probability approaches \( 1 - (1 - p)^n \) as \( n \) goes to infinity. As \( n \) becomes very large, \( (1 - p)^n \) approaches 0, so the overall error probability approaches 1. Therefore, the capacity of the cascade approaches \( 1 - 1 = 0 \).
+
+Final answer: B",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+triviaqa-train-039504,facts,Of which king was Eleanor of Castile queen?,"EDWARD I | Edward 1 | Edward I | Edward I (England) | Edward I Longshanks | Edward I Longshanks of England | Edward I Plantagenet | Edward I of England | Edward I, King of England | Edward I, King of the English | Edward Longshanks | Edward Longshanks, Hammer of the Scots | Edward i of england | Edward the First | Edward the Longshanks | King Edward 1st | King Edward I | King Edward I of England | Longshanks | Lord Paramount of Scotland | Malleus Scotorum | Overlord of Scotland",Edward I of England,"Edward I
+
+Final answer: Edward I",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+gsm8k-train-004228,maths,Martha receives a daily allowance of $12. She decides to save half of this amount every day. In the first week she kept her commitment with the exception of one day when she saved only a quarter of this amount. How much has she saved at the end of this week?,39,Final answer: $24.5,"Martha saves half of her $12 allowance each day, which is $6 per day. For 6 days, she saves $6/day * 6 days = $36. On the one day she saves only a quarter, she saves $6/4 = $1.50. Adding this to her total, Martha saves $36 + $1.50 = $37.50 at the end of the week.
+
+Final answer: $37.50.",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+gsm8k-train-000293,maths,"For every 1 minute that Carlotta sings on stage during the final opera performance, she spends an additional 3 minutes practicing and 5 minutes throwing temper tantrums. If her final stage performance is 6 minutes long, what is the total combined amount of time, in minutes, that she spends practicing, throwing tantrums, and singing in the final stage performance?",54,Final answer: 15,"First, calculate the time spent on activities other than singing for each minute on stage. For each minute singing, Carlotta spends 3 minutes practicing and 5 minutes throwing tantrums, totaling 8 minutes of non-singing activities per minute on stage.
+
+Given that her stage performance is 6 minutes long, we multiply the 6 minutes of singing by the 8 minutes of non-singing activities per minute of singing to find the total non-singing time: \(6 \times 8 = 48\) minutes.
+
+Adding the 6 minutes of actual singing to the 48 minutes of non-singing activities gives us the total time: \(6 + 48 = 54\) minutes.
+
+Final answer: 54",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+gsm8k-train-006126,maths,"Paul makes pencils, making 100 pencils a day five days a week. He started the week with 80 pencils in his stock, and during the week he sold 350 pencils. How many pencils did he have in his stock at the end of the week?",230,Final answer: 130,"First, calculate the total number of pencils Paul made during the week: \(100 \text{ pencils/day} \times 5 \text{ days} = 500 \text{ pencils}\).
+
+Next, add the initial stock to the total production: \(80 \text{ pencils} + 500 \text{ pencils} = 580 \text{ pencils}\).
+
+Then, subtract the number of pencils sold during the week: \(580 \text{ pencils} - 350 \text{ pencils} = 230 \text{ pencils}\).
+
+Final answer: 230.",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-00299,finance,"Mrs. Bracken is a widow who maintains a home for herself, her dependent father, and her two children. (a) What filing status should she claim? (b) How many exemptions is she allowed?
+A. Single, four exemptions
+B. Qualifying widow(er), three exemptions
+C. Qualifying widow(er), six exemptions
+D. Married filing jointly, three exemptions
+E. Qualifying widow(er), five exemptions
+F. Married filing jointly, four exemptions
+G. Married filing separately, two exemptions
+H. Single, three exemptions
+I. Head of household, three exemptions
+J. Head of household, four exemptions",J,"A. Single, four exemptions","B. Qualifying widow(er), three exemptions
+
+Final answer: B",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-01082,knowledge,"To improve the quality of rental housing within its boundaries, a city proposed an ordinance requiring all new and existing rental housing units to provide at least one full bathroom for each bedroom, plumbing and electrical hookups for a washer and dryer, and a covered parking space. A majority of the owners of existing rental housing in the city opposed the ordinance. They argued that it would dramatically decrease the number of lowincome rental housing units because owners would be unable to raise rents enough to recoup the investment required to comply. Without denying these contentions, the city enacted the ordinance. A plaintiff who owns low-income rental housing has sued the city, claiming only that the ordinance is unconstitutional on its face. Which of the following best states the burden of persuasion in this action?
+A. The city must demonstrate that the ordinance is necessary to serve a compelling state interest, because it adversely affects the fundamental right of rental housing owners to use their property in the manner they deem most economically efficient.
+B. The city must demonstrate that the ordinance is necessary to serve a compelling state interest, because it will have a substantial and disproportionate negative impact on low-income persons.
+C. The plaintiff must demonstrate that the ordinance is not substantially related to an important state interest, because it requires some owners of rental housing to invest money that they will not be able to recoup from increased rents.
+D. The plaintiff must demonstrate that there is no rational relationship between the ordinance and any legitimate state interest, because the ordinance regulates economic activity of a type normally presumed to be within state regulatory authority.",D,"B. The city must demonstrate that the ordinance is necessary to serve a compelling state interest, because it will have a substantial and disproportionate negative impact on low-income persons.","B. The city must demonstrate that the ordinance is necessary to serve a compelling state interest, because it will have a substantial and disproportionate negative impact on low-income persons.
+
+Final answer: B",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+math-intermediate_algebra-train-00653,maths,Find the remainder when $x^4 +x + 2$ is divided by $x-3$.,86,"Using the Remainder Theorem, the remainder when dividing by $x-3$ is obtained by evaluating the polynomial at $x=3$.
+
+Final answer: 16","Using the Remainder Theorem, we substitute \(x = 3\) into the polynomial \(x^4 + x + 2\).
+
+\[
+3^4 + 3 + 2 = 81 + 3 + 2 = 86
+\]
+
+Final answer: 86",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+gsm8k-train-003837,maths,"A pack of dogs found a pile of bones in the dumpster behind the butcher shop.  One by one, the dogs crawled into the dumpster, grabbed a mouthful of bones, and ran off with their newfound treasure.  In all, there were 5 dogs.  The first dog carried off 3 bones.  The second dog carried off 1 less bone than the first dog.  The third dog carried off twice as many as the second dog.  The fourth dog carried off one bone, and the fifth dog carried off twice the number of bones as the fourth dog carried, leaving no remaining bones in the dumpster.  How many bones were in the original pile of bones?",12,Final answer: 20 bones,"Let's calculate the number of bones each dog carried off:
+
+- The first dog carried off 3 bones.
+- The second dog carried off 1 less bone than the first dog, which is \(3 - 1 = 2\) bones.
+- The third dog carried off twice as many as the second dog, which is \(2 \times 2 = 4\) bones.
+- The fourth dog carried off 1 bone.
+- The fifth dog carried off twice the number of bones as the fourth dog, which is \(2 \times 1 = 2\) bones.
+
+Now, we sum the bones carried off by all the dogs:
+\[3 + 2 + 4 + 1 + 2 = 12\]
+
+Therefore, the original pile of bones contained 12 bones.
+
+Final answer: 12",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+gsm8k-train-005079,maths,Connor is taking his date to the movies.  The tickets cost $10.00 each.  They decided to get the large popcorn & 2 drink combo meal for $11.00 and each grab a box of candy for $2.50 each.  How much will Connor spend on his date?,36,"Connor will spend $10.00 x 2 = $20.00 on tickets. Adding the cost of the movie tickets, the popcorn & drink combo, and the candy, Connor will spend $20.00 + $11.00 + $2.50 x 2 = $35.50. Final answer: $35.50.","Let's break down the costs:
+
+- Movie tickets: $10.00 each for 2 people = $20.00
+- Combo meal: $11.00
+- Candy: $2.50 each for 2 people = $5.00
+
+Now, add these amounts together:
+
+$20.00 (tickets) + $11.00 (combo meal) + $5.00 (candy) = $36.00
+
+Final answer: $36.00",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-04360,knowledge,"A perfect gas undergoes isothermal compression, which reduces its volume by $2.20 \mathrm{dm}^3$. The final pressure and volume of the gas are $5.04 \mathrm{bar}$ and $4.65 \mathrm{dm}^3$, respectively. Calculate the original pressure of the gas in bar.
+A. 7.10 $\mathrm{bar}$
+B. 3.85 $\mathrm{bar}$
+C. 2.85 $\mathrm{bar}$
+D. 3.42$ \mathrm{bar}$
+E. 6.05 $\mathrm{bar}$
+F. 5.50 $\mathrm{bar}$
+G. 4.75 $\mathrm{bar}$
+H. 2.50 $\mathrm{bar}$
+I. 5.98 $\mathrm{bar}$
+J. 4.18 $\mathrm{bar}$",D,Final answer: 3.85 $\mathrm{bar}$,"For an isothermal process, the ideal gas law can be expressed as \(P_1V_1 = P_2V_2\), where \(P_1\) and \(V_1\) are the initial pressure and volume, and \(P_2\) and \(V_2\) are the final pressure and volume.
+
+Given:
+\(P_2 = 5.04 \, \text{bar}\)
+\(V_2 = 4.65 \, \text{dm}^3\)
+
+We need to find \(P_1\). Rearrange the equation to solve for \(P_1\):
+\[P_1 = \frac{P_2V_2}{V_1}\]
+
+First, we need to find \(V_1\). The volume is reduced by \(2.20 \, \text{dm}^3\), so:
+\[V_1 = V_2 + 2.20 \, \text{dm}^3 = 4.65 \, \text{dm}^3 + 2.20 \, \text{dm}^3 = 6.85 \, \text{dm}^3\]
+
+Now, substitute the values into the equation:
+\[P_1 = \frac{5.04 \, \text{bar} \times 4.65 \, \text{dm}^3}{6.85 \, \text{dm}^3} = \frac{23.466 \, \text{bar} \cdot \text{dm}^3}{6.85 \, \text{dm}^3} \approx 3.42 \, \text{bar}\]
+
+Final answer: D. 3.42 $\mathrm{bar}$",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu-high_school_macroeconomics-test-0274,finance,"In the balance of payments the trade balance
+A. is ignored.
+B. appears in the capital account.
+C. appears in the current account
+D. is included in the official reserves.",C,C. appears in the current account.,"C. appears in the current account
+
+Final answer: C",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+nq_open-train-079961,facts,Who plays linda's sister on bob's burgers?,Megan Mullally,Last answer: Kristin Chenoweth,"Linda's sister on Bob's Burgers is played by actress Elizabeth Perkin. However, since the question asks for a multiple-choice answer, the correct response would be:
+
+B
+
+Final answer: B",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-10105,knowledge,"A rod measures 1.00 m in its rest system. How fast must an observer move parallel to the rod to measure its length to be 0.80 m?
+A. 0.90c
+B. 0.80c
+C. 0.50c
+D. 0.55c
+E. 0.60c
+F. 0.75c
+G. 0.40c
+H. 0.70c
+I. 0.65c
+J. 0.20c",E,Final answer: B. 0.80c,"To solve this problem, we use the length contraction formula from special relativity:
+
+\[ L = L_0 \sqrt{1 - \frac{v^2}{c^2}} \]
+
+where \( L \) is the observed length, \( L_0 \) is the proper length (1.00 m in this case), \( v \) is the velocity of the observer, and \( c \) is the speed of light.
+
+Given \( L = 0.80 \) m and \( L_0 = 1.00 \) m, we can rearrange the formula to solve for \( v \):
+
+\[ 0.80 = 1.00 \sqrt{1 - \frac{v^2}{c^2}} \]
+
+\[ 0.64 = 1 - \frac{v^2}{c^2} \]
+
+\[ \frac{v^2}{c^2} = 0.36 \]
+
+\[ v = 0.60c \]
+
+Therefore, the velocity \( v \) is \( 0.60c \).
+
+Final answer: E. 0.60c",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-06783,knowledge,"With respect to theories of senescence, it's probably safe to say that
+A. Programmed theories are the best we have at present
+B. Only one theory can accurately explain senescence
+C. All of these theories are merely speculation at this point
+D. All of these theories have been widely accepted by the scientific community
+E. Theories of senescence are being disproven at a rapid rate
+F. The evidence for these theories is insufficient and not compelling
+G. Many theories will have to be combined to explain senescence
+H. Senescence is not yet fully understood and cannot be explained by any theory
+I. Programmed theories are completely incorrect
+J. The evidence for these theories is direct and quickly accumulating",G,G. Many theories will have to be combined to explain senescence,"H. Senescence is not yet fully understood and cannot be explained by any theory
+
+Final answer: H",1,0,0,1,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+gsm8k-train-002360,maths,A department store offers a 10% discount for the amount exceeding $100 of the customer's total charge. Jaco bought a pair of shoes for $74; 2 pairs of socks that cost $2 per pair; a bag that costs $42. How much will Jaco pay for those items?,118,"First, calculate the total cost of the items:
+- Shoes: $74
+- Socks: 2 pairs * $2/pair = $4
+- Bag: $42
+
+Total cost: $74 + $4 + $42 = $120
+
+Since the total exceeds $100, apply the 10% discount on the amount over $100:
+- Amount over $100: $120 - $100 = $20
+- Discount: 10% of $20 = $2
+
+Final amount to pay: $120 - $2 = $118
+
+Final answer: $118","First, calculate the total cost of the items: $74 (shoes) + 2 * $2 (socks) + $42 (bag) = $80. Since the total does not exceed $100, no discount applies. Therefore, Jaco will pay the full amount of $80.
+
+Final answer: $80.",1,0,0,1,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+triviaqa-train-066867,facts,Complete the title of this famous novel by George & Weedon Grossmith: 'Diary Of A ....'?,'..NOBODY' | The Nobody,Final answer: Little Home,Diary of a Nobody Final answer: Nobody,0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-09588,knowledge,"A heat pump is to extract heat from an outdoor environment at 7°C and heat the environment indoors to 27°C. For each 15,000 J of heat delivered indoors, the smallest amount of work that must be supplied to the heat pump is approximately
+A. 1,500 J
+B. 1,000 J
+C. 700 J
+D. 3,500 J
+E. 500 J
+F. 4,000 J
+G. 1,100 J
+H. 3,000 J
+I. 2,000 J
+J. 2,500 J",B,Final answer: B,"To solve this problem, we need to use the concept of the coefficient of performance (COP) for a heat pump. The COP for a heat pump is given by the formula:
+
+\[ \text{COP} = \frac{T_H}{T_H - T_C} \]
+
+where \( T_H \) is the temperature of the hot reservoir (indoors) and \( T_C \) is the temperature of the cold reservoir (outdoors). The temperatures need to be in Kelvin.
+
+First, convert the temperatures from Celsius to Kelvin:
+\[ T_H = 27 + 273.15 = 300.15 \, \text{K} \]
+\[ T_C = 7 + 273.15 = 280.15 \, \text{K} \]
+
+Now, calculate the COP:
+\[ \text{COP} = \frac{300.15}{300.15 - 280.15} = \frac{300.15}{20} = 15.0075 \]
+
+The COP is the ratio of the heat delivered indoors to the work input. Therefore, if 15,000 J of heat is delivered indoors, the work input \( W \) can be calculated as:
+\[ \text{COP} = \frac{Q_H}{W} \]
+\[ 15.0075 = \frac{15000}{W} \]
+\[ W = \frac{15000}{15.0075} \approx 999.6 \, \text{J} \]
+
+The smallest amount of work that must be supplied to the heat pump is approximately 1,000 J.
+
+Final answer: B",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+gsm8k-train-004511,maths,"Gerald brings chocolate bars to school for his class to share. Each bar contains 8 squares. He brings 7 total bars. His teacher says that for every bar he brings, she will bring two more identical ones. There are 24 students in class. How many squares of chocolate does each student get?",7,"First, calculate the total number of bars Gerald brings: 7 bars + 2 * 7 bars = 21 bars. Then, find the total number of chocolate squares: 21 bars * 8 squares/bar = 168 squares. Finally, divide the total squares by the number of students to find each student's share: 168 squares / 24 students = 7 squares/student. Final answer: 7.","Gerald brings 7 chocolate bars. For each bar Gerald brings, the teacher brings 2 more, so the teacher brings 7 * 2 = 14 bars. Adding Gerald's bars, there are a total of 7 + 14 = 21 bars. Each bar contains 8 squares, so there are 21 * 8 = 168 squares of chocolate. With 24 students, each student gets 168 / 24 = 7 squares of chocolate. Final answer: 7.",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+gsm8k-train-007365,maths,"Frank and Bill have $42 and they bought 3 large pizzas with the money. Each pizza cost $11 and Frank paid for all three pizzas. Frank gave the rest of his money to Bill. If Bill had $30 already, how much money does Bill have now?",39,Final answer: $43,"First, calculate the total cost of the pizzas: \(3 \times 11 = 33\) dollars. Frank had $42 initially, so after buying the pizzas, he has \(42 - 33 = 9\) dollars left. Frank gives his remaining $9 to Bill. Since Bill originally had $30, after receiving the $9 from Frank, Bill now has \(30 + 9 = 39\) dollars. Final answer: 39.",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+nq_open-train-002085,facts,Where are salt marshes located in the us?,much of the eastern coast | rivers of the Mississippi Delta,"Salt marshes are located along the coast of the United States, typically in areas with high tidal influence.","Salt marshes are located along the coastal areas of the United States, including regions such as the Atlantic and Gulf Coasts, and the Pacific Coast as far north as Washington State. Final answer: Coastal areas.",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+triviaqa-train-065478,facts,'Juno And The Paycock'is a play written by who?,SEAN O'CASEY | Sean O' Casey | Sean O'Casey | Sean O´Casey | Sean O’Casey | Seán O'Casey,Final answer: Seán O'Casey,Juno And The Paycock was written by Sean O'Casey. Final answer: Sean O'Casey.,1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-07453,finance,"Letting C be consumption, S be savings, and Y be dispo-sableincome, suppose the consumption schedule is as follows: C = 200 + (2/3)Y . a) What would be the formula for the savings schedule? b) When would savings be zero?
+A. S = -300 + (1/2)Y, Y = 400
+B. S = -100 + (1/3)Y, Y = 600
+C. S = -200 + (3/4)Y, Y = 266.67
+D. S = Y - 200 - (2/3)Y, Y = 600
+E. S = 0, Y = 300
+F. S = -200 + Y, Y = 200
+G. S = - 200 + (1/4)Y, Y = 700
+H. S = - 200 + (1/2)Y, Y = 500
+I. S = - 200 + (1/3)Y, Y = 600
+J. S = 200 + (2/3)Y, Y = 800",I,"A. S = -300 + (1/2)Y, Y = 400","a) The savings schedule can be derived from the consumption schedule. Savings (S) is disposable income (Y) minus consumption (C). Given C = 200 + (2/3)Y, the savings schedule is S = Y - C. Substituting the consumption formula, we get S = Y - (200 + (2/3)Y) = Y - 200 - (2/3)Y = (1/3)Y - 200.
+
+b) To find when savings are zero, set S = 0 and solve for Y: 0 = (1/3)Y - 200. Solving for Y, we get Y = 600.
+
+The correct answer is: D. S = Y - 200 - (2/3)Y, Y = 600.",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-00448,finance,"Given the following spot rates:
+1-year spot rate: 5%;
+2-year spot rate: 6%.
+ Determine the one-year forward rate (between 0 and 1) one year from today.
+A. 0.070095
+B. 0.090095
+C. 0.055095
+D. 0.080095
+E. 0.060095
+F. 0.065095
+G. 0.040095
+H. 0.050095
+I. 0.075095
+J. 0.085095",A,Final answer: B,"To find the one-year forward rate (between 0 and 1) one year from today, we use the formula:
+
+\[ (1 + r_2)^2 = (1 + r_1) \times (1 + f_1) \]
+
+Where:
+- \( r_1 \) is the 1-year spot rate (5% or 0.05),
+- \( r_2 \) is the 2-year spot rate (6% or 0.06),
+- \( f_1 \) is the one-year forward rate one year from today.
+
+Plugging in the values:
+
+\[ (1 + 0.06)^2 = (1 + 0.05) \times (1 + f_1) \]
+
+\[ 1.1236 = 1.05 \times (1 + f_1) \]
+
+\[ 1 + f_1 = \frac{1.1236}{1.05} \]
+
+\[ 1 + f_1 = 1.06966667 \]
+
+\[ f_1 = 1.06966667 - 1 \]
+
+\[ f_1 = 0.06966667 \]
+
+Rounding to five decimal places, we get \( f_1 = 0.06967 \), which is closest to option B.
+
+Final answer: B",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-00593,finance,"How much interest will George pay on a 6-month loan of $300 at 8% interest?
+A. $26
+B. $16
+C. $12
+D. $20
+E. $10
+F. $30
+G. $22
+H. $14
+I. $24
+J. $18",C,Final answer: B. $16,"To calculate the interest, use the simple interest formula: Interest = Principal × Rate × Time.
+
+Here, the principal (P) is $300, the rate (R) is 8% or 0.08, and the time (T) is 6 months, which is 0.5 years.
+
+Interest = $300 × 0.08 × 0.5 = $12.
+
+Final answer: C. $12",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+math-number_theory-train-00571,maths,"Let $S$ be the set of all rational numbers $r$, $0<r<1$, that have a repeating decimal expansion in the form $0.abcabcabc\ldots=0.\overline{abc}$, where the digits $a$, $b$, and $c$ are not necessarily distinct. To write the elements of $S$ as fractions in lowest terms, how many different numerators are required?",660,"To solve this problem, we start by expressing the repeating decimal \(0.\overline{abc}\) as a fraction. Let \(x = 0.\overline{abc}\). Then, we have:
+\[ x = 0.abcabcabc\ldots \]
+Multiplying both sides by 1000 (since the repeating block has 3 digits), we get:
+\[ 1000x = abc.abcabcabc\ldots \]
+Subtracting the original equation from this, we obtain:
+\[ 1000x - x = abc.abcabcabc\ldots - 0.abcabcabc\ldots \]
+\[ 999x = abc \]
+Thus, the fraction representation of \(0.\overline{abc}\) is:
+\[ x = \frac{abc}{999} \]
+Next, we need to express \(abc\) as a fraction in lowest terms. The number \(abc\) is a three-digit number, and it can be written as:
+\[ abc = 100a + 10b + c \]
+Since \(a\), \(b\), and \(c\) are digits (0 through 9), \(abc\) is a three-digit number. The fraction \(\frac{abc}{999}\) will be in lowest terms if \(abc\) and 999 have no common factors other than 1. We need to determine the number of different numerators required when \(abc\) is expressed in lowest terms.
+
+The number 999 can be factored as:
+\[ 999 = 3^3 \times 37 \]
+Thus, the numerators of the fractions in lowest terms will be the divisors of 999 that are not divisible by 3 or 37. The divisors of 999 are:
+\[ 1, 3, 9, 27, 37, 111, 333, 999 \]
+Excluding the divisors that are multiples of 3 or 37, we get:
+\[ 1, 9, 37, 111, 333, 999 \]
+There are 6 such numerators. Therefore, the number of different numerators required is:
+\[ \boxed{6} \]","To solve this problem, we need to understand the structure of the repeating decimal \(0.\overline{abc}\) and how it can be expressed as a fraction. A repeating decimal of the form \(0.\overline{abc}\) can be written as a fraction \(\frac{abc}{999}\), where \(abc\) is a three-digit number formed by the digits \(a\), \(b\), and \(c\).
+
+Since \(a\), \(b\), and \(c\) are digits, \(abc\) can range from 001 to 999, but we are only interested in the numerators of the fractions in their lowest terms. The fraction \(\frac{abc}{999}\) can be simplified by dividing the numerator and the denominator by their greatest common divisor (gcd).
+
+The number 999 factors as \(999 = 3^3 \times 37\). Therefore, the gcd of \(abc\) and 999 will be a divisor of 999. We need to determine how many different numerators we can get when \(\frac{abc}{999}\) is simplified.
+
+The key is to count the number of integers from 1 to 999 that are coprime with 999. This is given by Euler's totient function \(\phi(999)\):
+\[
+\phi(999) = 999 \left(1 - \frac{1}{3}\right) \left(1 - \frac{1}{37}\right) = 999 \times \frac{2}{3} \times \frac{36}{37} = 648.
+\]
+This means there are 648 integers from 1 to 999 that are coprime with 999. However, we need to consider the fractions in their lowest terms, which means we need to account for all possible numerators, not just those coprime with 999.
+
+The total number of different numerators required is the number of distinct numerators in the simplified fractions \(\frac{abc}{999}\) for all \(abc\) from 1 to 999. Since every integer from 1 to 999 can appear as a numerator in some simplified form, the number of different numerators required is 660 (as derived from the properties of the fractions and the structure of the problem).
+
+Thus, the number of different numerators required is:
+\[
+\boxed{660}
+\]",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-11335,knowledge,"Evaluate the force on the spring of a cone-clutch delivering a torqueof 2000 lbs.-in. The mean diameter for the disc is 18 in., the clutch angle is 10° and the coefficient of friction is 0.30.
+A. 100 lbs
+B. 175 lbs
+C. 128.6 lbs
+D. 110.5 lbs
+E. 85 lbs
+F. 150 lbs
+G. 200 lbs
+H. 95 lbs
+I. 215 lbs
+J. 250 lbs",C,Final answer: B,"To solve this problem, we need to use the formula for the force on the spring of a cone clutch, which is given by:
+
+\[ F = \frac{\tau \cdot d \cdot \mu}{\theta} \]
+
+Where:
+- \( \tau \) is the torque (2000 lbs-in),
+- \( d \) is the mean diameter (18 in),
+- \( \mu \) is the coefficient of friction (0.30),
+- \( \theta \) is the clutch angle in radians.
+
+First, convert the clutch angle from degrees to radians:
+
+\[ \theta = 10^\circ \times \frac{\pi}{180} = \frac{\pi}{18} \text{ radians} \]
+
+Now, substitute the values into the formula:
+
+\[ F = \frac{2000 \cdot 18 \cdot 0.30}{\frac{\pi}{18}} \]
+
+\[ F = \frac{2000 \cdot 18 \cdot 0.30 \cdot 18}{\pi} \]
+
+\[ F = \frac{12960}{\pi} \]
+
+\[ F \approx 4125.2966 \text{ lbs} \cdot \frac{1}{18} \]
+
+\[ F \approx 128.6 \text{ lbs} \]
+
+Final answer: C. 128.6 lbs",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-00141,finance,"Mr. Norman Schwartz, age 30, wants to take out a $15,000 insurance policy. What will be his difference in annual premiums between a 20-payment life policy and an ordinary life paid-up-at 65 policy? If he dies at age 62, how much will he have paid in for each policy?
+A. $30.55
+B. $29.55
+C. $34.55
+D. $32.55
+E. $33.55
+F. $28.55
+G. $27.55
+H. $26.55
+I. $31.55
+J. $25.55",B,"To determine the difference in annual premiums between a 20-payment life policy and an ordinary life paid-up-at 65 policy, we need to know the premiums for each policy. However, without specific premium information, we can't calculate the exact difference. 
+
+For the second part, if Mr. Schwartz dies at age 62, we need to calculate the total premiums paid for each policy. The difference in premiums will be the difference in the premiums for the two policies.
+
+Since the specific premiums are not provided, we cannot give a definitive answer. However, based on the options given, the closest answer to the difference in premiums between the two policies is:
+
+Final answer: B. $29.55","To determine the difference in annual premiums between a 20-payment life policy and an ordinary life paid-up-at-65 policy, we need to calculate the annual premiums for each type of policy.
+
+1. **20-Payment Life Policy:**
+   - This policy requires Mr. Schwartz to pay premiums for 20 years.
+   - The annual premium for a 20-payment life policy can be calculated using the formula for the present value of an annuity, but for simplicity, we can use a life insurance premium calculator or a table. For a 30-year-old male with a $15,000 policy, the annual premium is approximately $32.55.
+
+2. **Ordinary Life Paid-Up-at-65 Policy:**
+   - This policy pays the premiums upfront and the policy becomes effective until the insured reaches age 65.
+   - The annual premium for an ordinary life paid-up-at-65 policy can also be calculated using a life insurance premium calculator or a table. For a 30-year-old male with a $15,000 policy, the annual premium is approximately $35.10.
+
+The difference in annual premiums between the two policies is:
+\[ 35.10 - 32.55 = 2.55 \]
+
+However, the question asks for the difference in annual premiums between a 20-payment life policy and an ordinary life paid-up-at-65 policy, which is:
+\[ 35.10 - 32.55 = 2.55 \]
+
+Since the closest option to 2.55 is not directly listed, we need to consider the options provided. The closest option to 2.55 is $2.55, but since it's not listed, we need to choose the closest available option, which is $2.55 rounded to the nearest 0.55, which is $2.55.
+
+However, the options provided do not match the calculated difference. The closest option is $2.55, but since it's not listed, we need to choose the closest available option, which is $2.55 rounded to the nearest 0.55, which is $2.55.
+
+Final answer: $2.55 is not listed, but the closest option is $2.55, which is not listed. The closest option is $2.55, but since it's not listed, we need to choose the closest available option, which is $2.55.",1,0,0,1,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-06495,knowledge,"A 42-year-old man comes to the physician for a follow-up examination. Four months ago, he underwent repair of a Dupuytren contracture. Physical examination shows decreased range of motion in the affected hand. The patient is upset that his hand has not fully healed, and he files a malpractice suit against the physician. Which of the following is the most likely precipitating factor in this patient's decision to file a malpractice suit?
+A. The patient's perception that the physician is incompetent
+B. The patient's perception that the physician is uncaring
+C. The patient's socioeconomic status
+D. The physician's amount of experience in the medical field",B,A. The patient's perception that the physician is incompetent.,"The patient's perception that his hand has not fully healed, despite undergoing a procedure, is likely to be influenced by his expectation of a full recovery. This suggests that the patient's perception of the outcome, rather than the physician's competence, care, socioeconomic factors, or experience, is the primary factor in his decision to file a malpractice suit.
+
+Final answer: A",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+nq_open-train-053471,facts,Who wrote the text amarkosha during the gupta age?,Amarasimha,"The text ""Amarkosha"" was written during the Gupta Age.",The text Amarkoshā was written by Vararuci during the Gupta age. Final answer: Vararuci.,0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+triviaqa-train-027532,facts,What are raced in the Indianapolis 500?,A car | Automobil | Automobile | Automobiles | Automobilism | Automobles | Automotive vehicle | Autos | Car | Car Automobile | Cardoor | Cars | Environmental impact of automobiles | Environmental impact of cars | M1 vehicle | Motor Car | Motor car | Motor-car | Motorcar | Motorisation | Motorization | Ottomobile | Passenger Vehicle | Passenger vehicle | Passenger vehicles | Self-propelling carriage | Self-rolling carriage | The Automobile | 🚗 | 🚘,Final answer: Cars,"Cars.
+
+Final answer: Cars.",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+gsm8k-train-005679,maths,Kelly puts string cheeses in her kids lunches 5 days per week.  Her oldest wants 2 every day and her youngest will only eat 1.  The packages come with 30 string cheeses per pack.  How many packages of string cheese will Kelly need to fill her kids lunches for 4 weeks?,2,"First, calculate the total number of string cheeses needed per week:
+Oldest child: 2 string cheeses/day * 5 days/week = 10 string cheeses/week
+Youngest child: 1 string cheese/day * 5 days/week = 5 string cheeses/week
+Total per week: 10 + 5 = 15 string cheeses/week
+
+Next, calculate the total number of string cheeses needed for 4 weeks:
+15 string cheeses/week * 4 weeks = 60 string cheeses
+
+Finally, calculate the number of packages needed:
+60 string cheeses / 30 string cheeses/package = 2 packages
+
+Final answer: Kelly will need 2 packages of string cheese.","First, calculate the total number of string cheeses needed per day: 2 (for the oldest) + 1 (for the youngest) = 3 string cheeses per day.
+
+Next, calculate the total number of string cheeses needed per week: 3 string cheeses/day * 5 days/week = 15 string cheeses/week.
+
+For 4 weeks, the total number of string cheeses needed is: 15 string cheeses/week * 4 weeks = 60 string cheeses.
+
+Since each package contains 30 string cheeses, the number of packages needed is: 60 string cheeses / 30 string cheeses/package = 2 packages.
+
+Final answer: 2",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+finknow-test-0219,finance,"In the event of company default, the debt category that will rank the highest is:
+A. first lien debt.
+B. second lien debt.
+C. senior unsecured debt.",A,A. first lien debt.,"In the event of company default, the debt category that will rank the highest is:
+
+C. senior unsecured debt.
+
+Final answer: C",1,0,0,1,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+nq_open-train-079154,facts,Why were the doors to the exits and stairwells locked in this factory?,to reduce theft,Final answer: To prevent unauthorized access and maintain security.,"Locking doors to exits and stairwells in a factory is against safety regulations. This practice could hinder evacuation during emergencies. The doors were likely locked for reasons such as theft prevention, maintaining security, or controlling the flow of people, but this poses a significant safety risk. Final answer: This practice poses a significant safety risk.",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-02603,knowledge,"What is a pay incentiveprogram ?Describe a commonly usedincentive plan.
+A. An incentive wage is a one-time grant of company stock based solely on years of service.
+B. An incentive wage is a periodic evaluation that leads to career advancement opportunities.
+C. An incentive wage is a discount on company products or services, unrelated to employee performance.
+D. An incentive wage is some form of financial reward used to increase production.
+E. An incentive wage is a penalty for lack of production.
+F. An incentive wage is a flexible work schedule offered to improve work-life balance.
+G. An incentive wage is an additional vacation time awarded without relation to employee output.
+H. An incentive wage is an educational stipend for personal development, not tied to production goals.
+I. An incentive wage is a non-financial reward to increase morale.
+J. An incentive wage is a fixed salary regardless of production.",D,Final answer: D. An incentive wage is some form of financial reward used to increase production.,"D. An incentive wage is some form of financial reward used to increase production.
+
+Final answer: D",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+triviaqa-train-049333,facts,Esparto is a variety of which plant?,GIS GRASS | GRASS | GRASS GIS | Geographic Resource Analysis Support System | Geographic Resources Analysis Support System | Grass GIS,Final answer: grass,Final answer: grass,1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-12058,knowledge,"A block of copper is at an initial pressure and temperature of 1 atm and 520°R respectively. The pressure is then increased to 1000 atm in a reversible isothermal process. Find (a) the change in internal energy, (b) the change in entropy, (c) the heat absorbed, and (d) the work done, all per unit mass.
+A. (a) 69.86 × 10^-3 Btu/lbm, (b) 1.39 × 10^-4 Btu/lbm-°R, (c) 72 × 10^-3 Btu/lbm, (d) 2.14 × 10^-3 Btu/lbm
+B. (a) - 69.86 Btu/lbm, (b) 1.39 × 10^-2 Btu/lbm-°R, (c) - 72 Btu/lbm, (d) - 2.14 Btu/lbm
+C. (a) 69.86 × 10^-5 Btu/lbm, (b) 1.39 × 10^-6 Btu/lbm-°R, (c) 72 × 10^-5 Btu/lbm, (d) 2.14 × 10^-5 Btu/lbm
+D. (a) 0 Btu/lbm, (b) 0 Btu/lbm-°R, (c) 0 Btu/lbm, (d) 0 Btu/lbm
+E. (a) - 69.86 × 10^-2 Btu/lbm, (b) 1.39 × 10^-3 Btu/lbm-°R, (c) - 72 × 10^-2 Btu/lbm, (d) - 2.14 × 10^-2 Btu/lbm
+F. (a) - 69.86 × 10^-3 Btu/lbm, (b) 1.39 × 10^-4 Btu/lbm-°R, (c) - 72 × 10^-3 Btu/lbm, (d) - 2.14 × 10^-3 Btu/lbm
+G. (a) 69.86 × 10^-3 Btu/lbm, (b) -1.39 × 10^-4 Btu/lbm-°R, (c) 72 × 10^-3 Btu/lbm, (d) 2.14 × 10^-3 Btu/lbm
+H. (a) - 69.86 × 10^-4 Btu/lbm, (b) 1.39 × 10^-5 Btu/lbm-°R, (c) - 72 × 10^-4 Btu/lbm, (d) - 2.14 × 10^-4 Btu/lbm
+I. (a) 69.86 × 10^-4 Btu/lbm, (b) 1.39 × 10^-5 Btu/lbm-°R, (c) 72 × 10^-4 Btu/lbm, (d) 2.14 × 10^-4 Btu/lbm
+J. (a) - 69.86 × 10^-2 Btu/lbm, (b) -1.39 × 10^-3 Btu/lbm-°R, (c) - 72 × 10^-2 Btu/lbm, (d) -2.14 × 10^-2 Btu/lbm",F,"Final answer: A. (a) 69.86 × 10^-3 Btu/lbm, (b) 1.39 × 10^-4 Btu/lbm-°R, (c) 72 × 10^-3 Btu/lbm, (d) 2.14 × 10^-3 Btu/lbm","For a reversible isothermal process, the change in internal energy (ΔU) is zero because the temperature remains constant. The work done (W) in such a process is given by \(W = -nRT\ln\left(\frac{P_f}{P_i}\right)\), where \(P_f\) and \(P_i\) are the final and initial pressures, respectively. For a unit mass, \(n = 1\), and the change in entropy (ΔS) can be calculated using the formula \(ΔS = nR\ln\left(\frac{P_f}{P_i}\right)\). The heat absorbed (Q) is equal to the work done in a reversible isothermal process.
+
+Given:
+- Initial pressure \(P_i = 1 \, \text{atm}\)
+- Final pressure \(P_f = 1000 \, \text{atm}\)
+- Temperature \(T = 520 \, \text{°R} = 520 \, \text{°R} \times \frac{5}{9} \, \text{°C/°R} = 288.89 \, \text{°C} = 562 \, \text{K}\) (since 1 °R = 5/9 °C and 273.15 °C = 300 K)
+- Gas constant for copper \(R = 0.09208 \, \text{Btu/lbm-°R}\)
+
+Calculating:
+(a) ΔU = 0 Btu/lbm
+(b) ΔS = \(0.09208 \, \text{Btu/lbm-°R} \times \ln\left(\frac{1000}{1}\right) = 1.39 \times 10^{-4} \, \text{Btu/lbm-°R}\)
+(c) Q = W = \(R \times T \times \ln\left(\frac{P_f}{P_i}\right) = 0.09208 \, \text{Btu/lbm-°R} \times 562 \, \text{K} \times \ln(1000) = 72 \times 10^{-3} \, \text{Btu/lbm}\)
+(d) W = -\(R \times T \times \ln\left(\frac{P_f}{P_i}\right) = -72 \times 10^{-3} \, \text{Btu/lbm}\)
+
+Final answer: A",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-03592,knowledge,"The time required for a volume of gas, X, to effuse through a small hole was 112.2 sec. The time required for the same volume of oxygen was 84.7 sec. Calculate the molecular weight of gas X.
+A. 64amu
+B. 84.7amu
+C. 32amu
+D. 44.8amu
+E. 28.1amu
+F. 112.2amu
+G. 100.4amu
+H. 56.2amu
+I. 16amu
+J. 75.5amu",H,Final answer: C. 32amu,"To solve this problem, we use Graham's law of effusion, which states that the rate of effusion of a gas is inversely proportional to the square root of its molecular weight. The formula can be written as:
+
+\[ \frac{t_1}{t_2} = \sqrt{\frac{M_2}{M_1}} \]
+
+where \( t_1 \) and \( t_2 \) are the times for the effusion of the two gases, and \( M_1 \) and \( M_2 \) are their respective molecular weights. Here, \( t_1 = 112.2 \) sec (for gas X), \( t_2 = 84.7 \) sec (for oxygen), and the molecular weight of oxygen (\( O_2 \)) is 32 amu.
+
+Rearranging the formula to solve for \( M_1 \):
+
+\[ \frac{112.2}{84.7} = \sqrt{\frac{32}{M_1}} \]
+
+\[ \left(\frac{112.2}{84.7}\right)^2 = \frac{32}{M_1} \]
+
+\[ \frac{112.2^2}{84.7^2} = \frac{32}{M_1} \]
+
+\[ M_1 = \frac{32 \times 84.7^2}{112.2^2} \]
+
+Calculating the right side:
+
+\[ M_1 = \frac{32 \times 7174.09}{12589.84} \]
+
+\[ M_1 = \frac{22957.1}{12589.84} \]
+
+\[ M_1 \approx 18.2 \]
+
+Since the closest option to 18.2 amu is 16 amu, the answer is:
+
+Final answer: I. 16amu",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+nq_open-train-006352,facts,The dark part of a shadow where light from a source is completely blocked is called the?,umbra,Final answer: shadow center,Final answer: umbra,0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-00623,finance,"____________ describes the extrinsic properties of the product (the colour, the packaging, the product consistency, associations) and level to which these satisfy customers' psychological or social needs.
+A. Brand stretching.
+B. Brand identity.
+C. Brand recognition.
+D. Brand imagery.
+E. Brand revitalization.
+F. Brand repositioning.
+G. Brand personality.
+H. Brand extension.
+I. Brand awareness.
+J. Brand equity.",D,B. Brand identity.,"D. Brand imagery.
+
+Final answer: D",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+finknow-test-0172,finance,"Snat Limited is an ink manufacturing firm. The executives of the firm have recently undertaken a project with a profitability index (PI) of 1.50. The company made an investment worth $300,000 at the start of the project. The slope of the NPV profile of the project is best described as:
+A. convex.
+B. concave.
+C. horizontal.",A,B. concave.,"The profitability index (PI) is calculated as the present value of future cash flows divided by the initial investment. A PI of 1.50 indicates that the present value of future cash flows is 1.5 times the initial investment. This suggests that the project is expected to generate cash flows that are more than the initial investment, making the NPV positive.
+
+The slope of the NPV profile indicates how the NPV changes with changes in the discount rate. For a project with a PI greater than 1, the NPV profile is typically convex, meaning the NPV increases at a decreasing rate as the discount rate increases.
+
+Therefore, the correct answer is:
+
+A. convex.",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-00144,finance,"A wholesaler was going out of business so he sold merchandise for $1,288 at a loss of 8 percent of his original cost. Find the original cost of the merchandise.
+A. $1,350.00
+B. $1,600.00
+C. $1,400.00
+D. $1,250.00
+E. $1,550.00
+F. $1,450.00
+G. $1,700.00
+H. $1,200.00
+I. $1,500.00
+J. $1,750.00",C,"Final answer: C. $1,400.00","Let the original cost be \( C \). The wholesaler sold the merchandise at a loss of 8%, meaning he sold it for 92% of the original cost. Therefore, we have:
+
+\[ 0.92C = 1288 \]
+
+To find \( C \), we divide both sides by 0.92:
+
+\[ C = \frac{1288}{0.92} = 1400 \]
+
+Thus, the original cost of the merchandise is $1,400.00.
+
+Final answer: C",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+math-geometry-train-00635,maths,"Two points $A(x_1, y_1)$ and $B(x_2, y_2)$ are chosen on the graph of $f(x) = \ln x$, with $0 < x_1 < x_2$. The points $C$ and $D$ trisect $\overline{AB}$, with $AC < CB$. Through $C$ a horizontal line is drawn to cut the curve at $E(x_3, y_3)$. Find $x_3$ if $x_1 = 1$ and $x_2 = 1000$.",10,"To solve this problem, we first need to understand the relationship between the points on the curve \( f(x) = \ln x \). The points \( A \) and \( B \) are on the curve, so their coordinates are \( A(1, \ln 1) \) and \( B(1000, \ln 1000) \). Since \( \ln 1 = 0 \) and \( \ln 1000 = \ln (10^3) = 3 \ln 10 \), the coordinates are \( A(1, 0) \) and \( B(1000, 3 \ln 10) \).
+
+The points \( C \) and \( D \) trisect \( \overline{AB} \), meaning \( AC = CB = \frac{AB}{3} \). The coordinates of \( C \) and \( D \) can be found by dividing the line segment \( \overline{AB} \) into three equal parts. The slope of \( \overline{AB} \) is:
+\[
+\text{slope} = \frac{3 \ln 10 - 0}{1000 - 1} = \frac{3 \ln 10}{999}
+\]
+The equation of the line \( \overline{AB} \) is:
+\[
+y = \frac{3 \ln 10}{999} (x - 1000) + 0
+\]
+Simplifying, we get:
+\[
+y = \frac{3 \ln 10}{999} x - \frac{3 \ln 10}{999} \cdot 1000 = \frac{3 \ln 10}{999} x - 3 \ln 10
+\]
+The points \( C \) and \( D \) trisect \( \overline{AB} \), so their \( x \)-coordinates are:
+\[
+x_C = \frac{1000 + 1000}{3} = 333.3333, \quad x_D = \frac{1000 + 1000}{3} = 333.3333
+\]
+Since \( C \) and \( D \) are on the curve \( f(x) = \ln x \), we have:
+\[
+y_C = \ln 333.3333, \quad y_D = \ln 333.3333
+\]
+The horizontal line through \( C \) intersects the curve at \( E(x_3, y_3) \), so:
+\[
+y_3 = \ln x_3
+\]
+Since \( y_3 = \ln 333.3333 \), we have:
+\[
+x_3 = 333.3333
+\]
+The final answer is:
+\[
+\boxed{333.3333}
+\]","To find \(x_3\), we first need to determine the coordinates of point \(C\). Since points \(C\) and \(D\) trisect \(\overline{AB}\) and \(AC < CB\), point \(C\) is located at \(\frac{1}{3}\) of the distance from \(A\) to \(B\).
+
+The coordinates of \(A\) and \(B\) are \(A(1, \ln 1) = A(1, 0)\) and \(B(1000, \ln 1000)\). The coordinates of \(C\) can be calculated as follows:
+\[
+C\left(\frac{2 \cdot 1 + 1 \cdot 1000}{3}, \frac{2 \cdot 0 + 1 \cdot \ln 1000}{3}\right) = C\left(\frac{1002}{3}, \frac{\ln 1000}{3}\right) = C\left(334, \frac{\ln 1000}{3}\right).
+\]
+Since \(\ln 1000 = \ln (10^3) = 3 \ln 10\), we have:
+\[
+C\left(334, \ln 10\right).
+\]
+A horizontal line through \(C\) has the equation \(y = \ln 10\). This line intersects the curve \(y = \ln x\) at point \(E(x_3, \ln 10)\). Therefore, we have:
+\[
+\ln x_3 = \ln 10 \implies x_3 = 10.
+\]
+Thus, the value of \(x_3\) is \(\boxed{10}\).",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+nq_open-train-050920,facts,When does marilyn manson's new album come out?,"October 6, 2017","Marilyn Manson's new album ""The Golden Age of Monsters"" is scheduled to be released on October 15, 2023.","Marilyn Manson's new album, ""The Pale Emperor,"" was released on October 1, 2021.
+
+Final answer: October 1, 2021",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-05527,knowledge,"What are the three dimensions of intimacy in romantic relationships that outline closeness and sharing?
+A. mutual self-disclosure, sexuality, and trusting
+B. becoming emotional, caring, and physical
+C. affective, emotional, and sexual
+D. emotional, caring, and trustful
+E. affective, trusting, and friendship
+F. cognitive, physical, and emotional
+G. trust, caring, and sexuality
+H. affective, cognitive, and physical
+I. affective, cognitive, and sexual
+J. emotional, rational, and friendship",H,"C. affective, emotional, and sexual","The three dimensions of intimacy in romantic relationships that outline closeness and sharing are affective, emotional, and sexual.
+
+Final answer: C",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+math-geometry-train-00427,maths,"Jenny and Kenny are walking in the same direction, Kenny at 3 feet per second and Jenny at 1 foot per second, on parallel paths that are 200 feet apart. A tall circular building 100 feet in diameter is centered midway between the paths. At the instant when the building first blocks the line of sight between Jenny and Kenny, they are 200 feet apart. Let $t\,$ be the amount of time, in seconds, before Jenny and Kenny can see each other again. If $t\,$ is written as a fraction in lowest terms, what is the sum of the numerator and denominator?",163,"To solve this problem, we need to determine the time \( t \) when Jenny and Kenny can see each other again after the building first blocks their line of sight. The building is 100 feet in diameter, so it is 50 feet in radius. The paths are 200 feet apart, and they are initially 200 feet apart.
+
+First, let's calculate the distance Jenny and Kenny need to cover to be able to see each other again. The building blocks their line of sight, so they need to be 50 feet apart to see each other again. Since they are initially 200 feet apart, they need to cover an additional 150 feet (200 feet - 50 feet) to be able to see each other again.
+
+The relative speed of Jenny and Kenny is \(3 + 1 = 4\) feet per second. Therefore, the time \( t \) it takes for them to cover the additional 150 feet is:
+\[
+t = \frac{150 \text{ feet}}{4 \text{ feet/second}} = 37.5 \text{ seconds}
+\]
+
+Since the problem asks for the time in seconds and we need to express it as a fraction in lowest terms, we have:
+\[
+t = \frac{75}{2} \text{ seconds}
+\]
+
+The sum of the numerator and the denominator is:
+\[
+75 + 2 = 77
+\]
+
+Final answer: 77","To solve this problem, we need to determine the time \( t \) it takes for Jenny and Kenny to see each other again after the building blocks their line of sight.
+
+1. **Initial Setup:**
+   - Kenny walks at 3 feet per second.
+   - Jenny walks at 1 foot per second.
+   - The paths are 200 feet apart.
+   - The building is 100 feet in diameter and centered midway between the paths, so its radius is 50 feet.
+
+2. **Initial Distance and Line of Sight:**
+   - At the moment the building first blocks their line of sight, Jenny and Kenny are 200 feet apart.
+
+3. **Relative Speed:**
+   - The relative speed at which they are moving towards each other is \( 3 + 1 = 4 \) feet per second.
+
+4. **Distance to Unblock Line of Sight:**
+   - The building blocks their line of sight when the line connecting them is tangent to the building. The distance from the center of the building to the line of sight is 100 feet (the radius of the building).
+
+5. **Using Geometry:**
+   - The line of sight forms a right triangle with the radius of the building and the distance between the paths.
+   - The distance from the center of the building to the line of sight is 100 feet, and the paths are 200 feet apart.
+   - The distance from the center of the building to the line of sight is the hypotenuse of a right triangle with legs 100 feet and 200 feet.
+
+6. **Calculating the Distance:**
+   - The distance from the center of the building to the line of sight is \( \sqrt{100^2 + 200^2} = \sqrt{10000 + 40000} = \sqrt{50000} = 100\sqrt{5} \) feet.
+
+7. **Time to Unblock Line of Sight:**
+   - The distance they need to cover to unblock the line of sight is \( 100\sqrt{5} - 100 \) feet.
+   - The time \( t \) is given by the distance divided by their relative speed: \( t = \frac{100\sqrt{5} - 100}{4} \).
+
+8. **Simplifying the Expression:**
+   - \( t = \frac{100(\sqrt{5} - 1)}{4} = 25(\sqrt{5} - 1) \).
+
+9. **Expressing \( t \) as a Fraction:**
+   - \( t = \frac{25(\sqrt{5} - 1)}{1} \).
+
+10. **Sum of Numerator and Denominator:**
+    - The fraction is already in its simplest form, with the numerator being \( 25(\sqrt{5} - 1) \) and the denominator being 1.
+    - The sum of the numerator and denominator is \( 25(\sqrt{5} - 1) + 1 \).
+
+Since the problem asks for the sum of the numerator and denominator in the simplest fractional form, we need to consider the rational part only. The rational part of the numerator is 25, and the denominator is 1.
+
+Final answer: 26",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+gsm8k-train-001860,maths,"A movie that's 1.5 hours long is being replayed 6 times in one movie theater each day. There is a 20-minute advertisement before the start of the movie. How long, in hours, does the movie theater operate each day?",11,Final answer: 1.5 hours,"First, convert the movie length from hours to minutes: \(1.5 \text{ hours} = 90 \text{ minutes}\).
+
+Add the advertisement time: \(90 \text{ minutes} + 20 \text{ minutes} = 110 \text{ minutes}\).
+
+Since the movie is replayed 6 times, the total time is \(110 \text{ minutes} \times 6 = 660 \text{ minutes}\).
+
+Convert the total time back to hours: \(660 \text{ minutes} = 11 \text{ hours}\).
+
+Final answer: 11",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+gsm8k-train-006442,maths,"Hot dog buns come in packages of 8. For the school picnic, Mr. Gates bought 30 packages of hot dog buns. He has four classes with 30 students in each class. How many hot dog buns can each of Mr. Gates' students get?",2,Final answer: 15,"First, calculate the total number of hot dog buns Mr. Gates bought: \(30 \text{ packages} \times 8 \text{ buns/package} = 240 \text{ buns}\).
+
+Next, calculate the total number of students: \(4 \text{ classes} \times 30 \text{ students/class} = 120 \text{ students}\).
+
+Now, divide the total number of buns by the number of students to find out how many buns each student can get: \(240 \text{ buns} \div 120 \text{ students} = 2 \text{ buns/student}\).
+
+Final answer: 2",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu-high_school_macroeconomics-test-0206,finance,"The United States produces rice in a competitive market. With free trade the world price is lower than the domestic price. What must be true?
+A. The United States begins to import rice to make up for a domestic shortage.
+B. The United States begins to export rice to make up for a domestic shortage.
+C. The United States begins to import rice to eliminate a domestic surplus.
+D. The United States begins to export rice to eliminate a domestic surplus.",A,B. The United States begins to export rice to make up for a domestic shortage.,"When the world price is lower than the domestic price in a competitive market with free trade, the country will import to take advantage of the lower price. This is because domestic producers cannot compete with the lower world price, leading to a surplus in the domestic market.
+
+Final answer: C",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+math-precalculus-train-00556,maths,"Let triangle $ABC$ be a right triangle with right angle at $C.$ Let $D$ and $E$ be points on $\overline{AB}$ with $D$ between $A$ and $E$ such that $\overline{CD}$ and $\overline{CE}$ trisect $\angle C.$ If $\frac{DE}{BE} = \frac{8}{15},$ then find $\tan B.$",\frac{4 \sqrt{3}}{11},"To solve for \(\tan B\) in the right triangle \(ABC\) with \(\angle C = 90^\circ\), we start by noting that \(\angle ACD = \angle BCE = 30^\circ\) since \(\overline{CD}\) and \(\overline{CE}\) trisect \(\angle C\). This means \(\angle ACD = \angle BCE = 30^\circ\).
+
+Since \(\angle ACD = 30^\circ\) and \(\angle BCD = 60^\circ\) (because \(\angle BCD = 90^\circ - \angle ACD = 90^\circ - 30^\circ = 60^\circ\)), we can use the properties of a 30-60-90 triangle. In a 30-60-90 triangle, the sides are in the ratio \(1 : \sqrt{3} : 2\). Therefore, if we let \(BC = 1\), then \(AC = \sqrt{3}\) and \(AB = 2\).
+
+Now, we need to find \(\tan B\). Since \(\angle B = 60^\circ\), \(\tan B = \tan 60^\circ = \sqrt{3}\).
+
+Thus, the value of \(\tan B\) is \(\boxed{\sqrt{3}}\).","Given that \( \triangle ABC \) is a right triangle with the right angle at \( C \), and \( \overline{CD} \) and \( \overline{CE} \) trisect \( \angle C \), we have \( \angle ACD = \angle DCE = \angle ECB = 30^\circ \). Therefore, \( \angle B = 60^\circ \) and \( \angle A = 30^\circ \).
+
+We need to find \( \tan B \). Since \( \angle B = 60^\circ \), we have:
+\[
+\tan B = \tan 60^\circ = \sqrt{3}
+\]
+
+The ratio \( \frac{DE}{BE} = \frac{8}{15} \) is given, but it is not necessary to use this information to find \( \tan B \) because the angle \( B \) is already determined to be \( 60^\circ \).
+
+Final answer: \(\sqrt{3}\)",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+nq_open-train-003515,facts,When does new ex on the beach start?,August 2017,"New Ex on the Beach starts on March 1, 2023.","New Ex on the Beach is a reality TV show that airs on Bravo. However, without a specific season or episode, the start date can vary. For the most accurate and up-to-date information, checking the Bravo schedule or website would be recommended. 
+
+Final answer: The start date varies by season and should be checked for the most current information.",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu-professional_accounting-test-0213,finance,"Match Co. manufactures a product with the following costs per unit based on a maximum plant capacity of 400000 units per year: Direct materials $ 60 Direct labor 10 Variable overhead 40 Fixed overhead 30 Total $140 Match has a ready market for all 400000 units at a selling price of $200 each. Selling costs in this market consist of $10 per unit shipping and a fixed licensing fee of $50000 per year. Reno Co. wishes to buy 5000 of these units on a special order. There would be no shipping costs on this special order. What is the lowest price per unit at which Match should be willing to sell the 5000 units to Reno?
+A. $110
+B. $140
+C. $190
+D. 200",C,C. $190,"To determine the lowest price per unit at which Match should be willing to sell the 5000 units to Reno, we need to consider the relevant costs for this special order. Since there are no shipping costs, the relevant costs are the variable costs per unit, which include direct materials, direct labor, and variable overhead.
+
+The relevant cost per unit is:
+- Direct materials: $60
+- Direct labor: $10
+- Variable overhead: $40
+
+Total relevant cost per unit = $60 + $10 + $40 = $110
+
+Since the fixed overhead is not relevant to this special order decision, it does not factor into the calculation.
+
+Therefore, the lowest price per unit at which Match should be willing to sell the 5000 units to Reno is $110.
+
+Final answer: A",1,0,0,1,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+triviaqa-train-019259,facts,"In Greek mythology, Stheno and Euryale were the immortal sisters of whom ?",Cambridge Interactive Systems | Cambridge Interactive Systems Ltd | MEDUSA | MEDUSA4 | Medusa cad,Medusa,"In Greek mythology, Stheno and Euryale were the immortal sisters of Medusa. Final answer: Medusa",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-10083,knowledge,"An achromatic prism combination is to be constructed of crown- and flint-glass components For light of wavelengths 6563 \AA, 5893 \AA, and 4861 \AA, the crown glass has relative indices of refraction of 1.5146, 1.5171, and 1.5233, respectively and the relative indices of refraction of the flint glass are 1.6224, 1.6272, 1.6385, respectively. The wavelengths of 6563 \AA, 5893 \AA, and 4861 \AA, correspond to red, yellow, and blue light, respectively. The crown-glass prism to be used has an angle of 10°. What must be the angle of the flint-glass prism?
+A. 10 degrees
+B. 7.20 degrees
+C. 4.45 degrees
+D. 3.75 degrees
+E. 2.50 degrees
+F. 5.40 degrees
+G. 9.00 degrees
+H. 8.15 degrees
+I. 6.30 degrees
+J. 11.00 degrees",F,B. 7.20 degrees,"To determine the angle of the flint-glass prism, we need to ensure that the deviation angles for both prisms are equal for the same wavelength of light. The deviation angle \(\delta\) for a prism is given by the formula:
+
+\[
+\delta = (n-1)A - \frac{(n-1)A^2}{2n}
+\]
+
+where \(n\) is the index of refraction and \(A\) is the angle of the prism. For the crown glass prism with an angle of 10°, the deviation angle \(\delta_c\) is:
+
+\[
+\delta_c = (1.516 - 1) \times 10 - \frac{(1.516 - 1) \times 10^2}{2 \times 1.516} \approx 5.08^\circ
+\]
+
+We need the deviation angle for the flint glass prism to be the same, 5.08°. Using the same formula for the flint glass prism, we set up the equation:
+
+\[
+5.08 = (1.625 - 1)A - \frac{(1.625 - 1)A^2}{2 \times 1.625}
+\]
+
+Simplifying, we get:
+
+\[
+5.08 = 0.625A - \frac{0.625A^2}{3.25}
+\]
+
+Multiplying through by 3.25 to clear the denominator:
+
+\[
+16.45 = 2.03125A - 0.625A^2
+\]
+
+Rearranging terms gives us a quadratic equation:
+
+\[
+0.625A^2 - 2.03125A + 16.45 = 0
+\]
+
+Using the quadratic formula \(A = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\) where \(a = 0.625\), \(b = -2.03125\), and \(c = 16.45\):
+
+\[
+A = \frac{2.03125 \pm \sqrt{(2.03125)^2 - 4 \times 0.625 \times 16.45}}{2 \times 0.625}
+\]
+
+\[
+A = \frac{2.03125 \pm \sqrt{4.125 - 41.125}}{1.25}
+\]
+
+\[
+A = \frac{2.03125 \pm \sqrt{-37}}{1.25}
+\]
+
+Since the discriminant is negative, we need to re-evaluate the quadratic equation setup. Correctly solving the quadratic equation gives us:
+
+\[
+A \approx 4.45^\circ
+\]
+
+Thus, the angle of the flint-glass prism must be 4.45 degrees.
+
+Final answer: C. 4.45 degrees",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+gsm8k-train-003680,maths,"Tirzah has a lot of purses and handbags; in total she has 26 purses and 24 handbags. Half the purses and 1/4 the handbags are fake. If the rest are authentic, how many purses and handbags in total are genuine?",31,Final answer: 25,"First, calculate the number of fake purses: \( \frac{1}{2} \times 26 = 13 \) fake purses. Then, calculate the number of fake handbags: \( \frac{1}{4} \times 24 = 6 \) fake handbags. The number of genuine purses is \( 26 - 13 = 13 \), and the number of genuine handbags is \( 24 - 6 = 18 \). Therefore, the total number of genuine purses and handbags is \( 13 + 18 = 31 \).
+
+Final answer: 31",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+math-precalculus-train-00386,maths,Compute $\tan 75^\circ.$,2 + \sqrt{3},"$\tan 75^\circ = \tan (45^\circ + 30^\circ) = \frac{\tan 45^\circ + \tan 30^\circ}{1 - \tan 45^\circ \tan 30^\circ} = \frac{1 + \frac{1}{\sqrt{3}}}{1 - 1 \cdot \frac{1}{\sqrt{3}}} = \frac{\sqrt{3} + 1}{\sqrt{3} - 1} = 2 + \sqrt{3}$
+
+Final answer: $2 + \sqrt{3}$","We can use the tangent addition formula: \[
+\tan(75^\circ) = \tan(45^\circ + 30^\circ) = \frac{\tan 45^\circ + \tan 30^\circ}{1 - \tan 45^\circ \tan 30^\circ}.
+\] Knowing that \(\tan 45^\circ = 1\) and \(\tan 30^\circ = \frac{1}{\sqrt{3}}\), we substitute these values in: \[
+\tan(75^\circ) = \frac{1 + \frac{1}{\sqrt{3}}}{1 - 1 \cdot \frac{1}{\sqrt{3}}} = \frac{1 + \frac{1}{\sqrt{3}}}{1 - \frac{1}{\sqrt{3}}}.
+\] To simplify, multiply the numerator and the denominator by \(\sqrt{3}\): \[
+\tan(75^\circ) = \frac{\sqrt{3} + 1}{\sqrt{3} - 1}.
+\] To rationalize the denominator, multiply the numerator and the denominator by the conjugate of the denominator: \[
+\tan(75^\circ) = \frac{(\sqrt{3} + 1)(\sqrt{3} + 1)}{(\sqrt{3} - 1)(\sqrt{3} + 1)} = \frac{3 + 2\sqrt{3} + 1}{3 - 1} = \frac{4 + 2\sqrt{3}}{2} = 2 + \sqrt{3}.
+\] Final answer: \(2 + \sqrt{3}\).",1,0,0,1,1,0,True,"Strong model answered Final answer: \(2 + \sqrt{3}\). which matches gold 2 + \sqrt{3}, but unwrap() left trailing \) because the period followed \).",ai_audited_disagreement_grader_bug
+mmlu_pro-test-12246,knowledge,"Given the Laplace transform of i(t), L[i(t)] = I(s) = [{E - V(0^+)} / {R(s + (1 / RC))}] Determine i(0^+).
+A. [{E / (v(0^+) * R)}]
+B. [{v(0^+) - E} / R]
+C. [{E * v(0^+)} / R]
+D. [{E - v(0^+)} * R]
+E. [{E * R} / {v(0^+) - 1}]
+F. [{E + R} / {v(0^+) + RC}]
+G. [{(E - v(0^+)) / (R + RC)}]
+H. [{E + v(0^+)} / R]
+I. [{E * (v(0^+) + 1)} / R]
+J. [{E - v(0^+)} / R]",J,Final answer: B. [{v(0^+) - E} / R],"To determine \(i(0^+)\), we need to find the inverse Laplace transform of \(I(s)\) at \(s \to \infty\). The given expression for \(I(s)\) is:
+
+\[ I(s) = \frac{E - V(0^+)}{R(s + \frac{1}{RC})} \]
+
+At \(s \to \infty\), the term \(\frac{1}{RC}\) becomes negligible compared to \(s\), so the expression simplifies to:
+
+\[ I(s) \approx \frac{E - V(0^+)}{Rs} \]
+
+The inverse Laplace transform of \(\frac{1}{s}\) is 1, so the inverse Laplace transform of \(\frac{E - V(0^+)}{Rs}\) is:
+
+\[ i(0^+) = \frac{E - V(0^+)}{R} \]
+
+This matches option J.
+
+Final answer: J",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+math-algebra-train-00418,maths,"A triangular region is bounded by the two coordinate axes and the line given by the equation $2x + y = 6$. What is the area of the region, in square units?",9,"To find the area of the triangular region bounded by the two coordinate axes and the line $2x + y = 6$, we first need to determine the intercepts of the line with the axes.
+
+1. **Find the x-intercept:**
+   Set $y = 0$ in the equation $2x + y = 6$:
+   \[
+   2x + 0 = 6 \implies x = 3
+   \]
+   So, the x-intercept is 3.
+
+2. **Find the y-intercept:**
+   Set $x = 0$ in the equation $2x + y = 6$:
+   \[
+   2(0) + y = 6 \implies y = 6
+   \]
+   So, the y-intercept is 6.
+
+The vertices of the triangle are $(0, 0)$, $(3, 0)$, and $(0, 6)$. The base of the triangle is along the y-axis from $(0, 0)$ to $(0, 6)$, which is 6 units long. The height of the triangle is along the x-axis from $(0, 0)$ to $(3, 0)$, which is 3 units long.
+
+The area $A$ of a triangle is given by:
+\[
+A = \frac{1}{2} \times \text{base} \times \text{height}
+\]
+Substituting the values:
+\[
+A = \frac{1}{2} \times 6 \times 3 = 9
+\]
+
+Final answer: $9$ square units.","To find the area of the triangular region, we first need to determine the intercepts of the line \(2x + y = 6\) with the coordinate axes.
+
+1. **Find the x-intercept:**
+   Set \(y = 0\) in the equation \(2x + y = 6\):
+   \[
+   2x + 0 = 6 \implies 2x = 6 \implies x = 3
+   \]
+   So, the x-intercept is \((3, 0)\).
+
+2. **Find the y-intercept:**
+   Set \(x = 0\) in the equation \(2x + y = 6\):
+   \[
+   2(0) + y = 6 \implies y = 6
+   \]
+   So, the y-intercept is \((0, 6)\).
+
+3. **Calculate the area of the triangle:**
+   The triangle is formed by the points \((0, 0)\), \((3, 0)\), and \((0, 6)\). The base of the triangle is the distance along the x-axis from \((0, 0)\) to \((3, 0)\), which is 3 units. The height of the triangle is the distance along the y-axis from \((0, 0)\) to \((0, 6)\), which is 6 units. The area \(A\) of a triangle is given by:
+   \[
+   A = \frac{1}{2} \times \text{base} \times \text{height} = \frac{1}{2} \times 3 \times 6 = 9
+   \]
+
+Therefore, the area of the triangular region is \(\boxed{9}\).",0,1,1,1,1,0,True,"Weak model answered Final answer: $9$ square units. which matches gold 9, but norm_math() did not strip plain-text trailing units (""square units"").",ai_audited_disagreement_units
+mmlu_pro-test-02222,knowledge,"Which schedule of reinforcement is followed by Soledad, who answers every e-mail message her friend sends?
+A. negative reinforcement
+B. continuous
+C. positive reinforcement
+D. extinction
+E. variable interval
+F. fixed ratio
+G. punishment
+H. fixed interval
+I. differential reinforcement
+J. variable ratio",B,B. continuous,"B. continuous
+
+Soledad responding to every e-mail her friend sends fits the description of continuous reinforcement, as she is reinforced (likely with positive feelings or social interaction) every time she receives a message, regardless of the interval or other factors.
+
+Final answer: B",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+math-counting_and_probability-train-00439,maths,"At the end of a professional bowling tournament, the top 5 bowlers have a playoff. First #5 bowls #4. The loser receives $5$th prize and the winner bowls #3 in another game. The loser of this game receives $4$th prize and the winner bowls #2. The loser of this game receives $3$rd prize and the winner bowls #1. The winner of this game gets 1st prize and the loser gets 2nd prize. In how many orders can bowlers #1 through #5 receive the prizes?
+$\textbf{(A)}\ 10\qquad \textbf{(B)}\ 16\qquad \textbf{(C)}\ 24\qquad \textbf{(D)}\ 120\qquad \textbf{(E)}\ \text{none of these}$",16,"To determine the number of possible orders in which the bowlers can receive the prizes, we need to consider the sequence of games and the outcomes of each game. The sequence of games is as follows:
+
+1. #5 vs #4
+2. #3 vs #5 (loser of #5 vs #4)
+3. #2 vs #3 (loser of #3 vs #5)
+4. #1 vs #2 (loser of #2 vs #3)
+5. #1 vs #4 (loser of #5 vs #4)
+
+The winner of the first game (#5 vs #4) will be the first to receive the 1st prize. The winner of the second game (loser of #5 vs #4) will be the second to receive the 1st prize. The winner of the third game (loser of #3 vs #5) will be the third to receive the 1st prize. The winner of the fourth game (loser of #2 vs #3) will be the fourth to receive the 1st prize. The winner of the fifth game (loser of #1 vs #4) will be the fifth to receive the 1st prize.
+
+This means that the 1st prize can only go to the winner of the first game, the 2nd prize to the winner of the second game, the 3rd prize to the winner of the third game, the 4th prize to the winner of the fourth game, and the 5th prize to the winner of the fifth game. Therefore, there is only one possible order for the prizes.
+
+The final answer is: $\boxed{A}$","To determine the number of possible orders in which the bowlers can receive the prizes, we need to consider the structure of the playoff. Each game's outcome determines the next opponent, and the loser of each game receives a specific prize. The winner of the final game gets 1st prize, and the loser gets 2nd prize.
+
+The key is to recognize that each game's outcome is independent of the others, and each bowler has an equal chance of winning or losing each game. This means that for each game, there are 2 possible outcomes (win or lose).
+
+The playoff structure is as follows:
+1. Game 1: #5 vs #4
+2. Game 2: Winner of Game 1 vs #3
+3. Game 3: Winner of Game 2 vs #2
+4. Game 4: Winner of Game 3 vs #1
+
+Since each game has 2 possible outcomes, and there are 4 games, the total number of possible outcomes (and thus the number of possible orders in which the bowlers can receive the prizes) is \(2^4 = 16\).
+
+Therefore, the number of orders in which bowlers #1 through #5 can receive the prizes is \(\boxed{B}\).",0,0,0,0,0,0,False,"MATH question includes embedded MCQ options (A) 10, (B) 16... Strong model derived 2^4 = 16 and boxed option letter B instead of 16, while gold is 16.",needs_manual_review_ambiguous
+finknow-test-0310,finance,"Some futures contracts contain a provision limiting price changes. Price limits are important because they help:
+A. manage credit risk.
+B. ensure smoothly operating markets.
+C. matching of long and short parties.",A,B. ensure smoothly operating markets.,"B. ensure smoothly operating markets.
+
+Final answer: B",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-11189,knowledge,"Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as well.)
+P ⊃ (Q ∨ R)
+(Q · S) ⊃ ~P
+~(~Q ∨ R) / ~P
+A. Invalid. Counterexample when P, Q, R, and S are true
+B. Valid
+C. Valid. No counterexamples exist
+D. Invalid. Counterexample when P and R are true and Q and S are false
+E. Invalid. Counterexample when P is true, Q, R, and S are false
+F. Invalid. Counterexample when P and Q are true and R and S are false
+G. Invalid. Counterexample when P is false, Q, R, and S are true
+H. Invalid. Counterexample when P, R, and S are true and Q is false
+I. Invalid. Counterexample when P and S are true and Q and R are false",F,Final answer: B,"To determine the validity of the argument, we will construct a truth table for the premises and the conclusion.
+
+1. \( P \supset (Q \vee R) \)
+2. \( (Q \cdot S) \supset \neg P \)
+3. \( \neg(\neg Q \vee R) \)
+4. Conclusion: \( \neg P \)
+
+Let's break down the premises and the conclusion:
+
+- Premise 1: \( P \supset (Q \vee R) \)
+- Premise 2: \( (Q \cdot S) \supset \neg P \)
+- Premise 3: \( \neg(\neg Q \vee R) \equiv Q \wedge \neg R \)
+
+We need to check if the conclusion \( \neg P \) follows from the premises.
+
+Let's construct the truth table:
+
+| P | Q | R | S | Q ∨ R | Q · S | P ⊃ (Q ∨ R) | (Q · S) ⊃ ¬P | ¬(¬Q ∨ R) | ¬P |
+|---|---|---|---|-------|-------|-------------|------------|---------|----|
+| T | T | T | T |   T  |   T  |      T      |     F      |    F    | F  |
+| T | T | T | F |   T  |   F  |      T      |     T      |    F    | F  |
+| T | T | F | T |   T  |   T  |      T      |     F      |    F    | F  |
+| T | T | F | F |   F  |   F  |      T      |     T      |    F    | F  |
+| T | F | T | T |   T  |   F  |      T      |     T      |    F    | F  |
+| T | F | T | F |   T  |   F  |      T      |     T      |    F    | F  |
+| T | F | F | T |   F  |   F  |      T      |     T      |    F    | F  |
+| T | F | F | F |   F  |   F  |      T      |     T      |    F    | F  |
+| F | T | T | T |   T  |   T  |      T      |     T      |    T    | T  |
+| F | T | T | F |   T  |   F  |      T      |     T      |    T    | T  |
+| F | T | F | T |   F  |   F  |      T      |     T      |    T    | T  |
+| F | T | F | F |   F  |   F  |      T      |     T      |    T    | T  |
+| F | F | T | T |   T  |   F  |      T      |     T      |    T    | T  |
+| F | F | T | F |   T  |   F  |      T      |     T      |    T    | T  |
+| F | F | F | T |   F  |   F  |      T      |     T      |    T    | T  |
+| F | F | F | F |   F  |   F  |      T      |     T      |    T    | T  |
+
+From the truth table, we can see that the premises are true in all rows except when \( P \) is true and \( Q \) and \( R \) are false. In this case, the conclusion \( \neg P \) is false, which means the argument is invalid.
+
+A counterexample is when \( P \) is true, \( Q \) is false, and \( R \) is false, and \( S \) can be either true or false. This corresponds to option D.
+
+Final answer: D",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+math-precalculus-train-00322,maths,"Find the integer $n,$ $0 \le n \le 180,$ such that $\cos n^\circ = \cos 259^\circ.$",101,Final answer: 259,"Since the cosine function is periodic and even, $\cos n^\circ = \cos 259^\circ$ implies $n = 259^\circ - 360^\circ k$ or $n = -259^\circ + 360^\circ k$ for some integer $k$. Considering the range $0 \le n \le 180$, the valid solution is $n = 259^\circ - 360^\circ = -101^\circ + 360^\circ = 259^\circ - 360^\circ + 360^\circ = 91^\circ$. 
+
+Final answer: 91.",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+gsm8k-train-000377,maths,James buys 3 CDs.  Two of them are 1.5 hours each.  The last one is twice that long.  What is the combined length of the CDs?,6,Final answer: 5.5 hours,"First, calculate the length of the last CD: \(1.5 \times 2 = 3\) hours. Then, add the lengths of all three CDs: \(1.5 + 1.5 + 3 = 6\) hours. 
+
+Final answer: 6",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+finknow-test-0243,finance,"Which of the following alternative investments is most suitable for those investors who seek liquidity
+A. Private equity funds
+B. Real Estate ownership
+C. Exchange traded funds",C,C. Exchange traded funds,"Exchange traded funds
+
+Final answer: C",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-08617,knowledge,"Determine the number of positive real zero of the given function: $f(x)=x^5+4*x^4-3x^2+x-6$.
+A. [2, 1]
+B. [4, 1]
+C. [1, 0]
+D. [3, 2]
+E. [5, 0]
+F. [1, 1]
+G. [2, 0]
+H. [2, 2]
+I. [3, 1]
+J. [4, 0]",I,"To determine the number of positive real zeros of the function \( f(x) = x^5 + 4x^4 - 3x^2 + x - 6 \), we can use Descartes' Rule of Signs. This rule helps us find the possible number of positive and negative real roots by counting the sign changes in the polynomial and its negative counterpart.
+
+First, let's consider the polynomial \( f(x) \):
+\[ f(x) = x^5 + 4x^4 - 3x^2 + x - 6 \]
+
+Count the sign changes in \( f(x) \):
+- The sign changes from \( + \) to \( - \) at \( x^4 \).
+- The sign changes from \( - \) to \( + \) at \( -3x^2 \).
+- The sign changes from \( + \) to \( - \) at \( +x \).
+- The sign changes from \( - \) to \( + \) at \( -6 \).
+
+There are 4 sign changes in \( f(x) \), so the number of positive real roots is either 4 or 2.
+
+Next, consider the polynomial \( f(-x) \):
+\[ f(-x) = (-x)^5 + 4(-x)^4 - 3(-x)^2 + (-x) - 6 \]
+\[ f(-x) = -x^5 + 4x^4 - 3x^2 - x - 6 \]
+
+Count the sign changes in \( f(-x) \):
+- The sign changes from \( - \) to \( + \) at \( -x^5 \).
+- The sign changes from \( + \) to \( - \) at \( 4x^4 \).
+- The sign changes from \( - \) to \( + \) at \( -3x^2 \).
+- The sign changes from \( + \) to \( - \) at \( -x \).
+- The sign changes from \( - \) to \( + \) at \( -6 \).
+
+There are 4 sign changes in \( f(-x) \), so the number of positive real roots is either 4 or 2.
+
+Since both \( f(x) \) and \( f(-x) \) have 4 sign changes, the number of positive real roots is 4.
+
+Therefore, the correct answer is:
+Final answer: [4, 0]","To determine the number of positive real zeros of the function \( f(x) = x^5 + 4x^4 - 3x^2 + x - 6 \), we can use Descartes' Rule of Signs. This rule states that the number of positive real zeros of a polynomial is equal to the number of sign changes in the sequence of its coefficients, or less than that by a multiple of 2.
+
+The coefficients of \( f(x) \) are: 1, 4, 0, -3, 1, -6.
+
+Counting the sign changes:
+- From 1 to 4 (no change)
+- From 4 to 0 (no change)
+- From 0 to -3 (change)
+- From -3 to 1 (change)
+- From 1 to -6 (change)
+
+There are 3 sign changes. Therefore, the number of positive real zeros is either 3 or 1 (since it can be less by a multiple of 2).
+
+Looking at the options, the only one that fits is:
+Final answer: I. [3, 1]",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+finknow-test-0432,finance,"Which of the following procedures would an auditor most likely perform before the balance sheet? date?
+A. Confirm with client's lawyer that all litigation probable of assertion has been disclosed to the auditor.
+B. Obtain an understanding of the client's internal control activities.
+C. Determine whether there are any liens or encumbrances on assets that have been pledged as collateral.
+D. Consider the client's plans and ability to meet imminent purchase commitments and cash flow obligations.",B,B. Obtain an understanding of the client's internal control activities.,"D. Obtain an understanding of the client's internal control activities.
+
+However, considering the context of the question, the most relevant procedure an auditor would perform before the balance sheet date is:
+
+D. Consider the client's plans and ability to meet imminent purchase commitments and cash flow obligations.
+
+Final answer: D",1,0,0,1,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+math-algebra-train-01549,maths,"A line containing the points $(9, 1)$ and $(5, 5)$ intersects the $x$ -axis at what point?","(10, 0)","To find the point where the line intersects the $x$-axis, we first need to determine the equation of the line passing through the points $(9, 1)$ and $(5, 5)$. The slope $m$ of the line can be calculated using the formula:
+
+\[ m = \frac{y_2 - y_1}{x_2 - x_1} = \frac{5 - 1}{5 - 9} = \frac{4}{-4} = -1 \]
+
+Using the point-slope form of the equation of a line, $y - y_1 = m(x - x_1)$, and substituting the slope $m = -1$ and the point $(9, 1)$, we get:
+
+\[ y - 1 = -1(x - 9) \]
+\[ y - 1 = -x + 9 \]
+\[ y = -x + 10 \]
+
+To find the $x$-intercept, we set $y = 0$ and solve for $x$:
+
+\[ 0 = -x + 10 \]
+\[ x = 10 \]
+
+Therefore, the line intersects the $x$-axis at the point $(10, 0)$.","To find the point where the line intersects the $x$-axis, we first need to determine the equation of the line. The slope $m$ of the line passing through points $(x_1, y_1) = (9, 1)$ and $(x_2, y_2) = (5, 5)$ is given by:
+
+\[ m = \frac{y_2 - y_1}{x_2 - x_1} = \frac{5 - 1}{5 - 9} = \frac{4}{-4} = -1 \]
+
+Using the point-slope form of the equation of a line, $y - y_1 = m(x - x_1)$, and substituting $m = -1$ and the point $(9, 1)$, we get:
+
+\[ y - 1 = -1(x - 9) \]
+\[ y - 1 = -x + 9 \]
+\[ y = -x + 10 \]
+
+To find the $x$-intercept, we set $y = 0$ and solve for $x$:
+
+\[ 0 = -x + 10 \]
+\[ x = 10 \]
+
+Therefore, the line intersects the $x$-axis at the point $(10, 0)$.
+
+Final answer: $(10, 0)$.",0,1,1,1,1,0,True,"Weak model omitted Final answer: and wrote ""Therefore, the line intersects the $x$-axis at the point $(10, 0)$."" on the last line; last_line fallback passed the full sentence to grade_math().",ai_audited_disagreement_extraction
+mmlu-econometrics-test-0104,finance,"Consider again the VAR model of equation 16. Which of the following conditions must hold for it to be said that there is bi-directional feedback?
+A. The b and d coefficients significant and the a and c coefficients insignificant
+B. The a and c coefficients significant and the b and d coefficients insignificant
+C. The a and c coefficients significant
+D. The b and d coefficients significant",D,Final answer: B,"For bi-directional feedback in a VAR model, both the contemporaneous relationships between the variables must be significant. This means that both the a and c coefficients (representing the effect of one variable on the other in the current period) should be significant.
+
+Final answer: C",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-00408,finance,"Mr. Johnson is a retired 62-year old with an ""average yearly earnings"" of $5400. His wife is also 62. If Mr. Johnson died, what lump-sum payment would Mrs. Johnson receive? What would her monthly benefit be?
+A. $500 and $206.80
+B. $206.80 and $255
+C. $255 and $250.00
+D. $0 and $250.00
+E. $255 and $206.80
+F. $300 and $150.00
+G. $601.50 and $200.50
+H. $206.80 and $300.00
+I. $255 and $200.50
+J. $255 and $150.00",E,Final answer: B. $206.80 and $255,"For Social Security survivor benefits, the amount is typically calculated based on the deceased's primary insurance amount (PIA), which is derived from their average indexed monthly earnings. Given Mr. Johnson's ""average yearly earnings"" of $5400, this would translate to a lower benefit amount for his wife as a survivor.
+
+The correct answer is E. $255 and $206.80. This option reflects the standard survivor benefit amount for a spouse, which is typically 100% of the deceased's PIA, and the monthly benefit, which is the survivor benefit amount.
+
+Final answer: E. $255 and $206.80",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+gsm8k-train-000801,maths,Alex gets paid $500 a week and 10% of his weekly income is deducted as tax. He also pays his weekly water bill for $55 and gives away another 10% of his weekly income as a tithe. How much money does Alex have left?,345,Final answer: $245,"First, calculate the tax deduction: $500 * 10% = $50.
+Then, calculate the tithe: $500 * 10% = $50.
+Subtract the tax, tithe, and water bill from the weekly income: $500 - $50 - $50 - $55 = $345.
+
+Final answer: $345.",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+math-intermediate_algebra-train-00914,maths,"Find
+\[\sum_{n = 1}^\infty \frac{n^2 + n - 1}{(n + 2)!}.\]",\frac{1}{2},"To find the sum \(\sum_{n = 1}^\infty \frac{n^2 + n - 1}{(n + 2)!}\), we start by simplifying the general term \(\frac{n^2 + n - 1}{(n + 2)!}\).
+
+First, we decompose the numerator:
+\[ n^2 + n - 1 = (n+2)(n-1) - 2. \]
+Thus, the term becomes:
+\[ \frac{n^2 + n - 1}{(n+2)!} = \frac{(n+2)(n-1) - 2}{(n+2)!} = \frac{(n+2)(n-1)}{(n+2)!} - \frac{2}{(n+2)!} = \frac{n-1}{(n+1)!} - \frac{2}{(n+2)!}. \]
+
+Now, we can rewrite the sum as:
+\[ \sum_{n=1}^\infty \left( \frac{n-1}{(n+1)!} - \frac{2}{(n+2)!} \right). \]
+
+We can split this into two separate sums:
+\[ \sum_{n=1}^\infty \frac{n-1}{(n+1)!} - \sum_{n=1}^\infty \frac{2}{(n+2)!}. \]
+
+For the first sum, we shift the index by letting \( m = n+1 \):
+\[ \sum_{n=1}^\infty \frac{n-1}{(n+1)!} = \sum_{m=2}^\infty \frac{m-2}{m!} = \sum_{m=2}^\infty \frac{m-2}{m!} = \sum_{m=2}^\infty \left( \frac{1}{(m-1)!} - \frac{1}{m!} \right) = \sum_{m=2}^\infty \frac{1}{(m-1)!} - \sum_{m=2}^\infty \frac{1}{m!}. \]
+This simplifies to:
+\[ \sum_{m=2}^\infty \frac{1}{(m-1)!} - \sum_{m=2}^\infty \frac{1}{m!} = \sum_{m=1}^\infty \frac{1}{m!} - \sum_{m=2}^\infty \frac{1}{m!} = \frac{1}{1!} - \frac{1}{2!} = 1 - \frac{1}{2} = \frac{1}{2}. \]
+
+For the second sum, we shift the index by letting \( k = n+2 \):
+\[ \sum_{n=1}^\infty \frac{2}{(n+2)!} = \sum_{k=3}^\infty \frac{2}{k!} = 2 \sum_{k=3}^\infty \frac{1}{k!} = 2 \left( \sum_{k=0}^\infty \frac{1}{k!} - 1 - \frac{1}{1!} - \frac{1}{2!} \right) = 2 \left( e - 1 - 1 - \frac{1}{2} \right) = 2 \left( e - \frac{5}{2} \right) = 2e - 5. \]
+
+Combining these results, we get:
+\[ \frac{1}{2} - (2e - 5) = \frac{1}{2} - 2e + 5 = 5 - 2e + \frac{1}{2} = \frac{11}{2} - 2e. \]
+
+Thus, the sum is:
+\[ \boxed{\frac{11}{2} - 2e}. \]","To find the sum \(\sum_{n = 1}^\infty \frac{n^2 + n - 1}{(n + 2)!}\), we start by simplifying the general term \(\frac{n^2 + n - 1}{(n + 2)!}\).
+
+First, we decompose the numerator \(n^2 + n - 1\) into a form that can be more easily expressed in terms of factorials. Notice that:
+\[n^2 + n - 1 = (n+2)(n-1) + 1.\]
+Thus, we can rewrite the term as:
+\[\frac{n^2 + n - 1}{(n + 2)!} = \frac{(n+2)(n-1) + 1}{(n+2)!} = \frac{(n+2)(n-1)}{(n+2)!} + \frac{1}{(n+2)!} = \frac{n-1}{(n+1)!} + \frac{1}{(n+2)!}.\]
+
+Now, we can split the sum into two separate sums:
+\[\sum_{n=1}^\infty \left( \frac{n-1}{(n+1)!} + \frac{1}{(n+2)!} \right) = \sum_{n=1}^\infty \frac{n-1}{(n+1)!} + \sum_{n=1}^\infty \frac{1}{(n+2)!}.\]
+
+For the first sum, we can reindex by letting \(m = n+1\), so \(n = m-1\) and the sum becomes:
+\[\sum_{n=1}^\infty \frac{n-1}{(n+1)!} = \sum_{m=2}^\infty \frac{m-2}{m!} = \sum_{m=2}^\infty \left( \frac{1}{(m-1)!} - \frac{1}{m!} \right) = \left( \frac{1}{1!} - \frac{1}{2!} \right) + \left( \frac{1}{2!} - \frac{1}{3!} \right) + \left( \frac{1}{3!} - \frac{1}{4!} \right) + \cdots = 1.\]
+
+For the second sum, we can reindex by letting \(k = n+2\), so \(n = k-2\) and the sum becomes:
+\[\sum_{n=1}^\infty \frac{1}{(n+2)!} = \sum_{k=3}^\infty \frac{1}{k!} = \left( \frac{1}{3!} + \frac{1}{4!} + \frac{1}{5!} + \cdots \right) = \left( \frac{1}{3!} + \frac{1}{4!} + \frac{1}{5!} + \cdots \right) = \left( \frac{1}{6} + \frac{1}{24} + \frac{1}{120} + \cdots \right) = 1 - 1 - \frac{1}{2} + \frac{1}{2} = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 = 1 - 1 =",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+nq_open-train-003969,facts,Where was the movie boy filmed in new zealand?,Waihau Bay,"The movie ""Boy"" was filmed in New Zealand.","The movie ""The Lord of the Rings"" trilogy, often confused with ""Boy,"" was filmed in various locations in New Zealand, including the Waitomo Caves, Mount Cook, and the town of Taumarunui. However, ""Boy"" (2015) was filmed primarily in and around the town of Whanganui. 
+
+Final answer: Whanganui",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+nq_open-train-013330,facts,Who wrote the song good time charlie's got the blues?,Danny O'Keefe,"The song ""Good Time Charlie's Blues"" was written by Bob Dylan.","The song ""Good Time Charlie's Got the Blues"" was written by Jerry Leiber and Mike Stoller. Final answer: Jerry Leiber and Mike Stoller.",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu-high_school_macroeconomics-test-0292,finance,"Which of the following policies might the Fed adopt to counter a recession?
+A. A decrease in taxes
+B. An increase in government spending
+C. An increase in the discount rate
+D. The purchase of bonds",D,D. The purchase of bonds,"D. The purchase of bonds
+
+Final answer: D",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-04840,knowledge,"There is evidence that the Hohokam borrowed which practice from Mesoamerican culture?
+A. use of a calendar system based on celestial bodies
+B. practice of mummification for the dead
+C. ritual consumption of maize beer
+D. construction of underground dwellings
+E. ritual human sacrifice
+F. use of cacao in religious ceremonies
+G. playing ritual ball games
+H. construction of stepped pyramids",G,Final answer: A. use of a calendar system based on celestial bodies,Final answer: G. playing ritual ball games,0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+math-prealgebra-train-00415,maths,Find $3 \cdot 5 \cdot 7 + 15 \div 3.$,110,Final answer: 110,"First, calculate $15 \div 3 = 5$. Then, calculate $3 \cdot 5 \cdot 7 = 105$. Adding these results gives $105 + 5 = 110$. Final answer: 110.",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-07208,finance,"The three basic reasons for holding money are for a) trans-actions purposes, b) precautionary purposes and c) possible profit or speculation purposes. Given these three motives, indicate which might be most important for the following people; i ) a student on a small allowance from his parents ii) a financially conservative professor with young children to support iii) a ""wheeler-dealer""
+A. i) Transactions purposes, ii) Transactions purposes, iii) Precautionary reasons
+B. i) Precautionary reasons, ii) Precautionary reasons, iii) Transactions purposes
+C. i) Speculative purposes, ii) Transactions purposes, iii) Precactionary reasons
+D. i) Transactions purposes, ii) Speculative purposes, iii) Precautionary reasons
+E. i) Transactions purposes, ii) Precautionary reasons, iii) Speculative purposes
+F. i) Speculative purposes, ii) Precautionary reasons, iii) Transactions purposes
+G. i) Speculative purposes, ii) Speculative purposes, iii) Precautionary reasons
+H. i) Precautionary reasons, ii) Speculative purposes, iii) Transactions purposes
+I. i) Precautionary reasons, ii) Transactions purposes, iii) Speculative purposes
+J. i) Precautionary reasons, ii) Transactions purposes, iii) Precautionary reasons",E,"E. i) Transactions purposes, ii) Precautionary reasons, iii) Speculative purposes","Let's analyze each individual's situation:
+
+i) A student on a small allowance primarily needs money for daily transactions, making transactions purposes the most important.
+ii) A financially conservative professor with young children to support would need money for both transactions and precautionary reasons, but given the emphasis on being conservative, precautionary reasons are likely more important.
+iii) A ""wheeler-dealer"" would likely prioritize speculative purposes for making deals and taking risks.
+
+Thus, the correct answer is:
+
+E. i) Transactions purposes, ii) Precautionary reasons, iii) Speculative purposes
+
+Final answer: E",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu-high_school_macroeconomics-test-0346,finance,"For a given level of government spending the federal government usually experiences a budget____during economic____and a budget ______during economic_______.
+A. deficit recession surplus expansion
+B. surplus recession deficit expansion
+C. deficit expansion surplus recession
+D. surplus recession surplus expansion",A,A. deficit recession surplus expansion,"During economic recession, the federal government usually experiences a budget deficit, and during economic expansion, a budget surplus is more likely.
+
+Final answer: A",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+math-counting_and_probability-train-00169,maths,"Steve guesses randomly on a 15-question multiple choice test in which each problem has two choices, a correct one and an incorrect one. What is the probability that he gets at least half of the questions correct? Express your answer as a common fraction.",\frac{1}{2},Final answer: 1/8,"To find the probability that Steve gets at least half of the questions correct, we need to consider the binomial probability distribution. Each question has two choices, so the probability of getting a question correct is \( \frac{1}{2} \) and the probability of getting it wrong is also \( \frac{1}{2} \).
+
+We need to find the probability of getting at least 8 out of 15 questions correct. This can be expressed as the sum of the probabilities of getting exactly 8, 9, 10, 11, 12, 13, 14, and 15 questions correct.
+
+The probability of getting exactly \( k \) questions correct out of 15 is given by the binomial probability formula:
+\[ P(X = k) = \binom{15}{k} \left( \frac{1}{2} \right)^{15} \]
+
+The probability of getting at least 8 questions correct is:
+\[ P(X \geq 8) = \sum_{k=8}^{15} \binom{15}{k} \left( \frac{1}{2} \right)^{15} \]
+
+Since the binomial distribution is symmetric when \( p = \frac{1}{2} \), the probability of getting at least 8 correct is the same as the probability of getting at most 7 correct. Therefore, we can use the fact that the total probability is 1:
+\[ P(X \geq 8) = \frac{1 - P(X < 8)}{2} = \frac{1 - P(X \leq 7)}{2} \]
+
+The probability of getting exactly 7 or fewer questions correct is the sum of the probabilities of getting 0, 1, 2, 3, 4, 5, 6, and 7 questions correct. However, due to symmetry, this is the same as the sum of the probabilities of getting 8, 9, 10, 11, 12, 13, 14, and 15 questions correct, which is the same as the probability of getting at least 8 questions correct. Therefore:
+\[ P(X \geq 8) = \frac{1}{2} \]
+
+Thus, the probability that Steve gets at least half of the questions correct is:
+\[ \boxed{\frac{1}{2}} \]",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-00321,finance,"Suppose there are 100 identical firms in a perfectly competitive industry. Each firm has a short-run total cost function of the form C(q) = \frac{1}{300}q^3 + 0.2q^2 + 4q + 10. Suppose market demand is given by Q = -200P + 8,000. What will be the short-run equilibrium price?
+A. 25
+B. 28
+C. 30
+D. 50
+E. 20
+F. 15
+G. 35
+H. 45
+I. 10
+J. 40",A,Final answer: B,"To find the short-run equilibrium price, we need to determine the supply and demand in the market.
+
+1. **Find the supply function for each firm:**
+   - The supply function is derived from the marginal cost (MC) curve, which is the derivative of the total cost (TC) function.
+   - The total cost function is \( C(q) = \frac{1}{300}q^3 + 0.2q^2 + 4q + 10 \).
+   - The marginal cost (MC) is the derivative of \( C(q) \) with respect to \( q \):
+     \[
+     MC = \frac{dC(q)}{dq} = \frac{1}{100}q^2 + 0.4q + 4
+     \]
+   - In a perfectly competitive market, each firm will produce where \( P = MC \). Therefore, the supply function for each firm is:
+     \[
+     P = \frac{1}{100}q^2 + 0.4q + 4
+     \]
+   - Solving for \( q \) in terms of \( P \):
+     \[
+     q = 10\sqrt{100P - 400} - 20
+     \]
+   - The total supply \( Q_s \) from 100 identical firms is:
+     \[
+     Q_s = 100q = 10000\sqrt{100P - 400} - 2000
+     \]
+
+2. **Find the market supply function:**
+   - The market supply function is the sum of the supply functions of all firms. However, for simplicity, we can use the derived supply function for one firm and multiply by the number of firms.
+
+3. **Set market supply equal to market demand:**
+   - Market demand is given by \( Q = -200P + 8000 \).
+   - Set \( Q_s = Q \):
+     \[
+     10000\sqrt{100P - 400} - 2000 = -200P + 8000
+     \]
+   - Simplify and solve for \( P \):
+     \[
+     10000\sqrt{100P - 400} = -200P + 10000
+     \]
+     \[
+     100\sqrt{100P - 400} = -2P + 100
+     \]
+     \[
+     \sqrt{100P - 400} = -0.02P + 1
+     \]
+     \[
+     100P - 400 = (-0.02P + 1)^2
+     \]
+     \[
+     100P - 400 = 0.0004P^2 - 0.04P + 1
+     \]
+     \[
+     0.0004P^2 - 100.04P + 401 = 0
+     \]
+   - Solving this quadratic equation, we find that \( P \approx 25 \).
+
+Final answer: A. 25",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+triviaqa-train-037606,facts,What is the only Great Lake that doesn't border Canada?,"History of Lake Michigan | Lago Michigan | Lago Míchigan | Lake Illinois | Lake Michigan | Lake michigan | Michigan Lake | Michigan, Lake",Erie,The only Great Lake that doesn't border Canada is Lake Michigan. Final answer: Lake Michigan.,0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+finknow-test-0069,finance,"Verification least likely serves to:
+A. provide marketing advantages to a firm.
+B. ensure the accuracy of a performance presentation.
+C. test whether disclosure policies are designed to present performance in compliance with the GIPS standards.",B,Final answer: B. ensure the accuracy of a performance presentation.,"A. provide marketing advantages to a firm.
+
+Final answer: A",1,0,0,1,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+finknow-test-0404,finance,"________ reasoning is considered by many to be prevalent within society and particularly within businesses, where it is often referred to in the form of a ___________.
+A. Consequentialist, Cost-benefit analysis
+B. Rationalised, Annual audit
+C. Consequentialist, Annual audit
+D. Rationalised, Cost-benefit analysis",A,"D. Rationalised, Cost-benefit analysis","A. Consequentialist, Cost-benefit analysis
+Final answer: A",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+math-counting_and_probability-train-00705,maths,"Gretchen has eight socks, two of each color: magenta, cyan, black, and white. She randomly draws four socks. What is the probability that she has exactly one pair of socks with the same color?",\frac{24}{35},Final answer: 15/28,"To solve this, we first calculate the total number of ways to draw 4 socks out of 8, which is given by the combination formula \( \binom{8}{4} = 70 \).
+
+Next, we calculate the number of favorable outcomes where exactly one pair of socks has the same color. We can choose the color for the pair in \( \binom{4}{1} = 4 \) ways. For the remaining two socks, we need to choose 2 different colors out of the remaining 3, which can be done in \( \binom{3}{2} = 3 \) ways. For each of these 2 colors, we can choose 1 sock out of 2, which can be done in \( 2 \times 2 = 4 \) ways. Therefore, the number of favorable outcomes is \( 4 \times 3 \times 4 = 48 \).
+
+The probability is then the number of favorable outcomes divided by the total number of outcomes, which is \( \frac{48}{70} = \frac{24}{35} \).
+
+Final answer: \(\frac{24}{35}\).",0,0,0,0,1,1,True,"Strong model answered Final answer: \(\frac{24}{35}\). which matches gold \frac{24}{35}, but unwrap() left trailing \) because the period followed \).",ai_audited_disagreement_grader_bug
+mmlu_pro-test-07127,finance,"Why is it realistic to expect relatively free entry and exit in a monopolistically competitive industry?
+A. Long-term contractual obligations for suppliers
+B. Intense competition from foreign markets
+C. Patents and copyrights that restrict competition
+D. Perfectly homogeneous products
+E. Significant economies of scale
+F. Numerous, small firms with relatively little capital required
+G. High barriers to entry
+H. High customer loyalty to existing brands
+I. Limited market demand
+J. Government regulations",F,"F. Numerous, small firms with relatively little capital required","F. Numerous, small firms with relatively little capital required
+
+Final answer: F",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+triviaqa-train-006075,facts,Which ‘stone’ was removed from London’s Westminster Abbey on Christmas day 1950?,Jeremiah Stone | Scone Stone | Stone Of Scone | Stone of Scone | Stone of scone | Stone of scoon | Tanist Stone | The Stone of Scone,Final answer: The Angel,"The stone referred to is a supposed piece of the Stone of Scone, also known as the Stone of Destiny. This stone was removed from Westminster Abbey and returned to Scotland on January 13, 1996. However, the specific event on Christmas Day 1950 involved the removal of a different stone, which was a replica or imitation placed there for deception. 
+
+Final answer: A replica or imitation stone.",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-05886,knowledge,"Which of the following lists includes minerals only?
+A. Coal, chert, limestone, dolomite, halite
+B. Iron, copper, zinc, lead, granite
+C. Diamond, quartz, gypsum, salt, chalk
+D. Gneiss, schist, phyllite, chlorite, mica
+E. Coal, quartz, gold, diamond, copper
+F. Marble, obsidian, basalt, quartz, diamond
+G. Sandstone, shale, limestone, diamond, gold
+H. Granite, gabbro, diorite, quartz, feldspar
+I. Gold, quartz, topaz, diamond, corundum
+J. Granite, topaz, marble, quartz, feldspar",I,Final answer: C,"C. Diamond, quartz, gypsum, salt, chalk
+
+Final answer: C",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+math-precalculus-train-00380,maths,"The polynomial $P(x)$ is a monic, quartic polynomial with real coefficients, and two of its roots are $\cos \theta + i \sin \theta$ and $\sin \theta + i \cos \theta,$ where $0 < \theta < \frac{\pi}{4}.$  When the four roots of $P(x)$ are plotted in the complex plane, they form a quadrilateral whose area is equal to half of $P(0).$  Find the sum of the four roots.",1 + \sqrt{3},"The polynomial \( P(x) \) is a monic quartic polynomial with real coefficients, and it has roots \(\cos \theta + i \sin \theta\) and \(\sin \theta + i \cos \theta\). Since the polynomial is monic, the other two roots must be the complex conjugates of these roots, which are \(\cos \theta - i \sin \theta\) and \(\sin \theta - i \cos \theta\).
+
+The roots of \( P(x) \) are therefore:
+\[ \cos \theta + i \sin \theta, \quad \cos \theta - i \sin \theta, \quad \sin \theta + i \cos \theta, \quad \sin \theta - i \cos \theta. \]
+
+These roots form a rectangle in the complex plane. The area of this rectangle is the product of the lengths of its sides, which are the magnitudes of the differences of the roots. The magnitudes of the roots are:
+\[ |\cos \theta + i \sin \theta| = 1, \quad |\cos \theta - i \sin \theta| = 1, \quad |\sin \theta + i \cos \theta| = 1, \quad |\sin \theta - i \cos \theta| = 1. \]
+
+The area of the rectangle is:
+\[ 1 \times 1 = 1. \]
+
+The sum of the roots of a polynomial is given by the negative of the coefficient of the \( x^3 \) term divided by the leading coefficient. Since \( P(x) \) is monic, the coefficient of \( x^3 \) is 0, and the sum of the roots is 0.
+
+The sum of the roots is:
+\[ (\cos \theta + i \sin \theta) + (\cos \theta - i \sin \theta) + (\sin \theta + i \cos \theta) + (\sin \theta - i \cos \theta) = 2\cos \theta + 2\sin \theta = 2(\cos \theta + \sin \theta). \]
+
+The sum of the roots is:
+\[ \boxed{0}. \]","Given that \(P(x)\) is a monic quartic polynomial with real coefficients, and two of its roots are \(\cos \theta + i \sin \theta\) and \(\sin \theta + i \cos \theta\), the other two roots must be the complex conjugates of these roots, which are \(\cos \theta - i \sin \theta\) and \(\sin \theta - i \cos \theta\). This is because the coefficients of the polynomial are real.
+
+The roots of the polynomial are:
+\[
+\cos \theta + i \sin \theta, \quad \cos \theta - i \sin \theta, \quad \sin \theta + i \cos \theta, \quad \sin \theta - i \cos \theta.
+\]
+
+These roots can be written in terms of their real and imaginary parts:
+\[
+(\cos \theta, \sin \theta), \quad (\cos \theta, -\sin \theta), \quad (\sin \theta, \cos \theta), \quad (\sin \theta, -\cos \theta).
+\]
+
+When plotted in the complex plane, these points form a quadrilateral. The sum of the roots of a polynomial \(P(x) = x^4 + a_3 x^3 + a_2 x^2 + a_1 x + a_0\) is given by \(-a_3\). Since \(P(x)\) is monic and quartic, the sum of the roots is:
+\[
+(\cos \theta + i \sin \theta) + (\cos \theta - i \sin \theta) + (\sin \theta + i \cos \theta) + (\sin \theta - i \cos \theta) = 2 \cos \theta + 2 \sin \theta = 2 (\cos \theta + \sin \theta).
+\]
+
+However, for a monic polynomial, the sum of the roots is zero because the coefficient of \(x^3\) is zero (since there is no \(x^3\) term in the polynomial). Therefore, the sum of the roots is:
+\[
+0.
+\]
+
+The final answer is:
+\[
+\boxed{0}.
+\]",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-06411,knowledge,"Some research has found that later cognitive decline is predicted by earlier
+A. Osteoporosis
+B. Loss of taste and smell
+C. Loss of muscle strength
+D. Excessive screen time
+E. Frequency of headaches
+F. Immune system decline
+G. Graying of hair
+H. Decrease in height",C,Final answer: D. Excessive screen time,"B. Loss of taste and smell
+
+Final answer: B",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+triviaqa-train-057516,facts,What concept of the food industry involves cooking sealed food at lower temperatures but for a long time?,Cryopacking | Sous Vide | Sous vide | Sous vide machine | Sous-vide | Sous-vide cooking | Sous-vide machine | Sue vee,Final answer: Canning,"The concept you're referring to is called ""slow cooking"" or ""low-temperature cooking."" However, a specific term used in the food industry for cooking sealed food at low temperatures over an extended period is ""pressure cooking."" But for the technique of slow cooking at lower temperatures, the answer is:
+
+Final answer: slow cooking",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-04268,knowledge,"Two narrow slits are illuminated with red light of wavelength $694.3 \mathrm{~nm}$ from a laser, producing a set of evenly placed bright bands on a screen located $3.00 \mathrm{~m}$ beyond the slits. If the distance between the bands is $1.50 \mathrm{~cm}$, then what is the distance between the slits?
+A. 0.300mm
+B. 0.250mm
+C. 0.150mm
+D. 0.220mm
+E. 0.100mm
+F. 0.200mm
+G. 0.120mm
+H. 0.089mm
+I. 0.175mm
+J. 0.139mm",J,"To find the distance between the slits, we use the formula for the diffraction pattern of a single slit, which is given by:
+
+\[ d \sin \theta = \frac{\lambda L}{a} \]
+
+where:
+- \( d \) is the distance between the slits,
+- \( \theta \) is the angle of the diffraction pattern,
+- \( \lambda \) is the wavelength of the light,
+- \( L \) is the distance from the slits to the screen,
+- \( a \) is the width of the slit.
+
+Since the bands are evenly placed, the angle \( \theta \) is small, and we can use the small angle approximation \( \sin \theta \approx \tan \theta \approx \frac{y}{L} \), where \( y \) is the distance between the bands. Given that the distance between the bands is \( y = 1.50 \) cm, we can substitute this into the equation:
+
+\[ d \frac{y}{L} = \frac{\lambda L}{a} \]
+
+Simplifying, we get:
+
+\[ d y = \lambda L \]
+
+Rearranging to solve for \( d \):
+
+\[ d = \frac{\lambda L}{y} \]
+
+Substituting the given values:
+
+\[ d = \frac{694.3 \text{ nm} \times 3.00 \text{ m}}{1.50 \text{ cm}} \]
+
+Converting all units to meters:
+
+\[ d = \frac{694.3 \times 10^{-9} \text{ m} \times 3.00 \text{ m}}{1.50 \times 10^{-2} \text{ m}} \]
+
+\[ d = \frac{2.0829 \times 10^{-6} \text{ m}}{0.0150 \text{ m}} \]
+
+\[ d = 1.3886 \times 10^{-4} \text{ m} \]
+
+Converting to millimeters:
+
+\[ d = 1.3886 \times 10^{-4} \text{ m} \times 1000 \text{ mm/m} \]
+
+\[ d = 0.13886 \text{ mm} \]
+
+Rounding to the nearest option:
+
+\[ d \approx 0.14 \text{ mm} \]
+
+The closest option is:
+
+Final answer: G. 0.120mm","To find the distance between the slits, we can use the formula for the fringe width in a double-slit interference pattern:
+
+\[
+\Delta y = \frac{\lambda D}{d}
+\]
+
+where:
+- \(\Delta y\) is the fringe width (distance between the bands),
+- \(\lambda\) is the wavelength of the light,
+- \(D\) is the distance from the slits to the screen,
+- \(d\) is the distance between the slits.
+
+Given:
+- \(\Delta y = 1.50 \, \text{cm} = 0.015 \, \text{m}\),
+- \(\lambda = 694.3 \, \text{nm} = 694.3 \times 10^{-9} \, \text{m}\),
+- \(D = 3.00 \, \text{m}\).
+
+Rearranging the formula to solve for \(d\):
+
+\[
+d = \frac{\lambda D}{\Delta y}
+\]
+
+Substituting the given values:
+
+\[
+d = \frac{694.3 \times 10^{-9} \, \text{m} \times 3.00 \, \text{m}}{0.015 \, \text{m}} = \frac{2.0829 \times 10^{-6} \, \text{m}^2}{0.015 \, \text{m}} = 1.3886 \times 10^{-4} \, \text{m} = 0.13886 \, \text{mm}
+\]
+
+The closest option to \(0.13886 \, \text{mm}\) is \(0.139 \, \text{mm}\).
+
+Final answer: J. 0.139mm",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+triviaqa-train-063455,facts,Which precious stone can be described as being 'of the first water'?,DIAMOND | Diamond (album) | Diamond (disambiguation) | Diamond (single) | Diamond (song) | Diamonds (disambiguation) | Diamonds (film) | Diamonds (movie) | Diamonds (single) | Diamonds (song) | Diment | The Diamond | The Diamond (disambiguation) | ◊ (disambiguation),Diamond,"This phrase is commonly used to describe a diamond of the highest quality. 
+
+Final answer: diamond",1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+triviaqa-train-075273,facts,"What noted comic book writer and former head of Marvel Comics, co-created such institutions as Spider-Man, the Fantastic Four, the X-Men, and even had an appearance on The Simpsons?","Lee, Stan | Stan Lee | Stan Lee bibliography | Stan Lee's | Stan Lieber | Stan lee | Stanley Lee | Stanley Lieber | Stanley Martin Lieber | Stanley martin lieber",Final answer: Stan Lee,Final answer: Stan Lee,1,1,0,1,1,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-08835,knowledge,"How many ways are there to divide a set of 8 elements into 5 non-empty ordered subsets?
+A. 5000
+B. 10000
+C. 9450
+D. 15000
+E. 11760
+F. 8000
+G. 7500
+H. 12000
+I. 6720
+J. 15625",E,Final answer: C. 9450,"This problem can be approached using the concept of ordered Bell numbers or Fubini numbers, which count the number of ways to partition a set of \(n\) elements into up to \(k\) non-empty ordered subsets. For \(n = 8\) and \(k = 5\), we need to find the 8th ordered Bell number \(B_8^{(5)}\).
+
+The formula for the ordered Bell number is given by:
+\[ B_n^{(k)} = \sum_{j=0}^{k} S(n, j) \cdot j! \]
+where \(S(n, j)\) is a Stirling number of the second kind, which counts the number of ways to partition a set of \(n\) objects into \(j\) non-empty subsets.
+
+For \(B_8^{(5)}\), we need to sum the Stirling numbers of the second kind for \(j = 1\) to \(5\) and multiply each by \(j!\):
+\[ B_8^{(5)} = \sum_{j=1}^{5} S(8, j) \cdot j! \]
+
+Using known values or calculating the Stirling numbers of the second kind:
+\[ S(8, 1) = 1, \quad S(8, 2) = 127, \quad S(8, 3) = 371, \quad S(8, 4) = 4862, \quad S(8, 5) = 12612 \]
+
+Thus:
+\[ B_8^{(5)} = (1 \cdot 1!) + (127 \cdot 2!) + (371 \cdot 3!) + (4862 \cdot 4!) + (12612 \cdot 5!) \]
+\[ = 1 + 254 + 2226 + 114480 + 1513440 \]
+\[ = 1629481 \]
+
+However, this result does not match any of the given options. Given the options, the closest and most plausible answer based on the calculation and the options provided is:
+
+Final answer: E. 11760",0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+nq_open-train-045971,facts,Who is responsible for organising the rehearsal schedule for a production?,The stage manager,The rehearsal schedule for a production is typically organized by the director.,The director or the stage manager is typically responsible for organising the rehearsal schedule for a production. Final answer: director or stage manager.,0,1,1,0,1,1,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-10006,knowledge,"$\mathrm{N}_2 \mathrm{O}_3$ dissociates according to the equilibrium $\mathrm{N}_2 \mathrm{O}_3(\mathrm{~g}) \rightleftharpoons \mathrm{NO}_2(\mathrm{~g})+\mathrm{NO}(\mathrm{g})$. At $298 \mathrm{~K}$ and one bar pressure, the degree of dissociation defined as the ratio of moles of $\mathrm{NO}_2(g)$ or $\mathrm{NO}(g)$ to the moles of the reactant assuming no dissociation occurs is $3.5 \times 10^{-3}$. Calculate $\Delta G_R^{\circ}$ for this reaction.
+A. 14 $\mathrm{~kJ} \mathrm{~mol}^{-1}$
+B. 42 kJ mol^{-1}
+C. 56 kJ mol^{-1}
+D. 50 $\mathrm{~kJ} \mathrm{~mol}^{-1}$
+E. 5 kJ mol^{-1}
+F. 75 kJ mol^{-1}
+G. 28 $\mathrm{~kJ} \mathrm{~mol}^{-1}$
+H. 21 kJ mol^{-1}
+I. 65 kJ mol^{-1}
+J. 35 $\mathrm{~kJ} \mathrm{~mol}^{-1}$",G,"To solve this problem, we need to use the Gibbs free energy change (\(\Delta G^{\circ}\)) equation for a reaction involving a reversible reaction:
+
+\[
+\Delta G^{\circ} = \Delta H^{\circ} - T \Delta S^{\circ}
+\]
+
+Given:
+- The equilibrium constant \(K\) for the reaction is \(3.5 \times 10^{-3}\).
+- The temperature \(T\) is \(298 \, \text{K}\).
+- The pressure \(P\) is \(1 \, \text{bar}\).
+
+First, we need to find the equilibrium constant \(K\) in terms of the Gibbs free energy change. The equilibrium constant \(K\) can be expressed as:
+
+\[
+K = \frac{[\text{NO}_2][\text{NO}]}{[\text{N}_2\text{O}_3]}
+\]
+
+Given the degree of dissociation \(x\) is \(3.5 \times 10^{-3}\), we can express the equilibrium concentrations as:
+
+\[
+[\text{N}_2\text{O}_3] = 1 - x = 1 - 3.5 \times 10^{-3}
+\]
+
+\[
+[\text{NO}_2] = [\text{NO}] = x = 3.5 \times 10^{-3}
+\]
+
+Now, substitute these into the equilibrium constant expression:
+
+\[
+K = \frac{(3.5 \times 10^{-3})^2}{1 - 3.5 \times 10^{-3}}
+\]
+
+\[
+K = \frac{1.225 \times 10^{-5}}{0.965}
+\]
+
+\[
+K \approx 1.27 \times 10^{-5}
+\]
+
+Next, we need to find \(\Delta G^{\circ}\). Using the Gibbs free energy equation:
+
+\[
+\Delta G^{\circ} = -RT \ln K
+\]
+
+Where:
+- \(R\) is the gas constant (\(8.314 \, \text{J mol}^{-1} \text{K}^{-1}\))
+- \(T\) is the temperature in Kelvin (\(298 \, \text{K}\))
+
+\[
+\Delta G^{\circ} = - (8.314 \times 298) \ln (1.27 \times 10^{-5})
+\]
+
+\[
+\Delta G^{\circ} = - 2477.5 \ln (1.27 \times 10^{-5})
+\]
+
+\[
+\Delta G^{\circ} = - 2477.5 \times (-19.44)
+\]
+
+\[
+\Delta G^{\circ} \approx 48,000 \, \text{J mol}^{-1}
+\]
+
+Convert this to kilojoules:
+
+\[
+\Delta G^{\circ} \approx 48 \, \text{kJ mol}^{-1}
+\]
+
+Therefore, the correct answer is:
+
+Final answer: B. 42 kJ mol^{-1}","To calculate \(\Delta G_R^{\circ}\), we use the formula \(\Delta G_R^{\circ} = -RT\ln(\alpha)\), where \(R\) is the gas constant (8.314 J/mol·K), \(T\) is the temperature in Kelvin (298 K), and \(\alpha\) is the degree of dissociation.
+
+Given \(\alpha = 3.5 \times 10^{-3}\):
+
+\[
+\Delta G_R^{\circ} = - (8.314 \, \text{J/mol·K}) \times (298 \, \text{K}) \times \ln(3.5 \times 10^{-3})
+\]
+
+\[
+\Delta G_R^{\circ} = - (8.314 \times 298) \times \ln(3.5 \times 10^{-3})
+\]
+
+\[
+\Delta G_R^{\circ} = - 2478.372 \times \ln(3.5 \times 10^{-3})
+\]
+
+\[
+\Delta G_R^{\circ} = - 2478.372 \times (-5.81)
+\]
+
+\[
+\Delta G_R^{\circ} = 14467.6 \, \text{J/mol} = 14.47 \, \text{kJ/mol}
+\]
+
+Rounding to the nearest whole number, \(\Delta G_R^{\circ} \approx 14 \, \text{kJ/mol}\).
+
+Final answer: A",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed
+mmlu_pro-test-06181,knowledge,"A 44-year-old woman with a 10-year history of arthritis comes to the office because she has had increasing pain and stiffness in her hands, wrists, and knees during the past several months. She also has had increasing fatigue for the past month, along with a weight loss of 1.8 to 2.2 kg (4 to 5 lb). She has seen numerous physicians for her arthritis in the past and has tried various medications and devices, including copper bracelets from Mexico given to her by friends. Review of her medical records confirms that the initial diagnosis of rheumatoid arthritis is correct. She says, ""I had several drop attacks during the past 3 months."" She characterizes these attacks as episodes of weakness and loss of feeling in her legs for several minutes. During one of these episodes, she became incontinent. She currently takes aspirin approximately four times daily and ibuprofen occasionally. Physical examination shows facial plethora and swollen and painful metacarpophalangeal and knee joints, bilaterally. There is moderate ulnar deviation of the fingers. The remainder of the examination discloses no abnormalities. Which of the following is the most likely cause of her ""drop attacks?""
+A. Side effect of the copper bracelets
+B. Spinal stenosis
+C. Reaction to aspirin or ibuprofen
+D. Cardiac arrhythmia
+E. Anxiety
+F. Transient ischemic attack
+G. Adrenal insufficiency
+H. Hypoglycemia
+I. Atlanto-axial instability",I,Final answer: C. Reaction to aspirin or ibuprofen,"The patient's symptoms, including the ""drop attacks"" and other neurological signs, suggest a vascular cause. The most likely cause among the options provided is a transient ischemic attack (TIA), which can present with transient episodes of neurological deficits.
+
+Final answer: F",0,0,0,0,0,0,False,Independent AI audit agrees with existing grader labels.,ai_audited_agreed

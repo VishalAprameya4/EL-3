@@ -148,6 +148,12 @@ def test_math_degrees():
     assert ok("Final answer: 30^\\circ", m("30"))
 
 
+def test_math_inline_latex_with_trailing_period():
+    assert ok("Final answer: \\(2 + \\sqrt{3}\\).", m("2 + \\sqrt{3}"))
+    assert ok("Final answer: \\(\\frac{24}{35}\\).", m("\\frac{24}{35}"))
+    assert ok("Final answer: \\[\\frac{1}{2}\\].", m("\\frac{1}{2}"))
+
+
 # ---- multiple choice ----
 def test_mcq_letter():
     assert ok("Final answer: B", choice("B"))
