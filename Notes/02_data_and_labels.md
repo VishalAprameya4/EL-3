@@ -68,6 +68,23 @@
 - datasets that only have a test split (MMLU-Pro, FinKnow, MMLU finance subjects): we split them 70/15/15 ourselves – say so in the report
 - fixed seed
 - test split frozen in a commit, used **once** at the end
+- **done 2026-12-01:** `scripts/make_split.py` → `data/labels/splits.json` (frozen: item_id → split) + `data/labels/labels.jsonl` (for Vishal)
+  - train 4,193 / dev 904 / test 900 (69.9 / 15.1 / 15.0 %), every group 70/15/15
+  - strong_needed: train 34.2%, dev 34.3%, test 35.2%. Within a group the splits match to ±0.2 points, except facts test (21.0% against 18.1%) and maths test (53.6% against 52.5%): those are the official test questions, which we can't move
+  - checked by the script: twin clusters in one split, every question in an allowed split, prompt-trial items not in test, re-running gives the identical file
+  - after re-grading: just re-run `make_split.py`. It reuses `splits.json`, so no question moves; only labels update
+
+## Full labelling result (2026-12-01, grader g1, all 5,997)
+| group | 1.5B right | 7B right | strong_needed |
+|---|---|---|---|
+| facts | 26% | 39% | 19% |
+| maths | 28% | 77% | 53% |
+| knowledge | 25% | 51% | 34% |
+| finance | 43% | 69% | 33% |
+| ALL | 30% | 59% | 34% |
+- 1,680 questions answered on the Mac M5 Pro (2026-11-30 17:14–18:56 UTC; rows wrongly say `laptop-rtx3050` because `--where` wasn't passed), the rest on the laptop. Results the same on both (Mac 31/59/34%, laptop 30/59/35%).
+- 1.5B GSM8K only 25%: it often answers without working ("concisely"), sometimes loops until cut off. Real behaviour, not grading.
+- 102 / 11,994 replies cut at 1,024 tokens.
 
 ## Pool spot check (2026-11-29, 3 random per source)
 - conversion looks right everywhere: messages read OK, option letters line up, `\boxed{}` / `####` answers extracted fine
