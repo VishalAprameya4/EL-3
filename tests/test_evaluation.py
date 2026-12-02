@@ -60,6 +60,34 @@ def test_evaluate_logits_large_margins_distinct_thresholds():
     assert vals[0] > vals[1] > vals[2] > vals[3] > vals[4]
 
 
+def test_paired_bootstrap_and_test_suite():
+    import numpy as np
+    from evaluate_test import evaluate_test_suite, paired_bootstrap_diff
+
+    a = np.array([1] * 30 + [0] * 10)
+    b = np.array([0] * 15 + [1] * 15 + [0] * 10)
+    res_b = paired_bootstrap_diff(a, b, n_boot=500, seed=0)
+    assert res_b["diff"] > 0.3
+    assert res_b["beats_zero"] is True
+
+    test_rows = [
+        {
+            "group": ["facts", "maths", "knowledge", "finance"][i % 4],
+            "weak_correct": 1 if i < 20 else 0,
+            "strong_correct": 1,
+            "strong_needed": 0 if i < 20 else 1,
+        }
+        for i in range(40)
+    ]
+    p_laya = np.linspace(0.05, 0.95, 40)
+    p_tfidf = np.array([0.5] * 40)
+    laya_t = {"0.25": 0.725, "0.50": 0.50, "0.75": 0.275}
+    tfidf_t = {"0.25": 0.5, "0.50": 0.5, "0.75": 0.5}
+    suite = evaluate_test_suite(test_rows, p_laya, laya_t, p_tfidf, tfidf_t, seed=0)
+    assert suite["n_test"] == 40
+    assert suite["pass_marks_a_b"]["b_calibration_within_5pp"] is True
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in globals().items() if n.startswith("test_") and callable(f)]
     for name, fn in tests:
