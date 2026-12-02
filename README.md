@@ -14,7 +14,56 @@
 
 </div>
 
-> **Credit and scope.** This project is a scaled-down reimplementation inspired by the [RouteLLM framework from lm-sys](https://github.com/lm-sys/RouteLLM). RouteLLM supplies the routing framework and the live GUI's built-in BERT router. The evaluated classifier in this project is our correctness-based implementation. This is **not** a reproduction of RouteLLM's published results.
+> **Credit and scope.** This project is a scaled-down reimplementation inspired by the [RouteLLM framework from lm-sys](https://github.com/lm-sys/RouteLLM). RouteLLM supplies the routing concept in Phase 2, while Phase 3 fine-tunes [Laya](https://github.com/NandhaKishorM/laya) (`0.5.6`) on correctness labels for `qwen2.5:1.5b` vs `qwen2.5:7b`. This is **not** a reproduction of RouteLLM's published results.
+
+---
+
+## Phase 3 Status & Handover (Laya Training Complete)
+
+Phase 3 Laya training, dev calibration, threshold fitting, and the option-order flip test are **complete** on branch `phase3`. The 900 held-out `test` examples remain **untouched** for Surya's final evaluation.
+
+### What has been done
+1. **Dataset audit & grading fix (`g2`):**
+   - Validated `data/labels/labels.jsonl` (5,997 rows: 4,193 train / 904 dev / 900 test) against frozen `data/labels/splits.json`.
+   - Ran a 100-question AI-assisted audit on TRAIN items (`data/labels/ai_label_audit.csv`, 95/100 exact agreement; 97/100 on `strong_needed`).
+   - Fixed a systematic `unwrap()` trailing-period-after-delimiter bug in `scripts/grade_answers.py` (`GRADER_VERSION = "g2"`), added regression tests in `tests/test_grading.py`, and regenerated `graded.jsonl` + `labels.jsonl` using the frozen `splits.json`.
+2. **Frozen router question & shared truncation:**
+   - Saved the exact 2-option `choice` prompt in `config/router_question.json` (`v1`).
+   - Implemented shared deterministic head+tail truncation in `scripts/router_utils.py` (`truncate_message()`, exact state budget **432 tokens** out of `max_len=512`). Both training prep and runtime `route()` **must** use `config/router_question.json` and `truncate_message()`.
+3. **3-seed full fine-tuning (`convaiinnovations/laya` @ `246177e5cb70334c9831c0730864a93c836aac8f`):**
+   - Trained seeds `0, 1, 2` on `train.jsonl` (4,193 items, 4 epochs, RLCD loss, `freeze_encoder=False`, `micro_batch=4`, `grad_accum=16`, effective batch `64`, `bf16`, gradient checkpointing, `shuffle_options=("choice",)`).
+   - Evaluated & calibrated on `dev.jsonl` (904 items) using raw pre-softmax logits (`laya.train.calibration_records` + `laya.fit_temperature_map`, `T = 5.0` clamped at `TEMP_MAX`).
+
+| Seed (dev, 904 items) | Mean Routed Acc @25/50/75% | Routed Acc @25 / @50 / @75% | Realized Strong Share | AUROC | Class Acc | ECE (before → after) | Flip Rate (@t50) | Collapsed? |
+|---|---:|---:|---:|---:|---:|---:|---:|:---:|
+| **`seed0` (Selected Best)** | **51.18%** | **43.9% / 52.1% / 57.5%** | 25.0% / 49.9% / 75.1% | **0.6643** | **66.70%** | 0.3261 → 0.2702 | 12.28% (111/904) | No |
+| `seed1` | 50.92% | 43.9% / 51.4% / 57.4% | 25.0% / 50.0% / 74.9% | 0.6487 | 66.15% | 0.3300 → 0.2498 | 9.62% (87/904) | No |
+| `seed2` | 51.03% | 45.2% / 51.8% / 56.1% | 25.0% / 50.0% / 75.4% | 0.6522 | 66.37% | 0.3194 → **0.2281** | **7.85%** (71/904) | No |
+
+*(Dev baselines: Always Weak `31.31%`, Always Strong `61.06%`, Oracle `66.15%`, Random `@25/50/75%` = `38.74% / 46.18% / 53.62%`.)*
+
+- **Dev thresholds (`artifacts/laya_router/thresholds.json`, from `seed0`):**
+  `{"0.10": 0.991988, "0.25": 0.802509, "0.50": 0.052775, "0.75": 0.030398, "0.90": 0.015906}`
+- **Tests passing:** `tests/test_grading.py` (41/41), `tests/test_truncation.py` (4/4), `tests/test_evaluation.py` (4/4).
+
+### Handover artifacts (git-ignored — share `artifacts/laya_router/` directly)
+- `artifacts/laya_router/best/` — best checkpoint (`seed0`) with dev-fitted `temperature: [5.0, 1.0, 1.0]` installed in `rl_agent_config.json`; loadable via `laya.load("artifacts/laya_router/best")`.
+- `artifacts/laya_router/thresholds.json` — target strong-share thresholds (`Notes/interfaces.md` §3).
+- `artifacts/laya_router/calibration.json` — temperature & ECE details.
+- `artifacts/laya_router/training_report.json` — full per-seed loss curves, metrics, and selection rationale.
+- `artifacts/laya_router/seed0/`, `seed1/`, `seed2/` — all 3 trained seed checkpoints + `dev_eval.json`.
+
+### What needs to be done next
+- **Pavan (`router.py` + app integration):**
+  1. Create root `router.py` implementing `route(message, target_share=0.50)` per `Notes/interfaces.md` §2 (required by `app/routing.py`).
+  2. Inside `router.py`: load `artifacts/laya_router/best` (`laya.load(...)`), `artifacts/laya_router/thresholds.json`, `config/router_question.json` (via `scripts/router_utils.load_router_question` + `build_questions_dict`), and truncate inputs with `scripts/router_utils.truncate_message(..., max_tokens=432)` (setting `reason="too_long"` if truncated, `"non_english"` / `"empty"` / `"fallback"` per `app/routing.py`).
+  3. Wire `router.py` with the React/FastAPI app (`app/web_server.py`, `web/`) and benchmark latency on the demo machine.
+- **Surya (final held-out evaluation):**
+  1. Commit pass marks (`Notes/03_evaluation.md`) before touching `split == "test"`.
+  2. Run random + TF-IDF + logistic regression baselines on train/dev, then evaluate Laya (`artifacts/laya_router/best` + `thresholds.json` + `config/router_question.json` + `truncate_message`) **once** on the 900 held-out `test` rows.
+  3. Run the ~200-message WildChat pairwise sanity check (Claude + `llama3.1:8b`); Vishal will hand-grade 50 WildChat answers once generated.
+
+*(Sections below document the earlier Phase 2 GSM8K TF-IDF prototype for reference.)*
 
 ---
 

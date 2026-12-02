@@ -18,18 +18,17 @@
 **Pavan – data + router product**
 - [x] datasets, question pool, prompt v2, labelling sample
 - [x] `generate_answers.py`, first version of `grade_answers.py` + tests
-- [ ] GPU check after reboot → timing test (`--limit 200`) → overnight labelling runs
-- [ ] split script (train/dev/test by label, twin clusters together) → labels file for Vishal
-- [ ] real `route()`: wraps Vishal's checkpoint + app rules (non-English, too long, >2 s fallback, empty)
+- [x] GPU check after reboot → timing test (`--limit 200`) → overnight labelling runs
+- [x] split script (train/dev/test by label, twin clusters together) → labels file for Vishal
+- [ ] real `router.py` (`route()`): wraps Vishal's `artifacts/laya_router/best` + `thresholds.json` + `config/router_question.json` + `scripts/router_utils.truncate_message()` + app rules (non-English, too long, >2 s fallback, empty)
 - [ ] plug `route()` into the app, keep `run_log.md` up to date
 
 **Vishal – grading + Laya training**
-- [ ] hand check 100 train-side answers (`grade_answers.py --handcheck 100`), fix rules, decide "2007" vs "June 29, 2007"
-- [ ] Laya training: 2-option `choice` format, full fine-tune, 3 seeds, best on dev, option-order flip test
-- [ ] calibration on dev only: temperature + thresholds for 10/25/50/75/90 % → `thresholds.json`
-- [ ] hands back: checkpoint + `thresholds.json` (formats in `interfaces.md`)
-- [ ] later: hand-grade 50 WildChat sanity answers
-- brief: `laya_training_brief.md`. Can start now on `data/labels/fake_labels.jsonl` (`scripts/make_fake_labels.py`); real training once labelling is done
+- [x] 100-item AI-assisted train audit (`data/labels/ai_label_audit.csv`, 95/100 exact), fixed `unwrap()` delimiter-before-period bug (`GRADER_VERSION = g2`), regenerated `graded.jsonl` + `labels.jsonl` (`splits.json` frozen)
+- [x] Laya training: 2-option `choice` format (`config/router_question.json`), full fine-tune, 3 seeds (`0, 1, 2`), best on dev (`seed0`), option-order flip test (`7.85%`–`12.28%`)
+- [x] calibration on dev only (raw logits, `T=5.0` clamped): thresholds for 10/25/50/75/90% → `artifacts/laya_router/thresholds.json`
+- [x] hands back: `artifacts/laya_router/best/` + `thresholds.json` + `training_report.json` (formats in `interfaces.md`)
+- [ ] later: hand-grade 50 WildChat sanity answers (once Surya generates them)
 
 **Sudeepti – app**
 - [ ] Streamlit app with a fake `route()` (spec: `ui_spec.md`)

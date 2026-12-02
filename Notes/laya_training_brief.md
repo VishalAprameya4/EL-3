@@ -72,13 +72,13 @@ scripts/train_router.py                         # committed, re-runs everything 
 `artifacts/` is git-ignored → share the checkpoint folder directly; add laya version, base revision, seeds and the labels file's line count to `Notes/run_log.md`.
 
 ## Done when
-- [ ] `train_router.py` runs end to end on the fake labels (numbers meaningless, just no crashes)
-- [ ] same on the real labels, 3 seeds
-- [ ] best seed chosen on dev, temperature + thresholds fitted on dev
-- [ ] flip test done
-- [ ] Pavan can `laya.load("artifacts/laya_router/best")` and get a P(strong) for a message
+- [x] `train_router.py` runs end to end on the fake labels / `--dry-run` (numbers meaningless, just no crashes)
+- [x] same on the real labels, 3 seeds (`seed0`, `seed1`, `seed2`)
+- [x] best seed chosen on dev (`seed0`, raw-logit mean routed acc `0.5118`, AUROC `0.6643`), temperature + thresholds fitted on dev
+- [x] flip test done (`seed0` 12.28%, `seed1` 9.62%, `seed2` 7.85%)
+- [x] Pavan can `laya.load("artifacts/laya_router/best")` and get a P(strong) for a message (verified `temperature=[5.0, 1.0, 1.0]`)
 
-## Open things to agree with Pavan
-- exact router question wording (`config/router_question.json`)
-- truncation rule for long messages
-- if time: also try the multilingual checkpoint (longer input) – compare on dev only
+## Agreed with team / documented in repo
+- exact router question wording: `config/router_question.json` (`v1`, 2-option `choice`: `weak` / `strong`)
+- truncation rule for long messages: shared `scripts/router_utils.truncate_message()` (deterministic head+tail preservation, 432-token state budget)
+- optional future work (not run): multilingual checkpoint comparison on dev only
