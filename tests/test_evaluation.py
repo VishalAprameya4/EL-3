@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from evaluate_router import (  # noqa: E402
     compute_thresholds,
+    evaluate_logits,
     evaluate_predictions,
 )
 
@@ -43,6 +44,20 @@ def test_collapse_detection():
     p_raw = [0.10] * 40  # constant predictions -> collapsed
     res = evaluate_predictions(p_raw, y, weak_correct, strong_correct)
     assert res["collapsed"] is True
+
+
+def test_evaluate_logits_large_margins_distinct_thresholds():
+    import numpy as np
+
+    y = [0] * 25 + [1] * 15
+    weak_correct = [1] * 25 + [0] * 15
+    strong_correct = [1] * 40
+    diffs = np.linspace(-25.0, 20.0, 40)
+    logits = np.stack([np.zeros_like(diffs), diffs], axis=1)
+    res = evaluate_logits(logits, y, weak_correct, strong_correct, logits_flipped_raw=logits)
+    vals = list(res["thresholds"].values())
+    assert len(set(vals)) == 5, f"Expected 5 distinct thresholds, got {res['thresholds']}"
+    assert vals[0] > vals[1] > vals[2] > vals[3] > vals[4]
 
 
 if __name__ == "__main__":

@@ -168,6 +168,7 @@ def main() -> None:
     ap.add_argument("--amp", type=str, default="bf16", choices=["bf16", "fp16", "none"])
     ap.add_argument("--no-grad-ckpt", action="store_true")
     ap.add_argument("--dry-run", action="store_true", help="Validate data + 1-step GPU preflight without training.")
+    ap.add_argument("--eval-only", action="store_true", help="Evaluate existing seed checkpoints and rebuild best/reports without training.")
     args = ap.parse_args()
 
     amp_val = None if args.amp == "none" else args.amp
@@ -218,18 +219,31 @@ def main() -> None:
     for seed in args.seeds:
         seed_name = f"seed{seed}"
         out_dir = args.artifacts_dir / seed_name
-        cfg = make_train_config(
-            seed=seed,
-            epochs=args.epochs,
-            micro_batch=args.micro_batch,
-            eval_data=str(dev_jsonl),
-            amp=amp_val,
-            gradient_checkpointing=grad_ckpt,
-        )
-        train_summary = lt.finetune(str(train_jsonl), model_dir, str(out_dir), config=cfg)
+        summary_file = out_dir / "train_summary.json"
+        if (out_dir / "rl_agent_config.json").exists():
+            print(f"Skipping training for {seed_name}: checkpoint already exists at {out_dir}", flush=True)
+            train_summary = (
+                json.loads(summary_file.read_text(encoding="utf-8"))
+                if summary_file.exists()
+                else {"resumed_existing_checkpoint": True}
+            )
+        elif args.eval_only:
+            raise FileNotFoundError(f"--eval-only specified, but checkpoint missing at {out_dir}")
+        else:
+            cfg = make_train_config(
+                seed=seed,
+                epochs=args.epochs,
+                micro_batch=args.micro_batch,
+                eval_data=str(dev_jsonl),
+                amp=amp_val,
+                gradient_checkpointing=grad_ckpt,
+            )
+            train_summary = lt.finetune(str(train_jsonl), model_dir, str(out_dir), config=cfg)
+            summary_file.write_text(json.dumps(train_summary, indent=2) + "\n", encoding="utf-8")
         eval_summary = score_dev_checkpoint(
             out_dir, dev_jsonl, dev_meta_jsonl, question_config_path=args.question_config
         )
+        (out_dir / "dev_eval.json").write_text(json.dumps(eval_summary, indent=2) + "\n", encoding="utf-8")
         seed_results[seed_name] = {
             "seed": seed,
             "checkpoint_dir": str(out_dir),
@@ -248,6 +262,13 @@ def main() -> None:
     shutil.copytree(best_src, best_dst)
 
     best_eval = seed_results[best_key]["eval"]
+    dev_temp = float(best_eval["calibration"]["temperature"])
+    best_cfg_path = best_dst / "rl_agent_config.json"
+    best_cfg = json.loads(best_cfg_path.read_text(encoding="utf-8"))
+    best_cfg["temperature"] = [dev_temp, 1.0, 1.0]
+    best_cfg["temperature_by_options"] = {}
+    best_cfg_path.write_text(json.dumps(best_cfg, indent=2) + "\n", encoding="utf-8")
+
     (args.artifacts_dir / "thresholds.json").write_text(
         json.dumps(best_eval["thresholds"], indent=2) + "\n", encoding="utf-8"
     )

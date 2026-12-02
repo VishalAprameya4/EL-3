@@ -38,16 +38,38 @@ def apply_temperature_binary(p_strong: Sequence[float], temperature: float, eps:
     return probs[:, 1]
 
 
-def fit_dev_temperature(p_strong: Sequence[float], y_true: Sequence[int]) -> float:
-    """Fit scalar temperature on dev predictions and labels using Laya's fit_one_temperature."""
+def logits_to_probs(logits: np.ndarray, temperature: float = 1.0) -> np.ndarray:
+    """Convert 2-class logits [weak, strong] / temperature to P(strong)."""
+    scaled = np.asarray(logits, dtype=np.float64) / float(temperature)
+    scaled = scaled - scaled.max(axis=1, keepdims=True)
+    exp_l = np.exp(scaled)
+    probs = exp_l / exp_l.sum(axis=1, keepdims=True)
+    return probs[:, 1]
+
+
+def fit_dev_temperature_from_logits(logits: np.ndarray, y_true: Sequence[int]) -> Dict[str, Any]:
+    """Fit scalar temperature on raw dev logits and labels using Laya's fit_temperature_map."""
     import laya
 
-    logits = probs_to_binary_logits(p_strong)
-    pairs = [
-        (logits[i], np.array([0.0, 1.0], dtype=np.float64) if int(y_true[i]) == 1 else np.array([1.0, 0.0], dtype=np.float64))
+    recs = [
+        (0, np.asarray(logits[i], dtype=np.float64), np.array([0.0, 1.0], dtype=np.float64) if int(y_true[i]) == 1 else np.array([1.0, 0.0], dtype=np.float64), 2)
         for i in range(len(y_true))
     ]
-    return float(laya.fit_one_temperature(pairs, min_n=1))
+    tmap = laya.fit_temperature_map(recs, compute_ece=False)
+    applied = float(tmap["temperature"][0])
+    clamped_info = tmap.get("temperature_clamped", {}).get("choice")
+    return {
+        "temperature": applied,
+        "clamped": clamped_info is not None,
+        "fitted_unclamped": float(clamped_info["fitted"]) if clamped_info else applied,
+        "bound": clamped_info["bound"] if clamped_info else None,
+    }
+
+
+def fit_dev_temperature(p_strong: Sequence[float], y_true: Sequence[int]) -> float:
+    """Fit scalar temperature on dev predictions and labels using Laya's fit_one_temperature."""
+    logits = probs_to_binary_logits(p_strong)
+    return fit_dev_temperature_from_logits(logits, y_true)["temperature"]
 
 
 def compute_ece(p_strong: Sequence[float], y_true: Sequence[int], bins: int = 15) -> float:
@@ -94,19 +116,21 @@ def compute_routed_accuracy(
     }
 
 
-def evaluate_predictions(
-    p_strong_raw: Sequence[float],
+def evaluate_logits(
+    logits_raw: np.ndarray,
     y_true: Sequence[int],
     weak_correct: Sequence[int],
     strong_correct: Sequence[int],
-    p_strong_flipped_raw: Sequence[float] | None = None,
+    logits_flipped_raw: np.ndarray | None = None,
 ) -> Dict[str, Any]:
-    """Run full dev evaluation: classification metrics, calibration, thresholds, routed accuracy, flip test."""
+    """Run full dev evaluation from raw 2-class logits [weak, strong]."""
     y = np.asarray(y_true, dtype=np.int64)
-    p_raw = np.asarray(p_strong_raw, dtype=np.float64)
+    logits = np.asarray(logits_raw, dtype=np.float64)
+    p_raw = logits_to_probs(logits, temperature=1.0)
 
-    temperature = fit_dev_temperature(p_raw, y)
-    p_cal = apply_temperature_binary(p_raw, temperature)
+    cal_info = fit_dev_temperature_from_logits(logits, y)
+    temperature = cal_info["temperature"]
+    p_cal = logits_to_probs(logits, temperature=temperature)
 
     pred_cal = (p_cal >= 0.5).astype(np.int64)
     ece_before = compute_ece(p_raw, y)
@@ -130,8 +154,8 @@ def evaluate_predictions(
     mean_routed_acc = float(np.mean([routed[f"{s:.2f}"]["routed_accuracy"] for s in PRIMARY_SHARES]))
 
     flip_result = None
-    if p_strong_flipped_raw is not None:
-        p_flip_cal = apply_temperature_binary(p_strong_flipped_raw, temperature)
+    if logits_flipped_raw is not None:
+        p_flip_cal = logits_to_probs(np.asarray(logits_flipped_raw, dtype=np.float64), temperature=temperature)
         t50 = thresholds["0.50"]
         dec_norm = p_cal >= t50
         dec_flip = p_flip_cal >= t50
@@ -163,7 +187,7 @@ def evaluate_predictions(
             },
         },
         "calibration": {
-            "temperature": temperature,
+            **cal_info,
             "ece_before": ece_before,
             "ece_after": ece_after,
         },
@@ -176,6 +200,19 @@ def evaluate_predictions(
     }
 
 
+def evaluate_predictions(
+    p_strong_raw: Sequence[float],
+    y_true: Sequence[int],
+    weak_correct: Sequence[int],
+    strong_correct: Sequence[int],
+    p_strong_flipped_raw: Sequence[float] | None = None,
+) -> Dict[str, Any]:
+    """Run full dev evaluation from raw P(strong) probabilities."""
+    logits = probs_to_binary_logits(p_strong_raw)
+    logits_flip = probs_to_binary_logits(p_strong_flipped_raw) if p_strong_flipped_raw is not None else None
+    return evaluate_logits(logits, y_true, weak_correct, strong_correct, logits_flipped_raw=logits_flip)
+
+
 def score_dev_checkpoint(
     checkpoint_dir: Path,
     dev_jsonl: Path,
@@ -183,34 +220,50 @@ def score_dev_checkpoint(
     question_config_path: Path = DEFAULT_QUESTION_CONFIG,
     batch_size: int = 32,
 ) -> Dict[str, Any]:
-    """Load a trained Laya checkpoint and run full dev evaluation + option-order flip test."""
-    import laya
+    """Load a trained Laya checkpoint and run raw-logit dev evaluation + option-order flip test."""
+    import contextlib
+    import laya.train as lt
+    import torch
 
-    cfg = load_router_question(question_config_path)
-    qname = cfg["question_name"]
-    q_norm = build_questions_dict(cfg, reverse_options=False)
-    q_flip = build_questions_dict(cfg, reverse_options=True)
+    cfg_q = load_router_question(question_config_path)
+    q_norm = build_questions_dict(cfg_q, reverse_options=False)
+    q_flip = build_questions_dict(cfg_q, reverse_options=True)
 
     dev_rows = [json.loads(l) for l in dev_jsonl.open(encoding="utf-8")]
     meta_rows = [json.loads(l) for l in dev_meta_jsonl.open(encoding="utf-8")]
-    states = [r["state"] for r in dev_rows]
     y_true = [int(m["strong_needed"]) for m in meta_rows]
     weak_correct = [int(m["weak_correct"]) for m in meta_rows]
     strong_correct = [int(m["strong_correct"]) for m in meta_rows]
 
-    agent = laya.load(str(checkpoint_dir))
+    model, tok, cfg = lt.load_checkpoint(str(checkpoint_dir))
+    dev = lt.resolve_device("auto")
+    model.to(dev)
+    max_len = int(cfg.get("max_len", 512))
+    head_max_len = int(cfg.get("head_max_len", 192))
+    parallel = lt.uses_parallel_layout(cfg)
 
-    def _predict_probs(questions_dict: Dict[str, Any]) -> List[float]:
-        probs: List[float] = []
-        for i in range(0, len(states), batch_size):
-            res_list = agent.predict_batch(states[i : i + batch_size], questions_dict)
-            for res in res_list:
-                probs.append(float(res["probabilities"][qname]["strong"]))
-        return probs
+    def _extract_logits(questions_dict: Dict[str, Any], reversed_order: bool) -> np.ndarray:
+        replaced = [dict(r, questions=questions_dict) for r in dev_rows]
+        items, skipped = lt.items_from_rows(tok, replaced, max_len, head_max_len, label_smoothing=0.0)
+        if skipped:
+            raise RuntimeError(f"Unexpected skipped dev items during eval: {skipped}")
+        ctx = torch.amp.autocast("cuda", dtype=torch.bfloat16) if dev.type == "cuda" else contextlib.nullcontext()
+        with ctx:
+            recs = lt.calibration_records(
+                model, tok, items, dev, max_len, head_max_len, batch_size=batch_size, parallel=parallel
+            )
+        arr = np.stack([np.asarray(r[1], dtype=np.float64) for r in recs], axis=0)
+        if reversed_order:
+            arr = arr[:, [1, 0]]
+        return arr
 
-    p_norm = _predict_probs(q_norm)
-    p_flip = _predict_probs(q_flip)
-    return evaluate_predictions(p_norm, y_true, weak_correct, strong_correct, p_strong_flipped_raw=p_flip)
+    logits_norm = _extract_logits(q_norm, reversed_order=False)
+    logits_flip = _extract_logits(q_flip, reversed_order=True)
+    del model
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
+    return evaluate_logits(logits_norm, y_true, weak_correct, strong_correct, logits_flipped_raw=logits_flip)
 
 
 def main() -> None:
