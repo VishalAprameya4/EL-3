@@ -34,7 +34,8 @@
 - [ ] Streamlit app with a fake `route()` (spec: `ui_spec.md`)
 
 **Surya – baselines + evaluation**
-- [ ] random + TF-IDF baselines, eval script, pass marks, WildChat sanity set
+- [x] random + TF-IDF baselines, eval script (`scripts/evaluate_test.py`), pass marks evaluated on the 900 held-out test rows (`artifacts/laya_router/test_evaluation.json`)
+- [ ] WildChat sanity set (~200 messages, Claude + `llama3.1:8b` pairwise judge)
 
 **Slides – everyone**
 

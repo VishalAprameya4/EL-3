@@ -18,9 +18,23 @@
 
 ---
 
-## Phase 3 Status & Handover (Laya Training Complete)
+## Phase 3 Status & Handover (Training & Held-Out Test Evaluation Complete)
 
-Phase 3 Laya training, dev calibration, threshold fitting, and the option-order flip test are **complete** on branch `phase3`. The 900 held-out `test` examples remain **untouched** for Surya's final evaluation.
+Phase 3 Laya training, dev calibration, threshold fitting, option-order flip test, and the **single held-out test evaluation (900 items)** are complete on branch `phase3`.
+
+### Held-Out Test Results (900 items — `scripts/evaluate_test.py`)
+
+| Target Share | Always Weak | Random (Expected) | **Laya (`seed0`)** | TF-IDF + LR | Oracle | Laya Realized Share | Share Error |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| **25%** | 29.56% | 37.36% | **42.33%** (`+4.97 pp` vs rand) | **44.11%** | 65.78% | 24.33% | 0.67 pp |
+| **50%** | 29.56% | 45.17% | **49.00%** (`+3.83 pp` vs rand) | **51.22%** | 65.78% | 46.67% | 3.33 pp |
+| **75%** | 29.56% | 52.97% | **54.33%** (`+1.36 pp` vs rand) | **55.89%** | 65.78% | 71.00% | 4.00 pp |
+
+- **AUROC (`strong_needed`):** Laya `0.6296` vs TF-IDF + LR `0.6665` (`always_strong` = `60.78%`).
+- **Pass Mark (a) — Decisions:** **Fail** (Laya beats Random at 25% and 50% with 95% CI > 0, but trails TF-IDF + LR by 1.56–2.22 pp across 25/50/75%).
+- **Pass Mark (b) — Calibration:** **Pass** (all realized strong shares within ±5 pp of target: 0.67–4.00 pp).
+- **Pass Mark (c) — Overhead (GPU):** **Pass** (Laya median **19.32 ms** on RTX 5060 CUDA vs `qwen2.5:1.5b` median **360.0 ms** → **5.37% ≤ 10%**; CPU latency from `Notes/run_log.md` is ~132–182 ms).
+- **By-group routing (@50% target):** `facts` 22.8% strong (`30.4%` acc), `maths` 71.4% strong (`67.0%` acc), `knowledge` 41.6% strong (`40.3%` acc), `finance` 50.9% strong (`58.4%` acc). Full breakdown saved in git-ignored `artifacts/laya_router/test_evaluation.json`.
 
 ### What has been done
 1. **Dataset audit & grading fix (`g2`):**
@@ -53,15 +67,9 @@ Phase 3 Laya training, dev calibration, threshold fitting, and the option-order 
 - `artifacts/laya_router/training_report.json` — full per-seed loss curves, metrics, and selection rationale.
 - `artifacts/laya_router/seed0/`, `seed1/`, `seed2/` — all 3 trained seed checkpoints + `dev_eval.json`.
 
-### What needs to be done next
-- **Pavan (`router.py` + app integration):**
-  1. Create root `router.py` implementing `route(message, target_share=0.50)` per `Notes/interfaces.md` §2 (required by `app/routing.py`).
-  2. Inside `router.py`: load `artifacts/laya_router/best` (`laya.load(...)`), `artifacts/laya_router/thresholds.json`, `config/router_question.json` (via `scripts/router_utils.load_router_question` + `build_questions_dict`), and truncate inputs with `scripts/router_utils.truncate_message(..., max_tokens=432)` (setting `reason="too_long"` if truncated, `"non_english"` / `"empty"` / `"fallback"` per `app/routing.py`).
-  3. Wire `router.py` with the React/FastAPI app (`app/web_server.py`, `web/`) and benchmark latency on the demo machine.
-- **Surya (final held-out evaluation):**
-  1. Commit pass marks (`Notes/03_evaluation.md`) before touching `split == "test"`.
-  2. Run random + TF-IDF + logistic regression baselines on train/dev, then evaluate Laya (`artifacts/laya_router/best` + `thresholds.json` + `config/router_question.json` + `truncate_message`) **once** on the 900 held-out `test` rows.
-  3. Run the ~200-message WildChat pairwise sanity check (Claude + `llama3.1:8b`); Vishal will hand-grade 50 WildChat answers once generated.
+- **Remaining team tasks:**
+  - **Pavan (`router.py` + app integration):** Create root `router.py` implementing `route(message, target_share=0.50)` per `Notes/interfaces.md` §2 (using `artifacts/laya_router/best`, `thresholds.json`, `config/router_question.json`, and `scripts/router_utils.truncate_message`), and wire it into `app/web_server.py`.
+  - **WildChat sanity check:** Run the ~200-message WildChat real-chat pairwise check (`Claude` + `llama3.1:8b`) and hand-grade 50 answers.
 
 *(Sections below document the earlier Phase 2 GSM8K TF-IDF prototype for reference.)*
 
