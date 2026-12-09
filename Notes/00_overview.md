@@ -22,7 +22,8 @@ Goal: keep most of 7B's quality while calling it less often.
 Pass marks are in `03_evaluation.md`.
 
 ## Credit
-Idea inspired by RouteLLM (lm-sys). We're not reproducing their results.
+- Current router: Laya (0.5.6).
+- History: the project began as a RouteLLM-inspired prototype (RouteLLM 0.2.0, lm-sys). That phase is kept on record in `README.md` under "History". The current architecture does not use RouteLLM, and we are not reproducing their results.
 
 ## Notes in this folder
 - `01_router_design.md` – how the router works
