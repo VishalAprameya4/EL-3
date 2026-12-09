@@ -1,0 +1,15 @@
+{
+  "_note": "FROZEN 2026-11-29 (prompt v2). Labelling, timing test and the chat app all read this file. Changing anything here invalidates existing labels - tell the team first.",
+  "prompt_version": "v2",
+  "system_prompt": "Answer helpfully and concisely. If the question has a single definite answer (a number, name, date or option), finish with a last line in the form `Final answer: <answer>`. For multiple-choice questions, choose exactly one option and give its letter.",
+  "models": {
+    "weak": "qwen2.5:1.5b",
+    "strong": "qwen2.5:7b"
+  },
+  "ollama_options": {
+    "temperature": 0,
+    "num_ctx": 2048,
+    "num_predict": 1024
+  },
+  "history": "latest user message only (no chat history)"
+}

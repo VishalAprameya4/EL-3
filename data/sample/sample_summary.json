@@ -1,0 +1,413 @@
+{
+  "args": {
+    "per_group": 1500,
+    "sim": 0.85,
+    "seed": 0
+  },
+  "drawn": 6000,
+  "dropped_test_twins": 3,
+  "in_sample": 5997,
+  "by_group_source": {
+    "facts/nq_open": {
+      "train_side": 637,
+      "test_side": 112
+    },
+    "facts/triviaqa": {
+      "train_side": 638,
+      "test_side": 112
+    },
+    "finance/finknow": {
+      "ours": 500
+    },
+    "finance/mmlu": {
+      "ours": 500
+    },
+    "finance/mmlu_pro": {
+      "ours": 500
+    },
+    "knowledge/mmlu_pro": {
+      "ours": 1500
+    },
+    "maths/gsm8k": {
+      "train_side": 638,
+      "test_side": 112
+    },
+    "maths/math": {
+      "train_side": 636,
+      "test_side": 112
+    }
+  },
+  "twin_pairs": 52,
+  "questions_in_twin_clusters": 75,
+  "dropped": [
+    "nq_open-train-078817",
+    "math-algebra-train-00091",
+    "math-counting_and_probability-train-00661"
+  ],
+  "pair_examples": [
+    {
+      "sim": 0.853,
+      "a": "Where was robin hood prince of thieves made?",
+      "b": "Who played much in robin hood prince of thieves?",
+      "a_id": "nq_open-validation-001894",
+      "b_id": "nq_open-train-078817"
+    },
+    {
+      "sim": 0.853,
+      "a": "Which of the following would NOT shift the aggregate demand curve?\nA. A change in consumer confidence.\nB. A change in technology.\nC. A change in the money supply.\nD. A change in spending by state gove",
+      "b": "Which of the following could cause the aggregate demand curve to shift to the left?\nA. An increase in the money supply.\nB. Contractionary demand management policies.\nC. Expansionary demand management ",
+      "a_id": "mmlu-high_school_macroeconomics-test-0168",
+      "b_id": "mmlu-high_school_macroeconomics-test-0191"
+    },
+    {
+      "sim": 0.854,
+      "a": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as wel",
+      "b": "Construct a complete truth table for the following argument. Then, using the truth table, determine whether the argument is valid or invalid. If the argument is invalid, choose an option which present",
+      "a_id": "mmlu_pro-test-10989",
+      "b_id": "mmlu_pro-test-10897"
+    },
+    {
+      "sim": 0.855,
+      "a": "Legal age to get a tattoo in all states?",
+      "b": "Legal age to get a tattoo in nc?",
+      "a_id": "nq_open-train-062883",
+      "b_id": "nq_open-train-046258"
+    },
+    {
+      "sim": 0.857,
+      "a": "Which of the following are alternative names for the dependent variable (usually denoted by y) in linear regression analysis?\n\n(i) The regressand\n\n(ii) The regressor\n\n(iii) The explained variable\n\n(iv",
+      "b": "Which of the following are alternative names for the independent variable (usually denoted by x) in linear regression analysis?\n\n(i) The regressor\n\n(ii) The regressand\n\n(iii) The causal variable\n\n(iv)",
+      "a_id": "mmlu-econometrics-test-0048",
+      "b_id": "mmlu-econometrics-test-0055"
+    },
+    {
+      "sim": 0.858,
+      "a": "When is final america's got talent 2018?",
+      "b": "Who won the final of america's got talent?",
+      "a_id": "nq_open-train-021642",
+      "b_id": "nq_open-train-027981"
+    },
+    {
+      "sim": 0.858,
+      "a": "The price elasticity of demand for a product is greater if\nA. the proportion of the good of the consumer's budget is high.\nB. the period of time to respond to a price change is short.\nC. the number of",
+      "b": "When price elasticity of demand is greater than 1, demand is\nA. perfectly inelastic.\nB. elastic.\nC. inelastic.\nD. unit elastic.",
+      "a_id": "finknow-test-0649",
+      "b_id": "finknow-test-0572"
+    },
+    {
+      "sim": 0.858,
+      "a": "Which of the following would NOT shift the aggregate demand curve?\nA. A change in consumer confidence.\nB. A change in technology.\nC. A change in the money supply.\nD. A change in spending by state gove",
+      "b": "Which of the following would NOT shift the aggregate supply curve?\nA. An increase in the price level.\nB. A decrease in the amount of resources in the economy.\nC. An increase in the amount of resources",
+      "a_id": "mmlu-high_school_macroeconomics-test-0168",
+      "b_id": "mmlu-high_school_macroeconomics-test-0289"
+    },
+    {
+      "sim": 0.859,
+      "a": "Which of the following would NOT shift the aggregate demand curve?\nA. A change in consumer confidence.\nB. A change in technology.\nC. A change in the money supply.\nD. A change in spending by state gove",
+      "b": "Which of the following will cause the aggregate demand curve to shift to the left?\nA. Expectations of surpluses of goods in the future\nB. A decrease in income taxes\nC. An increase in government spendi",
+      "a_id": "mmlu-high_school_macroeconomics-test-0168",
+      "b_id": "mmlu-high_school_macroeconomics-test-0286"
+    },
+    {
+      "sim": 0.865,
+      "a": "Construct a complete truth table for the following argument. Then, using the truth table, determine whether the argument is valid or invalid. If the argument is invalid, choose an option which present",
+      "b": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as wel",
+      "a_id": "mmlu_pro-test-10897",
+      "b_id": "mmlu_pro-test-10815"
+    },
+    {
+      "sim": 0.871,
+      "a": "If a bank has $500 in checking deposits and the bank is required to reserve $50 what is the reserve ratio? How much does the bank have in excess reserves?\nA. 10 percent $450 in excess reserves\nB. 90 p",
+      "b": "If a bank has $1000 in checking deposits and the bank is required to reserve $250 what is the reserve ratio? How much does the bank have in excess reserves? What is the size of the money multiplier?\nA",
+      "a_id": "mmlu-high_school_macroeconomics-test-0178",
+      "b_id": "mmlu-high_school_macroeconomics-test-0223"
+    },
+    {
+      "sim": 0.875,
+      "a": "Rationalize the denominator of $\\displaystyle\\frac{33}{\\sqrt{33}}$.",
+      "b": "Rationalize the denominator: $\\frac1{2\\sqrt7}$.",
+      "a_id": "math-algebra-test-01028",
+      "b_id": "math-algebra-test-00110"
+    },
+    {
+      "sim": 0.875,
+      "a": "What is the smallest whole number that has a remainder of 1 when divided by 4, a remainder of 1 when divided by 3, and a remainder of 2 when divided by 5?\nA. 72\nB. 76\nC. 67\nD. 64\nE. 57\nF. 45\nG. 43\nH. ",
+      "b": "Find the smallest positive integer that leaves a remainder of 1 when divided by 2, a remainder of 2 when divided by 3, a remainder of 3 when divided by 4, and a remainder of 4 when divided by 5.\nA. 59",
+      "a_id": "mmlu_pro-test-08598",
+      "b_id": "mmlu_pro-test-08750"
+    },
+    {
+      "sim": 0.88,
+      "a": "Assume the reserve requirement is 5 percent. If the FED buys $4 million worth of government securities in an open market operation then the money supply can\nA. increase by $1.25 million.\nB. decrease b",
+      "b": "Assume the reserve requirement is five percent. If the FED sells $10 million worth of government securities in an open market operation then the money supply can potentially\nA. increase by $200 millio",
+      "a_id": "mmlu-high_school_macroeconomics-validation-0024",
+      "b_id": "mmlu-high_school_macroeconomics-test-0375"
+    },
+    {
+      "sim": 0.88,
+      "a": "Construct a complete truth table for the following argument. Then, using the truth table, determine whether the argument is valid or invalid. If the argument is invalid, choose an option which present",
+      "b": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as wel",
+      "a_id": "mmlu_pro-test-10902",
+      "b_id": "mmlu_pro-test-11189"
+    },
+    {
+      "sim": 0.882,
+      "a": "For matrix A = [[2, 4, 3], [3, 0, 1], [1, 2, 5]], what is its determinant?\nA. 42\nB. 0\nC. 15\nD. 30\nE. 60\nF. -20\nG. -42\nH. -30\nI. 20\nJ. -15",
+      "b": "For matrix A = [[2, 4, 3], [3, 3, 1], [42, 20, 51]], what is its determinant?\nA. 200\nB. 450\nC. -100\nD. -450\nE. -200\nF. 376\nG. 100\nH. -376\nI. -400\nJ. 0",
+      "a_id": "mmlu_pro-test-08193",
+      "b_id": "mmlu_pro-test-07970"
+    },
+    {
+      "sim": 0.887,
+      "a": "Which of the following conditions is characteristic of oligopoly?\nA. A rival firm matches price decreases of rivals, but fails to match any price increases of rivals.\nB. A rival firm matches price inc",
+      "b": "Which of the following is not a characteristic of oligopoly?\nA. P = MC.\nB. Price-maker.\nC. Strong barriers to entry.\nD. Few firms.",
+      "a_id": "finknow-test-0549",
+      "b_id": "finknow-test-0557"
+    },
+    {
+      "sim": 0.892,
+      "a": "How many ways are there to put 4 balls in 3 boxes if two balls are indistinguishably green, two are indistinguishably red, and the boxes are distinguishable?",
+      "b": "How many ways are there to put 4 indistinguishable balls into 2 indistinguishable boxes?",
+      "a_id": "math-counting_and_probability-test-00239",
+      "b_id": "math-counting_and_probability-train-00661"
+    },
+    {
+      "sim": 0.892,
+      "a": "Rationalize the denominator: $\\frac1{2\\sqrt7}$.",
+      "b": "Rationalize the denominator of $\\displaystyle\\frac{21}{\\sqrt{21}}$.",
+      "a_id": "math-algebra-test-00110",
+      "b_id": "math-algebra-train-00091"
+    },
+    {
+      "sim": 0.898,
+      "a": "If a series, y, follows a random walk, what is the optimal one-step ahead forecast of y?\nA. The current value of y\nB. Zero\nC. One\nD. The average value of y over the in-sample period",
+      "b": "If a series, y, follows a random walk with drift b, what is the optimal one-step ahead forecast of the change in y?\nA. The current value of y\nB. Zero\nC. One\nD. The average value of the change in y ove",
+      "a_id": "mmlu-econometrics-test-0025",
+      "b_id": "mmlu-econometrics-test-0039"
+    },
+    {
+      "sim": 0.902,
+      "a": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as wel",
+      "b": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as wel",
+      "a_id": "mmlu_pro-test-10989",
+      "b_id": "mmlu_pro-test-11189"
+    },
+    {
+      "sim": 0.902,
+      "a": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as wel",
+      "b": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as wel",
+      "a_id": "mmlu_pro-test-10864",
+      "b_id": "mmlu_pro-test-11189"
+    },
+    {
+      "sim": 0.903,
+      "a": "What is the least positive integer that has a remainder of 0 when divided by 2, a remainder of 1 when divided by 3, and a remainder of 2 when divided by 4?",
+      "b": "Find the smallest positive integer that leaves a remainder of 1 when divided by 2, a remainder of 2 when divided by 3, a remainder of 3 when divided by 4, and a remainder of 4 when divided by 5.\nA. 59",
+      "a_id": "math-number_theory-train-00727",
+      "b_id": "mmlu_pro-test-08750"
+    },
+    {
+      "sim": 0.911,
+      "a": "Which of the following is true about a price floor?\nA. It is used to correct government policy.\nB. It is used when the equilibrium price is too high.\nC. It will be located above the equilibrium price.",
+      "b": "Which of the following is true of a price floor?\nA. The price floor shifts the demand curve to the left.\nB. An effective floor creates a shortage of the good.\nC. The price floor shifts the supply curv",
+      "a_id": "finknow-test-0672",
+      "b_id": "mmlu-high_school_microeconomics-dev-0003"
+    },
+    {
+      "sim": 0.917,
+      "a": "Which of the following will be increased in vitamin K deficiency\nA. The plasma concentration of calcitonin\nB. The plasma concentration of prothrombin\nC. The time for blood to clot\nD. Haemolysis due to",
+      "b": "Which of the following will increase in vitamin D deficiency?\nA. The plasma concentration of vitamin B12\nB. The plasma concentration of prothrombin\nC. The plasma concentration of preprothrombin\nD. The",
+      "a_id": "mmlu_pro-test-06825",
+      "b_id": "mmlu_pro-test-06453"
+    },
+    {
+      "sim": 0.917,
+      "a": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as wel",
+      "b": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as wel",
+      "a_id": "mmlu_pro-test-11189",
+      "b_id": "mmlu_pro-test-10815"
+    },
+    {
+      "sim": 0.92,
+      "a": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as wel",
+      "b": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as wel",
+      "a_id": "mmlu_pro-test-10989",
+      "b_id": "mmlu_pro-test-10815"
+    },
+    {
+      "sim": 0.921,
+      "a": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as wel",
+      "b": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as wel",
+      "a_id": "mmlu_pro-test-10864",
+      "b_id": "mmlu_pro-test-10815"
+    },
+    {
+      "sim": 0.921,
+      "a": "What is the percentage of children aged 13-15 in Egypt who reported being bullied at least once in the past couple of months as of 2015?\nA. 60%\nB. 80%\nC. 90%\nD. 20%\nE. 70%\nF. 10%\nG. 50%\nH. 100%\nI. 40%",
+      "b": "What is the percentage of children aged 13-15 in Japan who reported being bullied at least once in the past couple of months as of 2015?\nA. 26%\nB. 36%\nC. 86%\nD. 16%\nE. 46%\nF. 96%\nG. 66%\nH. 6%\nI. 76%\nJ",
+      "a_id": "mmlu_pro-test-05158",
+      "b_id": "mmlu_pro-test-05380"
+    },
+    {
+      "sim": 0.93,
+      "a": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as wel",
+      "b": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other counterexamples as wel",
+      "a_id": "mmlu_pro-test-10989",
+      "b_id": "mmlu_pro-test-10864"
+    },
+    {
+      "sim": 0.945,
+      "a": "Which of the following would NOT shift the aggregate demand curve?\nA. A change in consumer confidence.\nB. A change in technology.\nC. A change in the money supply.\nD. A change in spending by state gove",
+      "b": "Which of the following would shift the aggregate demand curve to the right?\nA. An increase in the price level\nB. Depreciation in the international value of the dollar\nC. An increase in personal income",
+      "a_id": "mmlu-high_school_macroeconomics-test-0168",
+      "b_id": "mmlu-high_school_macroeconomics-test-0370"
+    },
+    {
+      "sim": 0.947,
+      "a": "Which of the following will cause the aggregate demand curve to shift to the left?\nA. Expectations of surpluses of goods in the future\nB. A decrease in income taxes\nC. An increase in government spendi",
+      "b": "Which of the following could cause the aggregate demand curve to shift to the left?\nA. An increase in the money supply.\nB. Contractionary demand management policies.\nC. Expansionary demand management ",
+      "a_id": "mmlu-high_school_macroeconomics-test-0286",
+      "b_id": "mmlu-high_school_macroeconomics-test-0191"
+    },
+    {
+      "sim": 0.956,
+      "a": "Which of the following is an element of a CPA firm's quality control policies and procedures applicable to the firm's auditing practice?\nA. Acceptance of a client relationship.\nB. Professional skeptic",
+      "b": "Which of the following is an element of a CPA firm's quality control policies and procedures applicable to the firm's accounting and auditing practice?\nA. Engagement performance.\nB. Risk analysis.\nC. ",
+      "a_id": "finknow-test-0478",
+      "b_id": "finknow-test-0420"
+    },
+    {
+      "sim": 0.958,
+      "a": "Which of the following fallacies happens when someone concludes that someone couldn't have done something good because he or she has negative qualities?\nA. Laudatory personality\nB. Red herring\nC. Repr",
+      "b": "Which of the following fallacies happens when someone concludes that someone couldn't have done something bad because he or she has good qualities?\nA. Hasty generalization\nB. Guilt by association\nC. R",
+      "a_id": "mmlu_pro-test-10838",
+      "b_id": "mmlu_pro-test-10929"
+    },
+    {
+      "sim": 0.959,
+      "a": "Which of the following is not included in the U.S. GDP?\nA. The U.S. military opens a new base in a foreign country with 1000 U.S. personnel.\nB. Japanese consumers buy thousands of CDs produced in the ",
+      "b": "Which of the following is NOT included in GDP?\nA. Federal government purchases of goods and services.\nB. Imports.\nC. State and local government purchases of goods and services.\nD. Exports.",
+      "a_id": "mmlu-high_school_macroeconomics-dev-0000",
+      "b_id": "mmlu-high_school_macroeconomics-test-0119"
+    },
+    {
+      "sim": 0.96,
+      "a": "Chlorine is found in nature in two isotopic forms, one of atomic mass 35amuand one of atomic mass 37amu. The average atomic mass of chlorine is 35.453amu. What is the percent with which each of these ",
+      "b": "Chlorine is found in nature in two isotopic forms, one of atomiemass 35amuand one of atomic mass 37amu. The average atomic mass of chlorine is 35.453amu. What is the percent with which each of these i",
+      "a_id": "mmlu_pro-test-04591",
+      "b_id": "mmlu_pro-test-03608"
+    },
+    {
+      "sim": 0.961,
+      "a": "This question refers to the following information.\n\"The quicksilver mines of Huancavelica are where the poor Indians are so harshly punished, where they are tortured and so many Indians die; it is the",
+      "b": "This question refers to the following information.\n\"The quicksilver mines of Huancavelica are where the poor Indians are so harshly punished, where they are tortured and so many Indians die; it is the",
+      "a_id": "mmlu_pro-test-04731",
+      "b_id": "mmlu_pro-test-05030"
+    },
+    {
+      "sim": 0.962,
+      "a": "Construct a complete truth table for the following argument. Then, using the truth table, determine whether the argument is valid or invalid. If the argument is invalid, choose an option which present",
+      "b": "Construct a complete truth table for the following argument. Then, using the truth table, determine whether the argument is valid or invalid. If the argument is invalid, choose an option which present",
+      "a_id": "mmlu_pro-test-10902",
+      "b_id": "mmlu_pro-test-10897"
+    },
+    {
+      "sim": 0.97,
+      "a": "Order the following (risk, return) pairs from least to most favourable, assuming the perspective of a rational and risk-averse investor: (2,2),(2,3) and (4,2). Risk is measured in standard deviations ",
+      "b": "Order the following (risk, return) pairs from least to most favourable assuming the perspective of a rational and risk-averse investor: (2,2), (3,2) and (3,4). Risk is measured in standard deviations ",
+      "a_id": "mmlu-professional_accounting-test-0050",
+      "b_id": "mmlu-professional_accounting-validation-0004"
+    },
+    {
+      "sim": 0.971,
+      "a": "When does the new episodes of supernatural start?",
+      "b": "When do the new episodes of supernatural start?",
+      "a_id": "nq_open-validation-001831",
+      "b_id": "nq_open-validation-000481"
+    },
+    {
+      "sim": 0.973,
+      "a": "This question refers to the following information.\nSource 1:\n\"The Sovereign Congress of Venezuela, to which authority the people of the Republic of the New Granada have voluntarily stood by.\nConsideri",
+      "b": "This question refers to the following information.\nSource 1:\n\"The Sovereign Congress of Venezuela, to which authority the people of the Republic of the New Granada have voluntarily stood by.\nConsideri",
+      "a_id": "mmlu_pro-test-04897",
+      "b_id": "mmlu_pro-test-04900"
+    },
+    {
+      "sim": 0.978,
+      "a": "In how many ways can 6 people be seated at 2 identical round tables? Each table must have at least 1 person seated.\nA. 90\nB. 360\nC. 150\nD. 100\nE. 210\nF. 240\nG. 225\nH. 180\nI. 300\nJ. 120",
+      "b": "In how many ways can 7 people be seated at 5 identical round tables? Each table must have at least 1 person seated.\nA. 200\nB. 210\nC. 250\nD. 150\nE. 300\nF. 120\nG. 135\nH. 225\nI. 175\nJ. 160",
+      "a_id": "mmlu_pro-test-08938",
+      "b_id": "mmlu_pro-test-07865"
+    },
+    {
+      "sim": 0.981,
+      "a": "Select the best English interpretation of the given proposition, using the following translation key: Ax: x is an apartment Hx: x is a house Lx: x is large Bxy: x is bigger than y (∀x){Ax ⊃ (∀y)[(Hy •",
+      "b": "Select the best English interpretation of the given proposition, using the following translation key: Ax: x is an apartment Hx: x is a house Lx: x is large Bxy: x is bigger than y (∃x)[(Ax • Lx) • (∃y",
+      "a_id": "mmlu_pro-test-10947",
+      "b_id": "mmlu_pro-test-11031"
+    },
+    {
+      "sim": 0.983,
+      "a": "Our school's girls volleyball team has 14 players, including a set of 3 triplets: Alicia, Amanda, and Anna.  In how many ways can we choose 6 starters if all three triplets are in the starting lineup?",
+      "b": "Our school's girls volleyball team has 14 players, including a set of 3 triplets: Alicia, Amanda, and Anna.  In how many ways can we choose 6 starters if at most one of the triplets is in the starting",
+      "a_id": "math-counting_and_probability-train-00109",
+      "b_id": "math-counting_and_probability-train-00706"
+    },
+    {
+      "sim": 0.987,
+      "a": "Convert the point $(-2,-2)$ in rectangular coordinates to polar coordinates.  Enter your answer in the form $(r,\\theta),$ where $r > 0$ and $0 \\le \\theta < 2 \\pi.$",
+      "b": "Convert the point $(\\sqrt{2},-\\sqrt{2})$ in rectangular coordinates to polar coordinates.  Enter your answer in the form $(r,\\theta),$ where $r > 0$ and $0 \\le \\theta < 2 \\pi.$",
+      "a_id": "math-precalculus-train-00533",
+      "b_id": "math-precalculus-train-00382"
+    },
+    {
+      "sim": 0.988,
+      "a": "Which of the given formulas of PL is the best symbolization of the following sentence?\nEither England's importing beef is a necessary condition for France's subsidizing agriculture or China promotes h",
+      "b": "Which of the given formulas of PL is the best symbolization of the following sentence?\nEither England's not importing beef is a necessary condition for France's subsidizing agriculture, or China promo",
+      "a_id": "mmlu_pro-test-11127",
+      "b_id": "mmlu_pro-test-11080"
+    },
+    {
+      "sim": 0.991,
+      "a": "A perfect gas undergoes isothermal compression, which reduces its volume by $2.20 \\mathrm{dm}^3$. The final pressure and volume of the gas are $5.04 \\mathrm{bar}$ and $4.65 \\mathrm{dm}^3$, respectivel",
+      "b": "A perfect gas undergoes isothermal compression, which reduces its volume by $2.20 \\mathrm{dm}^3$. The final pressure and volume of the gas are $5.04 \\mathrm{bar}$ and $4.65 \\mathrm{dm}^3$, respectivel",
+      "a_id": "mmlu_pro-test-04360",
+      "b_id": "mmlu_pro-test-03824"
+    },
+    {
+      "sim": 0.991,
+      "a": "How many ways are there to put 5 balls in 3 boxes if the balls are distinguishable but the boxes are not?",
+      "b": "How many ways are there to put 5 balls in 2 boxes if the balls are not distinguishable but the boxes are?",
+      "a_id": "math-counting_and_probability-train-00716",
+      "b_id": "math-counting_and_probability-train-00759"
+    },
+    {
+      "sim": 0.996,
+      "a": "Use the following key to translate the given formula of PL to natural, English sentences.\nA: Marina reads a Percy Jackson book.\nB: Izzy plays Minecraft.\nC: Emily stops working.\nD: Russell makes dinner",
+      "b": "Use the following key to translate the given formula of PL to natural, English sentences.\nA: Marina reads a Percy Jackson book.\nB: Izzy plays Minecraft.\nC: Emily stops working.\nD: Russell makes dinner",
+      "a_id": "mmlu_pro-test-11123",
+      "b_id": "mmlu_pro-test-10862"
+    },
+    {
+      "sim": 0.996,
+      "a": "Use the following key to translate the given formula of PL to natural, English sentences.\nA: Marina reads a Percy Jackson book.\nB: Izzy plays Minecraft.\nC: Emily stops working.\nD: Russell makes dinner",
+      "b": "Use the following key to translate the given formula of PL to natural, English sentences.\nA: Marina reads a Percy Jackson book.\nB: Izzy plays Minecraft.\nC: Emily stops working.\nD: Russell makes dinner",
+      "a_id": "mmlu_pro-test-11257",
+      "b_id": "mmlu_pro-test-11123"
+    },
+    {
+      "sim": 1.0,
+      "a": "Use the following key to translate the given formula of PL to natural, English sentences.\nA: Marina reads a Percy Jackson book.\nB: Izzy plays Minecraft.\nC: Emily stops working.\nD: Russell makes dinner",
+      "b": "Use the following key to translate the given formula of PL to natural, English sentences.\nA: Marina reads a Percy Jackson book.\nB: Izzy plays Minecraft.\nC: Emily stops working.\nD: Russell makes dinner",
+      "a_id": "mmlu_pro-test-11257",
+      "b_id": "mmlu_pro-test-10862"
+    },
+    {
+      "sim": 1.0,
+      "a": "Who plays Jean Valjean in the 2012 film ‘Les Miserables’?",
+      "b": "In the 2012 film 'Les Miserables', who plays Jean Valjean?",
+      "a_id": "triviaqa-train-011608",
+      "b_id": "triviaqa-train-051755"
+    }
+  ]
+}

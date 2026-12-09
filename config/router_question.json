@@ -1,0 +1,10 @@
+{
+  "version": "v1",
+  "question_name": "route",
+  "type": "choice",
+  "instructions": "Which model is more appropriate to answer this user's message correctly?",
+  "criteria": {
+    "weak": "Qwen2.5-1.5B is sufficient. Either the smaller model can answer correctly, or the larger model would not improve correctness.",
+    "strong": "Qwen2.5-7B is needed because the smaller model is incorrect while the larger model can answer correctly."
+  }
+}

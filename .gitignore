@@ -1,9 +1,15 @@
 .venv/
 .venv-demo/
-data/
+data/raw/
+data/pool/pool.jsonl
 results/
 artifacts/
 .env
 __pycache__/
 *.pyc
 .DS_Store
+
+
+# Raw datasets are downloaded locally, never committed
+Datasets/
+questions.txt

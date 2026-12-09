@@ -1,0 +1,94 @@
+{
+  "when": "2026-11-29T11:53:40+00:00",
+  "machine": {
+    "os": "Linux-7.2.13-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "python": "3.14.8"
+  },
+  "ollama_version": "0.34.2",
+  "digests_match": {
+    "qwen2.5:1.5b": true,
+    "qwen2.5:7b": true
+  },
+  "ollama_env": {
+    "OLLAMA_FLASH_ATTENTION": "1",
+    "OLLAMA_KV_CACHE_TYPE": "q8_0"
+  },
+  "gpu_idle": {
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "used_mb": 37,
+    "total_mb": 6144
+  },
+  "contexts": [
+    {
+      "num_ctx": 4096,
+      "load_s": {
+        "qwen2.5:7b": 2.4,
+        "qwen2.5:1.5b": 3.2
+      },
+      "strong_reload_s": 2.96,
+      "models": {
+        "qwen2.5:1.5b": {
+          "loaded": false
+        },
+        "qwen2.5:7b": {
+          "loaded": true,
+          "size_mb": 4423,
+          "vram_mb": 4423,
+          "gpu_percent": 100
+        }
+      },
+      "gpu_after": {
+        "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "used_mb": 4573,
+        "total_mb": 6144
+      },
+      "both_full_gpu": false
+    },
+    {
+      "num_ctx": 2048,
+      "load_s": {
+        "qwen2.5:7b": 2.3,
+        "qwen2.5:1.5b": 1.7
+      },
+      "strong_reload_s": 0.0,
+      "models": {
+        "qwen2.5:1.5b": {
+          "loaded": true,
+          "size_mb": 1047,
+          "vram_mb": 73,
+          "gpu_percent": 7
+        },
+        "qwen2.5:7b": {
+          "loaded": true,
+          "size_mb": 4361,
+          "vram_mb": 4361,
+          "gpu_percent": 100
+        }
+      },
+      "gpu_after": {
+        "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "used_mb": 4672,
+        "total_mb": 6144
+      },
+      "both_full_gpu": false
+    }
+  ],
+  "best_num_ctx": null,
+  "speed": {
+    "qwen2.5:1.5b": {
+      "tokens": 200,
+      "tokens_per_s": 34.8,
+      "total_s": 5.77
+    },
+    "qwen2.5:7b": {
+      "tokens": 117,
+      "tokens_per_s": 35.2,
+      "total_s": 3.36
+    }
+  },
+  "gpu_final": {
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "used_mb": 37,
+    "total_mb": 6144
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "total": 211263,
+  "by_group_source": {
+    "facts/nq_open": {
+      "train_side": 87762,
+      "test_side": 3610
+    },
+    "facts/triviaqa": {
+      "train_side": 76202,
+      "test_side": 9960
+    },
+    "finance/finknow": {
+      "ours": 734
+    },
+    "finance/mmlu": {
+      "ours": 823
+    },
+    "finance/mmlu_pro": {
+      "ours": 1148
+    },
+    "knowledge/mmlu_pro": {
+      "ours": 9816
+    },
+    "maths/gsm8k": {
+      "test_side": 1319,
+      "train_side": 7473
+    },
+    "maths/math": {
+      "test_side": 4998,
+      "train_side": 7418
+    }
+  },
+  "skipped": {
+    "math: no \\boxed answer": 4
+  },
+  "duplicates_removed": {
+    "finknow: same as finknow": 10,
+    "math: same as math": 14,
+    "math: same as mmlu_pro": 66,
+    "mmlu: same as finknow": 326,
+    "mmlu: same as mmlu": 7,
+    "mmlu_pro: same as finknow": 230,
+    "mmlu_pro: same as math": 64,
+    "mmlu_pro: same as mmlu": 459,
+    "mmlu_pro: same as mmlu_pro": 385,
+    "nq_open: same as nq_open": 153,
+    "nq_open: same as triviaqa": 10,
+    "triviaqa: same as mmlu_pro": 4,
+    "triviaqa: same as nq_open": 109,
+    "triviaqa: same as triviaqa": 70053
+  }
+}

@@ -22,15 +22,16 @@ Goal: keep most of 7B's quality while calling it less often.
 Pass marks are in `03_evaluation.md`.
 
 ## Credit
-Idea inspired by RouteLLM (lm-sys). We're not reproducing their results.
+- Current router: Laya (0.5.6).
+- History: the project began as a RouteLLM-inspired prototype (RouteLLM 0.2.0, lm-sys). That phase is kept on record in `README.md` under "History". The current architecture does not use RouteLLM, and we are not reproducing their results.
 
 ## Notes in this folder
 - `01_router_design.md` – how the router works
 - `02_data_and_labels.md` – datasets, labelling, splits
 - `03_evaluation.md` – baselines, pass marks, sanity check
 - `04_app.md` – the chat app
-- `05_team.md` – who does what
 - `06_laya_findings.md` – what we found out about Laya
 - `07_datasets_found.md` – dataset research
 - `interfaces.md` – formats everyone agrees on
-- `next_steps.md` – what to do first
+- `laya_training_brief.md` – Vishal's Laya training task
+- `next_steps.md` – what to do first + who does what

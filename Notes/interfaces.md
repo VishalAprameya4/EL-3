@@ -1,6 +1,7 @@
 # Interfaces (agreed formats)
 
-Don't change these without telling the team. B, C, D all build against them.
+Don't change these without telling the team. Everyone builds against them.
+(who: Pavan = data/route(), Vishal = grading + Laya training, Sudeepti = app, Surya = eval)
 
 ## 1. Labels file (one row per question)
 ```
@@ -12,11 +13,12 @@ weak_correct, strong_correct, strong_needed
 - `split`: train / dev / test
 - `*_correct`, `strong_needed`: 0 or 1
 
-Used by: B (grading), D (eval)
+Made by: Pavan (answers + split) and Vishal (grading)
+Used by: Vishal (Laya training), Surya (eval)
 
 ## 2. Router function
 ```python
-route(message) -> {
+route(message, target_share=0.50) -> {   # target_share = slider value (0.10 … 0.90)
     "model": "qwen2.5:1.5b" | "qwen2.5:7b" | None,
     "p_strong_needed": float,
     "threshold": float,
@@ -24,8 +26,9 @@ route(message) -> {
     "reason": "router" | "non_english" | "too_long" | "fallback" | "empty",
 }
 ```
-Used by: C (app), D (eval)
-(C can start with a fake `route()` that returns fixed values)
+Made by: Pavan (uses Vishal's checkpoint + thresholds)
+Used by: Sudeepti (app), Surya (eval)
+(Sudeepti can start with a fake `route()` that returns fixed values)
 
 ## 3. Thresholds file (JSON)
 ```json
@@ -33,4 +36,5 @@ Used by: C (app), D (eval)
 ```
 target strong share → threshold. Numbers above are made up, just the shape.
 
-Used by: C (slider), D (eval)
+Made by: Vishal (calibration on dev)
+Used by: `route()`, Sudeepti (slider), Surya (eval)
