@@ -17,6 +17,22 @@ TARGET_SHARES = (0.10, 0.25, 0.50, 0.75, 0.90)
 MAX_BODY = 96_000
 MAX_PROMPT = 12_000
 GENERATION = threading.Lock()
+MAX_HISTORY_ITEMS = 16
+
+
+def valid_history(history) -> bool:
+    """Earlier turns from the browser: a short list of {role, content} strings, oldest first."""
+    return (
+        isinstance(history, list)
+        and len(history) <= MAX_HISTORY_ITEMS
+        and all(
+            isinstance(item, dict)
+            and item.get("role") in ("user", "assistant")
+            and isinstance(item.get("content"), str)
+            and len(item["content"]) <= MAX_PROMPT
+            for item in history
+        )
+    )
 
 
 class LayaHandler(SimpleHTTPRequestHandler):
@@ -87,9 +103,11 @@ class LayaHandler(SimpleHTTPRequestHandler):
             prompt = raw["message"]
             share = raw["targetShare"]
             retry = raw.get("retry", False)
+            history = raw.get("history", [])
             if (
                 not isinstance(prompt, str) or not prompt.strip() or len(prompt) > MAX_PROMPT
                 or type(share) not in (int, float) or share not in TARGET_SHARES or type(retry) is not bool
+                or not valid_history(history)
             ):
                 raise ValueError
         except (ValueError, TypeError, KeyError, AttributeError):
@@ -107,7 +125,7 @@ class LayaHandler(SimpleHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
             self.end_headers()
-            self.answer(prompt, share, retry)
+            self.answer(prompt, share, retry, history)
         except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
             pass
         finally:
@@ -118,7 +136,7 @@ class LayaHandler(SimpleHTTPRequestHandler):
         self.wfile.write(line)
         self.wfile.flush()
 
-    def answer(self, prompt, target_share, retry):
+    def answer(self, prompt, target_share, retry, history):
         try:
             self.event("phase", phase="retry" if retry else "routing")
             if retry:
@@ -137,7 +155,7 @@ class LayaHandler(SimpleHTTPRequestHandler):
             self.event("phase", phase="waiting")
             metadata = {}
             with_chunks = False
-            for text in stream_reply(prompt, model, metadata):
+            for text in stream_reply(prompt, model, metadata, history):
                 if not with_chunks:
                     self.event("phase", phase="generating")
                     with_chunks = True

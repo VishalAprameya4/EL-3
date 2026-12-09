@@ -13,6 +13,9 @@ WEAK_MODEL = "qwen2.5:1.5b"
 STRONG_MODEL = "qwen2.5:7b"
 OLLAMA = "http://127.0.0.1:11434"
 GENERATION_CONFIG = Path(__file__).resolve().parents[1] / "config" / "generation.json"
+# Earlier turns sent to the answer model. num_ctx is 2048 and num_predict is 1024, so the prompt
+# (system + history + latest message) must fit in roughly 1000 tokens: about 3000 characters.
+HISTORY_CHAR_BUDGET = 2400
 
 
 class OllamaError(RuntimeError):
@@ -92,7 +95,25 @@ def check_ollama() -> frozenset[str]:
         raise _network_error(error) from None
 
 
-def stream_reply(message: str, model: str, metadata: dict | None = None) -> Iterator[str]:
+def build_messages(system: str, message: str, history: list[dict] | None) -> list[dict]:
+    """System prompt, then as many of the most recent earlier turns as fit the budget, then the message.
+
+    `history` is a list of {"role": "user" | "assistant", "content": str}, oldest first. Turns are
+    dropped from the oldest end, so the kept history always ends with the newest exchange.
+    """
+    kept: list[dict] = []
+    used = len(message)
+    for item in reversed(history or []):
+        used += len(item["content"])
+        if used > HISTORY_CHAR_BUDGET:
+            break
+        kept.append({"role": item["role"], "content": item["content"]})
+    kept.reverse()
+    return [{"role": "system", "content": system}, *kept, {"role": "user", "content": message}]
+
+
+def stream_reply(message: str, model: str, metadata: dict | None = None,
+                 history: list[dict] | None = None) -> Iterator[str]:
     """Yield reply text and record terminal timing and stop reason when available."""
     if model not in (WEAK_MODEL, STRONG_MODEL):
         raise OllamaError("config", "The router returned a model outside the agreed Qwen pair.")
@@ -102,7 +123,7 @@ def stream_reply(message: str, model: str, metadata: dict | None = None) -> Iter
         "stream": True,
         "keep_alive": "30m",
         "options": options,
-        "messages": [{"role": "system", "content": prompt}, {"role": "user", "content": message}],
+        "messages": build_messages(prompt, message, history),
     }
     if metadata is not None:
         metadata["max_output_tokens"] = options["num_predict"]

@@ -103,6 +103,20 @@ function Runtime({ status, refresh }) {
   );
 }
 
+// Earlier exchanges sent to the answer model: the user message and the last model reply of each
+// earlier turn, oldest first. Turns that never reached a model (empty, non-English) are left out,
+// and so is the turn being sent or retried.
+function historyBefore(list, turnId) {
+  const history = [];
+  for (const turn of list) {
+    if (turn.id === turnId) break;
+    const answer = [...turn.replies].reverse().find(reply => reply.model && reply.content && !reply.error);
+    if (!answer) continue;
+    history.push({ role: 'user', content: turn.message }, { role: 'assistant', content: answer.content });
+  }
+  return history;
+}
+
 export default function Console() {
   const [status, setStatus] = useState(null);
   const [target, setTarget] = useState(50);
@@ -146,6 +160,7 @@ export default function Console() {
     setBusy(true);
     const retry = Boolean(previousTurn);
     const turnId = previousTurn?.id ?? ++nextId;
+    const history = historyBefore(turns, turnId);
     const reply = { id: ++nextId, content: '', phase: retry ? 'retry' : 'routing' };
     setTurns(current => retry
       ? current.map(item => item.id === turnId ? { ...item, replies: [...item.replies, { ...reply }] } : item)
@@ -163,7 +178,7 @@ export default function Console() {
     try {
       const response = await fetch('/api/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, targetShare: target / 100, retry }),
+        body: JSON.stringify({ message, targetShare: target / 100, retry, history }),
       });
       let completed = false;
       await readEvents(response, event => {
@@ -194,7 +209,7 @@ export default function Console() {
       active.current = false;
       setBusy(false);
     }
-  }, [status, target]);
+  }, [status, target, turns]);
 
   const onRetry = useCallback(turn => submit(turn.message, turn), [submit]);
   const ready = !!status && !status.serviceIssue && !status.routerIssue;
